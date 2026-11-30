@@ -69,8 +69,8 @@ function renderCet6() {
     '<p class="tiny">V2 到期复习与记忆排程 · 不计入 Potential · '+(accountId()?'账号进度':'访客进度')+'</p>'+
     '<p class="tiny">快捷键：1 认识／正确 · 2 遗忘／错误 · 3 上一词 · 4 永久记住</p>'+
     '<p class="tiny"><button class="btn flat" id="cetAccount" type="button">账号与同步</button> <button class="btn flat" id="cetImport" type="button">导入本机 V2／访客进度</button> <a href="cet6/index.html">V2 诊断与原版工具</a></p>'+
-    '<div id="cetProgress"></div><div id="cetReviewStatus"></div><div id="cetCard" aria-live="polite">正在加载六级专项…</div>'+
-    '<details id="cetPermanentList"><summary>管理永久记住的单词</summary><div id="cetPermanentItems"></div></details>';
+    '<details id="cetPermanentList"><summary>管理永久记住的单词</summary><div id="cetPermanentItems">正在读取记录…</div></details>'+
+    '<div id="cetProgress"></div><div id="cetReviewStatus"></div><div id="cetCard" aria-live="polite">正在加载六级专项…</div>';
   $('cetBack').onclick = function(){cetQuestion=null;showView('cats')};
   $('cetAccount').onclick = function(){cetQuestion=null;showView('settings')};
   $('cetImport').onclick=function(){
@@ -121,7 +121,7 @@ function renderPermanentList(bank, owner) {
   var words=bank.filter(function(word){return records[word.id]?.permanent;});
   var list=$('cetPermanentList');
   list.querySelector('summary').textContent='管理永久记住的单词（'+words.length.toLocaleString()+'）';
-  list.ontoggle=function(){
+  function populate(){
     if(!list.open)return;
     var items=$('cetPermanentItems');
     items.replaceChildren();
@@ -148,7 +148,9 @@ function renderPermanentList(bank, owner) {
       row.append(button);
       items.append(row);
     });
-  };
+  }
+  list.ontoggle=populate;
+  populate();
 }
 function cetRenderQuestion(card, bank, owner) {
   var progress=cetRead(owner), now=Date.now();
