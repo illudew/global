@@ -23,6 +23,7 @@ var CET6V2 = (() => {
   __export(global_bridge_exports, {
     buildPlan: () => buildPlan,
     initialState: () => initialState,
+    interval: () => interval,
     localDate: () => localDate,
     mergeBank: () => mergeBank,
     newDaily: () => newDaily,

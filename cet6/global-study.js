@@ -2,8 +2,9 @@ function createCet6Study(deps) {
 'use strict';
 var {$, tryGet, trySet, toast, showView, escapeHtml, speak, scheduleSync, accountId} = deps;
 /* Global presentation; the queue and feedback use the original V2 scheduler. */
-var cetBank, cetQuestion, trail = [], cursor = 0;
-var cetLabels = {due:'到期复习', consolidate:'重点巩固', new:'新词'};
+var cetBank, cetQuestion, trail = [], cursor = 0, reviewOnly = false;
+var earlySeen = new Set();
+var cetLabels = {due:'到期复习', consolidate:'重点巩固', new:'新词', early:'提前复习'};
 
 function cetOwner() { return accountId() || 'guest'; }
 function cetRead(owner) {
@@ -56,6 +57,8 @@ function cetEntry() {
   cetQuestion = null;
   trail = [];
   cursor = 0;
+  reviewOnly = false;
+  earlySeen.clear();
   showView('cet6');
   renderCet6();
 }
@@ -66,7 +69,7 @@ function renderCet6() {
     '<p class="tiny">V2 到期复习与记忆排程 · 不计入 Potential · '+(accountId()?'账号进度':'访客进度')+'</p>'+
     '<p class="tiny">快捷键：1 认识／正确 · 2 遗忘／错误 · 3 上一词 · 4 永久记住</p>'+
     '<p class="tiny"><button class="btn flat" id="cetAccount" type="button">账号与同步</button> <button class="btn flat" id="cetImport" type="button">导入本机 V2／访客进度</button> <a href="cet6/index.html">V2 诊断与原版工具</a></p>'+
-    '<div id="cetProgress"></div><div id="cetCard" aria-live="polite">正在加载六级专项…</div>'+
+    '<div id="cetProgress"></div><div id="cetReviewStatus"></div><div id="cetCard" aria-live="polite">正在加载六级专项…</div>'+
     '<details id="cetPermanentList"><summary>管理永久记住的单词</summary><div id="cetPermanentItems"></div></details>';
   $('cetBack').onclick = function(){cetQuestion=null;showView('cats')};
   $('cetAccount').onclick = function(){cetQuestion=null;showView('settings')};
@@ -153,14 +156,40 @@ function cetRenderQuestion(card, bank, owner) {
   var signature=progress.history.length?CET6V2.signature(bank):null;
   var diagnostic=progress.history.find(function(r){return r.bankSignature===signature});
   var available=bank.filter(function(w){return !progress.memory[w.id]?.permanent});
+  var settings=CET6V2.sanitizeSettings(progress.settings);
+  var due=[], upcoming=[];
+  available.forEach(function(word){
+    var record=progress.memory[word.id];
+    if(!record?.learned)return;
+    var nextDue=record.last+CET6V2.interval(record.S,settings.retention);
+    var item={id:word.id, kind:'due', due:nextDue, restored:restored(record)};
+    if(item.restored || nextDue<=now)due.push(item);
+    else upcoming.push(item);
+  });
+  due.sort(function(a,b){return Number(b.restored)-Number(a.restored)||a.due-b.due;});
+  upcoming.sort(function(a,b){return a.due-b.due;});
+  var info=due.length?'到期复习 '+due.length+' 词，优先于新词。':
+    upcoming.length?'暂无到期词。下一批到期：'+new Date(upcoming[0].due).toLocaleString()+'。':'暂无已学词可复习。';
+  $('cetReviewStatus').innerHTML='<p class="tiny">'+escapeHtml(info)+' <button class="btn flat" type="button" id="cetReviewToggle">'+
+    (reviewOnly?'返回自动学习':'只复习已学词')+'</button></p>';
+  $('cetReviewToggle').onclick=function(){
+    reviewOnly=!reviewOnly;
+    trail=[];cursor=0;
+    renderCet6();
+  };
   var entry=trail[cursor];
   if (!entry) {
-    // Keep V2 priority and due dates while making all new words available in this mode.
-    var plan=CET6V2.buildPlan(available,progress.memory,
-      Object.assign(CET6V2.sanitizeSettings(progress.settings),{dailyLimit:bank.length,newLimit:bank.length}),
-      diagnostic?diagnostic.stage:'薄弱',diagnostic?diagnostic.weak:['L1','L2'],daily,now);
-    var returned=available.find(function(word){return restored(progress.memory[word.id]);});
-    var item=returned?{id:returned.id,kind:'due'}:plan[0];
+    var item=due[0];
+    if(!item && reviewOnly){
+      var early=upcoming.find(function(candidate){return !earlySeen.has(candidate.id);});
+      if(early)item={id:early.id,kind:'early'};
+    }else if(!item){
+      // Keep the V2 new-word and consolidation priorities.
+      var plan=CET6V2.buildPlan(available,progress.memory,
+        Object.assign({},settings,{dailyLimit:bank.length,newLimit:bank.length}),
+        diagnostic?diagnostic.stage:'薄弱',diagnostic?diagnostic.weak:['L1','L2'],daily,now);
+      item=plan[0];
+    }
     if(item){
       entry={item:item, word:bank.find(function(w){return w.id===item.id}), owner:owner};
       trail[cursor]=entry;
@@ -208,7 +237,9 @@ function cetRenderQuestion(card, bank, owner) {
     var at=Date.now(), latest=cetRead(owner), existing=latest.memory[word.id];
     if(existing?.permanent)return next();
     var day=latest.daily.date===CET6V2.localDate(at)?latest.daily:CET6V2.newDaily(at);
-    if (!permanent && day.done.includes(word.id) && !restored(existing)) return next();
+    var dueNow=existing?.learned && existing.last+CET6V2.interval(existing.S,CET6V2.sanitizeSettings(latest.settings).retention)<=at;
+    var early=entry.item.kind==='early' && existing?.learned && !earlySeen.has(word.id);
+    if (!permanent && day.done.includes(word.id) && !restored(existing) && !dueNow && !early) return next();
     at=Math.max(at,existing?markTime(existing)+1:0);
     var ms=revealed?elapsed:performance.now()-start;
     // A permanent mark on a previously graded card must not add another review.
@@ -225,6 +256,7 @@ function cetRenderQuestion(card, bank, owner) {
     latest.daily=day;
     if(!cetSave(owner,latest))return;
     entry.savedAt=at;
+    if(reviewOnly)earlySeen.add(word.id);
     scheduleSync();
     next();
   }
