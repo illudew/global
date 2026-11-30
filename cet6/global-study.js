@@ -168,10 +168,9 @@ function cetRenderQuestion(card, bank, owner) {
     if(item.restored || nextDue<=now)due.push(item);
     else upcoming.push(item);
   });
-  due.sort(function(a,b){return Number(b.restored)-Number(a.restored)||a.due-b.due;});
-  upcoming.sort(function(a,b){return a.due-b.due;});
-  var info=due.length?'到期复习 '+due.length+' 词，优先于新词。':
-    upcoming.length?'暂无到期词。下一批到期：'+new Date(upcoming[0].due).toLocaleString()+'。':'暂无已学词可复习。';
+  var nextDue=upcoming.reduce(function(next,item){return Math.min(next,item.due);},Infinity);
+  var info=due.length?'到期复习 '+due.length+' 词 · 随机出词。':
+    upcoming.length?'暂无到期词。下一批到期：'+new Date(nextDue).toLocaleString()+'。':'暂无已学词可复习。';
   $('cetReviewStatus').innerHTML='<p class="tiny">'+escapeHtml(info)+' <button class="btn flat" type="button" id="cetReviewToggle">'+
     (reviewOnly?'返回自动学习':'只复习已学词')+'</button></p>';
   $('cetReviewToggle').onclick=function(){
@@ -181,17 +180,27 @@ function cetRenderQuestion(card, bank, owner) {
   };
   var entry=trail[cursor];
   if (!entry) {
-    var item=due[0];
-    if(!item && reviewOnly){
-      var early=upcoming.find(function(candidate){return !earlySeen.has(candidate.id);});
-      if(early)item={id:early.id,kind:'early'};
-    }else if(!item){
-      // Keep the V2 new-word and consolidation priorities.
-      var plan=CET6V2.buildPlan(available,progress.memory,
-        Object.assign({},settings,{dailyLimit:bank.length,newLimit:bank.length}),
-        diagnostic?diagnostic.stage:'薄弱',diagnostic?diagnostic.weak:['L1','L2'],daily,now);
-      item=plan[0];
+    var candidates=due.slice();
+    if(reviewOnly){
+      upcoming.forEach(function(item){
+        if(!earlySeen.has(item.id))candidates.push({id:item.id,kind:'early'});
+      });
+    }else{
+      var answeredToday=new Set(daily.done);
+      var weak=new Set(diagnostic?diagnostic.weak:['L1','L2']);
+      available.forEach(function(word){
+        if(answeredToday.has(word.id))return;
+        var record=progress.memory[word.id];
+        if(!record?.learned)candidates.push({id:word.id,kind:'new'});
+        else if(record.consolidate||weak.has(word.level)||Object.keys(record.errors||{}).length){
+          if(record.last+CET6V2.interval(record.S,settings.retention)>now && !restored(record))
+            candidates.push({id:word.id,kind:'consolidate'});
+        }
+      });
     }
+    var restoredNow=due.filter(function(item){return item.restored;});
+    if(restoredNow.length)candidates=restoredNow;
+    var item=candidates[Math.floor(Math.random()*candidates.length)];
     if(item){
       entry={item:item, word:bank.find(function(w){return w.id===item.id}), owner:owner};
       trail[cursor]=entry;
