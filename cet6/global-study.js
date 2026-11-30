@@ -1,8 +1,8 @@
 function createCet6Study(deps) {
 'use strict';
-var {$, tryGet, trySet, toast, showView, escapeHtml, shuffle, speak, scheduleSync, accountId} = deps;
+var {$, tryGet, trySet, toast, showView, escapeHtml, speak, scheduleSync, accountId} = deps;
 /* Global presentation; the queue and feedback use the original V2 scheduler. */
-var cetBank, cetQuestion, cetDirection = 'en', cetFilter = 'all';
+var cetBank, cetQuestion, trail = [], cursor = 0;
 var cetLabels = {due:'到期复习', consolidate:'重点巩固', new:'新词'};
 
 function cetOwner() { return accountId() || 'guest'; }
@@ -19,7 +19,7 @@ function cetMerge(a, b) {
   var memory = Object.assign(Object.create(null), a.memory);
   Object.keys(b.memory).forEach(function(id) {
     var record = b.memory[id];
-    if (record && (!memory[id] || record.last > memory[id].last)) memory[id] = record;
+    if (record && (!memory[id] || (record.permanent && !memory[id].permanent) || (!memory[id].permanent && record.last > memory[id].last))) memory[id] = record;
   });
   var daily = a.daily.date > b.daily.date ? a.daily : b.daily;
   if (a.daily.date === b.daily.date) {
@@ -46,23 +46,21 @@ function cetAcceptRemote(owner, data) {
 }
 function cetEntry() {
   cetQuestion = null;
+  trail = [];
+  cursor = 0;
   showView('cet6');
   renderCet6();
 }
 function renderCet6() {
+  cetQuestion = null;
   var el = $('view-cet6'), owner = cetOwner();
   el.innerHTML = '<div class="crumb"><button class="back" id="cetBack" type="button">返回</button><span class="crumb-t">六级专项 V2</span></div>'+
     '<p class="tiny">V2 到期复习与记忆排程 · 不计入 Potential · '+(accountId()?'账号进度':'访客进度')+'</p>'+
-    '<div class="actions"><select id="cetDirection" aria-label="答题方向"><option value="en">英译汉</option><option value="zh">中译英</option></select> '+
-    '<select id="cetFilter" aria-label="学习队列"><option value="all">全部</option><option value="due">到期复习</option><option value="consolidate">重点巩固</option><option value="new">新词</option></select></div>'+
+    '<p class="tiny">快捷键：1 认识／正确 · 2 遗忘／错误 · 3 上一词 · 4 永久记住</p>'+
     '<p class="tiny"><button class="btn flat" id="cetAccount" type="button">账号与同步</button> <button class="btn flat" id="cetImport" type="button">导入本机 V2／访客进度</button> <a href="cet6/index.html">V2 诊断与原版工具</a></p>'+
     '<div id="cetCard" aria-live="polite">正在加载六级专项…</div>';
   $('cetBack').onclick = function(){cetQuestion=null;showView('cats')};
   $('cetAccount').onclick = function(){cetQuestion=null;showView('settings')};
-  $('cetDirection').value=cetDirection;
-  $('cetFilter').value=cetFilter;
-  $('cetDirection').onchange=function(){cetDirection=this.value;renderCet6()};
-  $('cetFilter').onchange=function(){cetFilter=this.value;renderCet6()};
   $('cetImport').onclick=function(){
     if (owner !== cetOwner()) return cetEntry();
     if (!confirm('将本浏览器的原版 V2 和访客记录合并到当前'+(accountId()?'账号':'访客档案')+'？')) return;
@@ -77,83 +75,124 @@ function renderCet6() {
     if (cetSave(owner,progress)){scheduleSync();renderCet6();}
   };
   if (typeof CET6V2 === 'undefined') { $('cetCard').textContent='V2 调度器尚未加载，请刷新后重试。'; return; }
-  if (!cetBank) cetBank=fetch('cet6/words.json').then(function(r){
-    if(!r.ok)throw Error('词库暂不可用');
-    return r.json();
-  }).catch(function(e){cetBank=null;throw e});
   var card=$('cetCard');
-  cetBank.then(function(base){
+  loadBank().then(function(base){
     if (!card.isConnected || $('view-cet6').classList.contains('hidden')) return;
     if (owner !== cetOwner()) return renderCet6();
     cetRenderQuestion(card, base, owner);
   }).catch(function(){card.textContent='六级词库加载失败，请返回后重试。'});
 }
-function cetRenderQuestion(card, base, owner) {
+function loadBank() {
+  if (!cetBank) cetBank=fetch('cet6/words.json').then(function(r){
+    if(!r.ok)throw Error('词库暂不可用');
+    return r.json();
+  }).catch(function(e){cetBank=null;throw e});
+  return cetBank;
+}
+function coverage(bank, progress) {
+  return bank.reduce(function(count, word){
+    var record=progress.memory[word.id];
+    return count + Number(!!(record && (record.learned || record.permanent)));
+  },0);
+}
+function populateCard(button) {
+  if(typeof CET6V2==='undefined')return;
+  loadBank().then(function(bank){
+    var done=coverage(bank,cetRead(cetOwner()));
+    button.querySelector('.cc-s').textContent=bank.length.toLocaleString()+' 词 · 已练 '+done.toLocaleString()+' / '+bank.length.toLocaleString()+' · 不计入 Potential';
+    button.querySelector('.cc-bar i').style.width=(bank.length?100*done/bank.length:0)+'%';
+  }).catch(function(){button.querySelector('.cc-s').textContent='词库加载失败 · 点击重试';});
+}
+function cetRenderQuestion(card, bank, owner) {
   var progress=cetRead(owner), now=Date.now();
   var daily=progress.daily.date===CET6V2.localDate(now)?progress.daily:CET6V2.newDaily(now);
-  var bank=CET6V2.mergeBank(progress.builtin===false?[]:base,progress.additions);
-  var signature=CET6V2.signature(bank);
+  var signature=progress.history.length?CET6V2.signature(bank):null;
   var diagnostic=progress.history.find(function(r){return r.bankSignature===signature});
-  var plan=CET6V2.buildPlan(bank,progress.memory,CET6V2.sanitizeSettings(progress.settings),
-    diagnostic?diagnostic.stage:'薄弱',diagnostic?diagnostic.weak:['L1','L2'],daily,now);
-  var item=plan.find(function(p){return cetFilter==='all'||p.kind===cetFilter});
-  if(!item){cetQuestion=null;card.textContent='此队列暂无待学词。可切换队列，或在下次到期后继续。';return;}
-  var word=bank.find(function(w){return w.id===item.id}), english=cetDirection==='en';
-  var meaning=word.meaning.replace(new RegExp(word.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'［…］');
-  var options=[];
-  if (english) {
-    var alternatives=bank.filter(function(w){return w.level===word.level}).map(function(w){return w.meaning});
-    var distinct=Array.from(new Set((word.distractors||[]).concat(alternatives)));
-    var distractors=shuffle(distinct.filter(function(m){return m && m!==word.meaning})).slice(0,3);
-    options=shuffle([word.meaning].concat(distractors));
+  var available=bank.filter(function(w){return !progress.memory[w.id]?.permanent});
+  var entry=trail[cursor];
+  if (!entry) {
+    // Keep V2 priority and due dates while making all new words available in this mode.
+    var plan=CET6V2.buildPlan(available,progress.memory,
+      Object.assign(CET6V2.sanitizeSettings(progress.settings),{dailyLimit:bank.length,newLimit:bank.length}),
+      diagnostic?diagnostic.stage:'薄弱',diagnostic?diagnostic.weak:['L1','L2'],daily,now);
+    var item=plan[0];
+    if(item){
+      entry={item:item, word:bank.find(function(w){return w.id===item.id}), owner:owner};
+      trail[cursor]=entry;
+    }
   }
-  card.innerHTML='<div class="card"><div class="card-top"><div class="pills"><span class="pill">'+cetLabels[item.kind]+' · '+word.level+'</span><span class="pill dim">预测保留率 '+Math.round(CET6V2.retention(progress.memory[word.id])*100)+'%</span></div><span class="phonetic">今日 '+daily.done.length+' / '+progress.settings.dailyLimit+'</span></div>'+
-    (english?'<div class="word">'+escapeHtml(word.word)+'</div><div class="opt-zone"><div class="options">'+options.map(function(m,i){
-      return '<button type="button" class="opt" data-cet-option="'+i+'"><span class="idx">'+(i+1)+'</span><span class="txt">'+escapeHtml(m)+'</span></button>';
-    }).join('')+'</div></div>':'<div class="meaning">'+escapeHtml(meaning)+'</div><form id="cetAnswer" class="answer-row"><input class="answer-input" aria-label="英文拼写" placeholder="输入英文…" autocomplete="off" required><button class="btn primary">提交</button></form>')+
-    '<div class="answer-tools"><button type="button" class="btn flat" id="cetListen">听发音</button> <button type="button" class="btn flat" id="cetSkip">不认识</button></div><div id="cetResult" class="feedback"></div><div id="cetDetails" class="detail hidden"></div><div class="actions"><button type="button" class="btn primary hidden" id="cetNext">继续</button></div></div>';
-  var start=performance.now(), answered=false;
-  function answer(correct, clicked) {
-    if(answered||owner!==cetOwner()||!card.isConnected||$('view-cet6').classList.contains('hidden'))return;
-    var at=Date.now(), elapsed=performance.now()-start, latest=cetRead(owner);
+  var total=bank.length.toLocaleString(), done=coverage(bank,progress).toLocaleString();
+  function back(){if(cursor>0){cursor--;renderCet6();}}
+  if(!entry){
+    card.innerHTML='<p>全库已练 '+done+' / '+total+'。当前没有待学词，可在下次到期后继续。</p>'+
+      (cursor>0?'<button class="btn flat" id="cetPrev" type="button">3 上一词</button>':'');
+    if($('cetPrev'))$('cetPrev').onclick=back;
+    cetQuestion=function(e){if(e.key==='3'&&!e.repeat){e.preventDefault();back();}};
+    return;
+  }
+  if(entry.owner!==owner)return cetEntry();
+  var word=entry.word, current=progress.memory[word.id];
+  var reviewed=!!entry.savedAt || !!current?.permanent;
+  var revealed=reviewed, start=performance.now(), elapsed=0;
+  card.innerHTML='<div class="card"><div class="card-top"><div class="pills"><span class="pill">'+cetLabels[entry.item.kind]+' · '+escapeHtml(word.level)+'</span></div><span class="phonetic">全库已练 '+done+' / '+total+'</span></div>'+
+    '<div class="word">'+escapeHtml(word.word)+'</div>'+
+    '<div class="detail hidden" id="cetDetails"></div><div class="actions">'+
+    '<button class="btn primary" id="cetOne" type="button"></button>'+
+    '<button class="btn ghost" id="cetTwo" type="button"></button></div>'+
+    '<div class="answer-tools"><button class="btn flat" id="cetPrev" type="button">3 上一词</button>'+
+    '<button class="btn flat" id="cetForever" type="button">4 永久记住</button>'+
+    '<button class="btn flat" id="cetListen" type="button">听发音</button></div></div>';
+  function next(){cursor++;renderCet6();}
+  function paint(){
+    $('cetDetails').classList.toggle('hidden',!revealed);
+    if(revealed)$('cetDetails').textContent=[word.meaning,word.note,(word.confusables||[]).join('、'),
+      current?.permanent?'已永久记住':null].filter(Boolean).join(' · ');
+    $('cetOne').textContent=reviewed?'1 继续':revealed?'1 正确':'1 认识';
+    $('cetTwo').textContent=reviewed?'':revealed?'2 错误':'2 遗忘';
+    $('cetTwo').hidden=reviewed;
+    $('cetForever').disabled=!!current?.permanent;
+    $('cetPrev').disabled=cursor===0;
+  }
+  function grade(correct, permanent) {
+    if(!card.isConnected || owner!==cetOwner() || $('view-cet6').classList.contains('hidden'))return;
+    var at=Date.now(), latest=cetRead(owner), existing=latest.memory[word.id];
+    if(existing?.permanent)return next();
     var day=latest.daily.date===CET6V2.localDate(at)?latest.daily:CET6V2.newDaily(at);
-    if(day.done.includes(word.id)){renderCet6();return;}
-    var grade=correct?(elapsed<=3000?'fast':'slow'):'wrong';
-    var memory=CET6V2.updateMemory(word,latest.memory[word.id],grade,elapsed,latest.settings.retention,at,english?'词义遗忘':'产出错误');
-    latest.memory[word.id]=memory;
-    day.done.push(word.id);
-    if(item.kind==='new'){day.newDone++; day.newIds=(day.newIds||[]).concat(word.id);}
-    day.items=day.items.filter(function(x){return x.id!==word.id});
+    if (!permanent && day.done.includes(word.id)) return next();
+    var ms=revealed?elapsed:performance.now()-start;
+    // A permanent mark on a previously graded card must not add another review.
+    var record=permanent&&existing?.learned?existing:CET6V2.updateMemory(word,existing,
+      correct?(ms<=3000?'fast':'slow'):'wrong',ms,latest.settings.retention,at,'词义遗忘');
+    latest.memory[word.id]=permanent?Object.assign({},record,{permanent:true,last:at,due:null}):record;
+    if(!day.done.includes(word.id)){
+      day.done.push(word.id);
+      if(entry.item.kind==='new'&&!existing?.learned){
+        day.newDone++;day.newIds=(day.newIds||[]).concat(word.id);
+      }
+    }
+    day.items=day.items.filter(function(x){return x.id!==word.id;});
     latest.daily=day;
     if(!cetSave(owner,latest))return;
-    answered=true;scheduleSync();
-    card.querySelectorAll('[data-cet-option]').forEach(function(button){
-      button.disabled=true;
-      if(options[+button.dataset.cetOption]===word.meaning)button.classList.add('is-correct');
-      else if(button===clicked)button.classList.add('sel-wrong');
-    });
-    if ($('cetAnswer')) $('cetAnswer').querySelectorAll('input,button').forEach(function(x){x.disabled=true});
-    $('cetSkip').disabled=true;
-    $('cetResult').textContent=(correct?(grade==='fast'?'答对 · 快速回忆':'答对 · 慢速回忆'):'答错／未回忆出')+' · 下次到期 '+new Date(memory.due).toLocaleString();
-    $('cetDetails').classList.remove('hidden');
-    $('cetDetails').textContent=[word.word,word.meaning,word.note,(word.confusables||[]).join('、')].filter(Boolean).join(' · ');
-    $('cetNext').classList.remove('hidden');$('cetNext').focus();
+    entry.savedAt=at;
+    scheduleSync();
+    next();
   }
-  card.querySelectorAll('[data-cet-option]').forEach(function(button){button.onclick=function(){answer(options[+button.dataset.cetOption]===word.meaning,button)}});
-  if($('cetAnswer'))$('cetAnswer').onsubmit=function(e){
-    e.preventDefault();
-    answer(CET6V2.normalizeAnswer(this.querySelector('input').value)===CET6V2.normalizeAnswer(word.word));
+  $('cetOne').onclick=function(){
+    if(reviewed)return next();
+    if(revealed)return grade(true,false);
+    elapsed=performance.now()-start;revealed=true;paint();
   };
-  $('cetListen').onclick=function(){speak(word.word)};
-  $('cetSkip').onclick=function(){answer(false)};
-  $('cetNext').onclick=renderCet6;
+  $('cetTwo').onclick=function(){if(!reviewed)grade(false,false);};
+  $('cetPrev').onclick=back;
+  $('cetForever').onclick=function(){grade(true,true);};
+  $('cetListen').onclick=function(){speak(word.word);};
   cetQuestion=function(e){
-    if(!answered&&english&&/^[1-4]$/.test(e.key)&&!e.target.matches('input,select,textarea')){
-      var option=card.querySelector('[data-cet-option="'+(Number(e.key)-1)+'"]');
-      if(option){e.preventDefault();option.click();}
-    }
+    if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,[contenteditable]'))return;
+    var button=$(({1:'cetOne',2:'cetTwo',3:'cetPrev',4:'cetForever'})[e.key]);
+    if(button&&!button.hidden&&!button.disabled){e.preventDefault();button.click();}
   };
+  paint();
 }
-
-return {entry:cetEntry, read:cetRead, acceptRemote:cetAcceptRemote, keydown:function(e){if(cetQuestion)cetQuestion(e)}};
+return {entry:cetEntry, read:cetRead, acceptRemote:cetAcceptRemote, populateCard:populateCard,
+  keydown:function(e){if(cetQuestion)cetQuestion(e);}};
 }
