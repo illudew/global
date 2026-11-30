@@ -2,10 +2,11 @@ function createCet6Study(deps) {
 'use strict';
 var {$, tryGet, trySet, toast, showView, escapeHtml, speak, scheduleSync, accountId} = deps;
 /* Global presentation; the queue and feedback use the original V2 scheduler. */
-var cetBank, cetQuestion, trail = [], cursor = 0, reviewOnly = false;
+var cetBank, cetQuestion, trail = [], cursor = 0, mode = 'auto';
 var earlySeen = new Set();
 var lastSpokenEntry = null;
-var cetLabels = {due:'到期复习', consolidate:'重点巩固', new:'新词', early:'提前复习'};
+var cetLabels = {due:'到期复习', consolidate:'重点巩固', new:'新词', early:'提前复习', sprint:'全库快刷', focus:'重点复盘'};
+var MISS_DELAY = 10 * 60000, SLOW_DELAY = 20 * 60000, SPRINT_GROUP = 100;
 
 function cetOwner() { return accountId() || 'guest'; }
 function cetRead(owner) {
@@ -59,9 +60,15 @@ function cetEntry() {
   lastSpokenEntry = null;
   trail = [];
   cursor = 0;
-  reviewOnly = false;
+  mode = 'auto';
   earlySeen.clear();
   showView('cet6');
+  renderCet6();
+}
+function changeMode(next) {
+  mode = next;
+  trail = [];
+  cursor = 0;
   renderCet6();
 }
 function renderCet6() {
@@ -72,7 +79,7 @@ function renderCet6() {
     '<p class="tiny">快捷键：1 认识／正确 · 2 遗忘／错误 · 3 上一词 · 4 永久记住／取消永久记住</p>'+
     '<p class="tiny"><button class="btn flat" id="cetAccount" type="button">账号与同步</button> <button class="btn flat" id="cetImport" type="button">导入本机 V2／访客进度</button> <a href="cet6/index.html">V2 诊断与原版工具</a></p>'+
     '<details id="cetPermanentList"><summary>管理永久记住的单词</summary><div id="cetPermanentItems">正在读取记录…</div></details>'+
-    '<div id="cetProgress"></div><div id="cetReviewStatus"></div><div id="cetCard" aria-live="polite">正在加载六级专项…</div>';
+    '<div id="cetProgress"></div><div id="cetReviewStatus"></div><div id="cetSprint"></div><div id="cetCard" aria-live="polite">正在加载六级专项…</div>';
   $('cetBack').onclick = function(){cetQuestion=null;showView('cats')};
   $('cetAccount').onclick = function(){cetQuestion=null;showView('settings')};
   $('cetImport').onclick=function(){
@@ -109,6 +116,36 @@ function coverage(bank, progress) {
     var record=progress.memory[word.id];
     return count + Number(!!(record && (record.learned || record.permanent)));
   },0);
+}
+function renderSprint(bank, memory, daily, now) {
+  var done = new Set(daily.done);
+  var answered = 0, skipped = 0, remaining = [], focus = [], waitingUntil = Infinity;
+  bank.forEach(function(word){
+    var record = memory[word.id];
+    if (done.has(word.id)) answered++;
+    else if (record?.permanent) skipped++;
+    else if (mode === 'sprint') remaining.push({id:word.id,kind:'sprint'});
+    if (!record?.focusDue || record.permanent) return;
+    if (record.focusDue <= now) focus.push({id:word.id,kind:'focus'});
+    else waitingUntil = Math.min(waitingUntil, record.focusDue);
+  });
+  var left = bank.length - answered - skipped;
+  var groupLeft = left ? Math.min(left, SPRINT_GROUP - answered % SPRINT_GROUP) : 0;
+  var detail = '今日已过 '+answered.toLocaleString()+' / '+bank.length.toLocaleString()+' · 待过 '+left.toLocaleString()+
+    ' · 永久免复习跳过 '+skipped.toLocaleString();
+  var focusText = '可复盘 '+focus.length.toLocaleString()+' 词'+(Number.isFinite(waitingUntil)
+    ? ' · 下一批 '+new Date(waitingUntil).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : '');
+  var box = $('cetSprint');
+  box.innerHTML = '<div class="answer-tools">'+
+    '<button class="btn '+(mode==='sprint'?'primary':'flat')+'" type="button" id="cetSprintStart">今日全库快刷</button>'+
+    '<button class="btn '+(mode==='focus'?'primary':'flat')+'" type="button" id="cetFocusStart">重点复盘（'+focus.length.toLocaleString()+'）</button></div>'+
+    '<p class="tiny">'+escapeHtml(detail+' · '+focusText)+'</p>'+
+    (mode==='sprint'?'<p class="tiny">每 100 词一组。本组还剩 '+groupLeft+' 词。今日快刷自动保存。遗忘和慢答分别在 10、20 分钟后可复盘。</p>':'');
+  $('cetSprintStart').setAttribute('aria-pressed',String(mode==='sprint'));
+  $('cetFocusStart').setAttribute('aria-pressed',String(mode==='focus'));
+  $('cetSprintStart').onclick=function(){changeMode('sprint');};
+  $('cetFocusStart').onclick=function(){changeMode('focus');};
+  return {remaining:remaining,focus:focus,waitingUntil:waitingUntil};
 }
 function populateCard(button) {
   if(typeof CET6V2==='undefined')return;
@@ -175,16 +212,17 @@ function cetRenderQuestion(card, bank, owner) {
   var info=due.length?'到期复习 '+due.length+' 词 · 随机出词。':
     upcoming.length?'暂无到期词。下一批到期：'+new Date(nextDue).toLocaleString()+'。':'暂无已学词可复习。';
   $('cetReviewStatus').innerHTML='<p class="tiny">'+escapeHtml(info)+' <button class="btn flat" type="button" id="cetReviewToggle">'+
-    (reviewOnly?'返回自动学习':'只复习已学词')+'</button></p>';
+    (mode==='auto'?'只复习已学词':'返回自动学习')+'</button></p>';
   $('cetReviewToggle').onclick=function(){
-    reviewOnly=!reviewOnly;
-    trail=[];cursor=0;
-    renderCet6();
+    changeMode(mode==='auto'?'review':'auto');
   };
+  var sprint=renderSprint(bank,progress.memory,daily,now);
   var entry=trail[cursor];
   if (!entry) {
     var candidates=due.slice();
-    if(reviewOnly){
+    if(mode==='sprint')candidates=sprint.remaining;
+    else if(mode==='focus')candidates=sprint.focus;
+    else if(mode==='review'){
       upcoming.forEach(function(item){
         if(!earlySeen.has(item.id))candidates.push({id:item.id,kind:'early'});
       });
@@ -201,8 +239,10 @@ function cetRenderQuestion(card, bank, owner) {
         }
       });
     }
-    var restoredNow=due.filter(function(item){return item.restored;});
-    if(restoredNow.length)candidates=restoredNow;
+    if(mode==='auto'||mode==='review'){
+      var restoredNow=due.filter(function(item){return item.restored;});
+      if(restoredNow.length)candidates=restoredNow;
+    }
     var item=candidates[Math.floor(Math.random()*candidates.length)];
     if(item){
       entry={item:item, word:bank.find(function(w){return w.id===item.id}), owner:owner};
@@ -218,7 +258,10 @@ function cetRenderQuestion(card, bank, owner) {
   function back(){if(cursor>0){cursor--;renderCet6();}}
   if(!entry){
     lastSpokenEntry=null;
-    card.innerHTML='<p>全库已练 '+done+' / '+total+'。当前没有待学词，可在下次到期后继续。</p>'+
+    var empty=mode==='sprint'?'今日全库快刷已完成。可以复盘遗忘和慢答词。':
+      mode==='focus'?(Number.isFinite(sprint.waitingUntil)?'本批已完成。等下一批到期后，点击「重点复盘」继续。':'暂无待复盘的遗忘或慢答词。'):
+      '全库已练 '+done+' / '+total+'。当前没有待学词，可在下次到期后继续。';
+    card.innerHTML='<p>'+escapeHtml(empty)+'</p>'+
       (cursor>0?'<button class="btn flat" id="cetPrev" type="button">3 上一词</button>':'');
     if($('cetPrev'))$('cetPrev').onclick=back;
     cetQuestion=function(e){if(e.key==='3'&&!e.repeat){e.preventDefault();back();}};
@@ -254,16 +297,25 @@ function cetRenderQuestion(card, bank, owner) {
     var day=latest.daily.date===CET6V2.localDate(at)?latest.daily:CET6V2.newDaily(at);
     var dueNow=existing?.learned && existing.last+CET6V2.interval(existing.S,CET6V2.sanitizeSettings(latest.settings).retention)<=at;
     var early=entry.item.kind==='early' && existing?.learned && !earlySeen.has(word.id);
-    if (!permanent && day.done.includes(word.id) && !restored(existing) && !dueNow && !early) return next();
+    var focusReady=!!(existing?.focusDue && existing.focusDue<=at);
+    var focused=entry.item.kind==='focus' && focusReady;
+    var alreadyDone=day.done.includes(word.id);
+    if(!permanent && entry.item.kind==='sprint' && alreadyDone)return next();
+    if(!permanent && entry.item.kind==='focus' && !focused)return next();
+    if(!permanent && alreadyDone && !restored(existing) && !dueNow && !early && !focused)return next();
     at=Math.max(at,existing?markTime(existing)+1:0);
     var ms=revealed?elapsed:performance.now()-start;
     // A permanent mark on a previously graded card must not add another review.
+    var feedback=correct?(ms<=3000?'fast':'slow'):'wrong';
     var record=permanent&&existing?.learned?existing:CET6V2.updateMemory(word,existing,
-      correct?(ms<=3000?'fast':'slow'):'wrong',ms,latest.settings.retention,at,'词义遗忘');
+      feedback,ms,latest.settings.retention,at,'词义遗忘');
+    if(permanent || (feedback==='fast' && focusReady))delete record.focusDue;
+    else if(feedback==='wrong')record.focusDue=at+MISS_DELAY;
+    else if(feedback==='slow')record.focusDue=at+SLOW_DELAY;
     latest.memory[word.id]=permanent?Object.assign({},record,{permanent:true,permanentAt:at,last:at,due:null}):record;
-    if(!day.done.includes(word.id)){
+    if(!alreadyDone){
       day.done.push(word.id);
-      if(entry.item.kind==='new'&&!existing?.learned){
+      if(!existing?.learned){
         day.newDone++;day.newIds=(day.newIds||[]).concat(word.id);
       }
     }
@@ -271,7 +323,7 @@ function cetRenderQuestion(card, bank, owner) {
     latest.daily=day;
     if(!cetSave(owner,latest))return;
     entry.savedAt=at;
-    if(reviewOnly)earlySeen.add(word.id);
+    if(mode==='review')earlySeen.add(word.id);
     scheduleSync();
     if(!correct && !revealed){renderCet6();return;}
     next();

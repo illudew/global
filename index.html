@@ -2584,7 +2584,18 @@ function mergeState(a,b){
   return out;
 }
 function markSynced(at){state.sync.lastAt=at||Date.now();persistLocal();refreshSyncDot();var el=$('acctLast');if(el)el.textContent=new Date(state.sync.lastAt).toLocaleString()}
-function scheduleSync(){if(!sbUser||!state.sync||!state.sync.auto)return;if(syncTimer)clearTimeout(syncTimer);syncTimer=setTimeout(function(){cloudSyncSmart(true)},4000)}
+var cetSyncDeadline=0;
+function scheduleSync(duringCet6){
+  if(!sbUser||!state.sync||!state.sync.auto)return;
+  var now=Date.now(), owner=sbUser.id;
+  if(duringCet6&&!cetSyncDeadline)cetSyncDeadline=now+30000;
+  if(syncTimer)clearTimeout(syncTimer);
+  var wait=cetSyncDeadline?Math.min(4000,Math.max(0,cetSyncDeadline-now)):4000;
+  syncTimer=setTimeout(function(){
+    syncTimer=null;cetSyncDeadline=0;
+    if(sbUser&&sbUser.id===owner&&state.sync.auto)cloudSyncSmart(true);
+  },wait);
+}
 function cloudPush(silent){
   if(!sbUser){if(!silent)toast('请先登录');return Promise.resolve(false)}
   syncing=true;refreshSyncDot();
@@ -2834,7 +2845,7 @@ function registerSW(){
 }
 var cet6=typeof createCet6Study==='function'?createCet6Study({
   $:$, tryGet:tryGet, trySet:trySet, toast:toast, showView:showView,
-  escapeHtml:escapeHtml, speak:speak, scheduleSync:scheduleSync,
+  escapeHtml:escapeHtml, speak:speak, scheduleSync:function(){scheduleSync(true);},
   accountId:function(){return sbUser && sbUser.id;}
 }):{entry:function(){toast('六级专项未加载，请刷新后重试')},acceptRemote:function(){},keydown:function(){}};
 boot();
