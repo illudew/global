@@ -598,6 +598,7 @@ html[data-theme="light"] .toast{background:#20293a;color:#f4f7fc;border-color:#3
     <section id="view-home" class="view"></section>
     <section id="view-cats" class="view hidden"></section>
     <section id="view-lists" class="view hidden"></section>
+    <section id="view-cet6" class="view hidden"></section>
     <section id="view-study" class="view hidden"></section>
     <section id="view-rush" class="view hidden"></section>
     <section id="view-stats" class="view hidden"></section>
@@ -606,6 +607,8 @@ html[data-theme="light"] .toast{background:#20293a;color:#f4f7fc;border-color:#3
   </main>
 </div>
 <div id="toast" class="toast"></div>
+<script src="cet6/scheduler.js"></script>
+<script src="cet6/global-study.js"></script>
 <script>
 window.__startApp=function(){
 'use strict';
@@ -1214,7 +1217,7 @@ function renderHome(){
      '<button class="home-btn" id="homeSearch" type="button"><span class="hb-ico">⌕</span><span class="hb-t">单词搜索</span><span class="hb-s">查词 / 音标 / 例句</span></button>'+
      '<button class="home-btn" id="homeSet" type="button"><span class="hb-ico">◌</span><span class="hb-t">设置</span><span class="hb-s">偏好 / 云端 / 数据</span></button>'+
    '</div>';
-  var independent=document.createElement('a');independent.className='home-btn';independent.href='cet6/index.html';independent.textContent='六级专项 V2（独立学习，不计入 Potential）';el.querySelector('.home-grid').appendChild(independent);
+  var independent=document.createElement('a');independent.className='home-btn';independent.href='#cet6';independent.onclick=function(e){e.preventDefault();cet6.entry()};independent.textContent='六级专项 V2（独立学习，不计入 Potential）';el.querySelector('.home-grid').appendChild(independent);
   $('homeStudy').onclick=function(){showView('cats')};
   $('homeRush').onclick=function(){showView('rush')};
   $('homeStats').onclick=function(){showView('stats')};
@@ -1283,7 +1286,7 @@ function renderCats(){
      var pct=tot?Math.round(done/tot*100):0;
      return '<button class="cat-card" data-cat="'+c.k+'" type="button"><div class="cc-t">'+escapeHtml(c.n)+' <span class="bandtag cat-'+c.band+'">'+c.band+'</span></div><div class="cc-s">'+c.count+' 词 · '+c.lists.length+' 个 List · 进度 '+done+'/'+tot+'</div><div class="cc-bar"><i style="width:'+pct+'%"></i></div></button>';
    }).join('')+'</div>';
-  var independent=document.createElement('a');independent.href='cet6/index.html';independent.textContent='六级专项 V2（独立词库，不计入 Potential）';el.appendChild(independent);
+  var independent=document.createElement('a');independent.href='#cet6';independent.onclick=function(e){e.preventDefault();cet6.entry()};independent.textContent='六级专项 V2（独立词库，不计入 Potential）';el.appendChild(independent);
   $('catsBack').onclick=function(){showView('home')};
   el.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){curCatKey=b.dataset.cat;showView('lists')}});
 }
@@ -2475,11 +2478,48 @@ function sbRestore(){
     sbUser=r&&r.data&&r.data.session?r.data.session.user:null;return sbUser;
   }).catch(function(e){sbErr(e);return null});
 }
-function sbPull(){return loadSB().then(function(sb){return sb.from(SB.table).select('data,updated_at').eq('user_id',sbUser.id).maybeSingle()})}
-function sbPush(){return loadSB().then(function(sb){return sb.from(SB.table).upsert({user_id:sbUser.id,data:state,updated_at:new Date().toISOString()})})}
+function sbPull(){
+  var owner=sbUser.id;
+  return loadSB().then(function(sb){return sb.from(SB.table).select('data,updated_at').eq('user_id',owner).maybeSingle()}).then(function(r){
+    if(!sbUser||sbUser.id!==owner)throw Error('账号已切换，请重新同步');
+    if(!r.error&&r.data&&r.data.data)cet6.acceptRemote(owner,r.data.data.cet6V2);
+    return r;
+  });
+}
+function sbPush(){
+  var owner=sbUser.id;
+  function write(attempt){
+    if(!sbUser||sbUser.id!==owner)return Promise.reject(Error('账号已切换，请重新同步'));
+    return sbPull().then(function(r){
+      if(r.error)throw r.error;
+      return loadSB().then(function(sb){
+        if(!sbUser||sbUser.id!==owner)throw Error('账号已切换，请重新同步');
+        var data=Object.assign({},state);
+        if(typeof CET6V2!=='undefined'&&cet6.read)data.cet6V2=cet6.read(owner);
+        else if(r.data&&r.data.data)data.cet6V2=r.data.data.cet6V2;
+        var table=sb.from(SB.table);
+        var updatedAt=new Date(Math.max(Date.now(),r.data?(Date.parse(r.data.updated_at)||0)+1:0)).toISOString();
+        var row={data:data,updated_at:updatedAt};
+        if(r.data){
+          return table.update(row).eq('user_id',owner).eq('updated_at',r.data.updated_at).select('user_id').then(function(result){
+            if(!result.error&&!result.data.length&&attempt<3)return write(attempt+1);
+            if(!result.error&&!result.data.length)throw Error('其他设备正在更新进度，请重试');
+            return result;
+          });
+        }
+        return table.insert(Object.assign({user_id:owner},row)).then(function(result){
+          return result.error&&result.error.code==='23505'&&attempt<3?write(attempt+1):result;
+        });
+      });
+    });
+  }
+  return write(0);
+}
 /* 云端数据落地后的刷新：正在背单词时不打断这一轮（只刷新头部指标），
    否则才回到首页。避免自动同步把用户从学习界面弹出去。 */
 function refreshAfterRemote(){
+  if (!$('view-cet6').classList.contains('hidden')) {refreshStreak();return;}
+
   if(session&&session.queue.length){refreshStreak();refreshSyncDot();return}
   session=null;renderAll();
 }
@@ -2567,8 +2607,7 @@ function cloudSyncSmart(silent){
       var merged=mergeState(state,remote.data);merged.sync.lastAt=remoteAt;
       state=merged;persistLocal();refreshAfterRemote();refreshSyncDot();
       if(!silent)toast('已合并云端与本机进度');
-      cloudPush(true);
-      return true;
+      return cloudPush(true);
     }
     return cloudPush(true).then(function(ok){if(ok&&!silent)toast('已同步到云端');return ok});
   }).catch(function(e){sbErr(e);if(!silent)toast('同步失败：'+sbLastErr);return false});
@@ -2624,6 +2663,11 @@ function hotkeysOf(){
 }
 function hkHit(e,action){var want=(hotkeysOf()[action]||'').toLowerCase();var got=(e.key||'').toLowerCase();return want&&got===want}
 document.addEventListener('keydown',function(e){
+  if (!$('view-cet6').classList.contains('hidden')) {
+    cet6.keydown(e);
+    return;
+  }
+
   var tag=e.target&&e.target.tagName;
   if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return; /* 输入框里不劫持答题快捷键 */
   if(e.repeat)return;  /* 长按不要重复触发 */
@@ -2779,6 +2823,11 @@ function registerSW(){
   if(location.protocol!=='http:'&&location.protocol!=='https:')return;
   navigator.serviceWorker.register('sw.js').catch(function(){});
 }
+var cet6=typeof createCet6Study==='function'?createCet6Study({
+  $:$, tryGet:tryGet, trySet:trySet, toast:toast, showView:showView,
+  escapeHtml:escapeHtml, shuffle:shuffle, speak:speak, scheduleSync:scheduleSync,
+  accountId:function(){return sbUser && sbUser.id;}
+}):{entry:function(){toast('六级专项未加载，请刷新后重试')},acceptRemote:function(){},keydown:function(){}};
 boot();
 registerSW();
 };

@@ -76,3 +76,16 @@ cd desktop && npm install && npm start
 ## License
 
 [MIT](file:///workspace/LICENSE) © illudew
+
+## 六级专项 V2
+
+从首页或词库选择页打开六级专项，在 Global 卡片内完成英译汉选择或中译英拼写。队列、答题反馈、稳定性和到期时间使用 `words-cet6` 的 V2 调度代码。六级专项有独立存档，不纳入 Potential。
+
+在「设置 → 云端账号」登录后，六级进度随原账号同步，保存在该账号的 `words_progress.data.cet6V2` 字段，无需新增数据库表。访客和不同账号使用各自的本地档案。可通过「导入本机 V2／访客进度」把当前浏览器中的旧 V2 或访客记录合并到当前档案。原版 V2 诊断工具保留独立本机记录，需要通过该入口导入其结果。
+
+修改 V2 调度源码后，从仓库根目录重新生成共享脚本：
+
+```sh
+npm --prefix words-cet6 ci
+words-cet6/node_modules/.bin/esbuild words-cet6/src/global-bridge.ts --bundle --format=iife --global-name=CET6V2 --outfile=cet6/scheduler.js
+```

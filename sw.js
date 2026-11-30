@@ -1,10 +1,12 @@
 /* WORDS Service Worker —— 离线可用（词库见 words.json，联网仅用于在线发音） */
-var CACHE = 'words-v7-65';
+var CACHE = 'words-v7-66';
 var ASSETS = [
   './',
   './index.html',
   './words.json',
   './cet6/index.html',
+  './cet6/scheduler.js',
+  './cet6/global-study.js',
   './cet6/words.json',
   './cet6/sources.json',
   './cet6/assets/index-CHE4iscU.js',
