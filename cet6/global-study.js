@@ -4,6 +4,7 @@ var {$, tryGet, trySet, toast, showView, escapeHtml, speak, scheduleSync, accoun
 /* Global presentation; the queue and feedback use the original V2 scheduler. */
 var cetBank, cetQuestion, trail = [], cursor = 0, reviewOnly = false;
 var earlySeen = new Set();
+var lastSpokenEntry = null;
 var cetLabels = {due:'到期复习', consolidate:'重点巩固', new:'新词', early:'提前复习'};
 
 function cetOwner() { return accountId() || 'guest'; }
@@ -55,6 +56,7 @@ function cetAcceptRemote(owner, data) {
 }
 function cetEntry() {
   cetQuestion = null;
+  lastSpokenEntry = null;
   trail = [];
   cursor = 0;
   reviewOnly = false;
@@ -215,6 +217,7 @@ function cetRenderQuestion(card, bank, owner) {
     '<div class="cc-bar" role="progressbar" aria-label="全库已练进度" aria-valuemin="0" aria-valuemax="'+bank.length+'" aria-valuenow="'+covered+'" aria-valuetext="'+percent+'%"><i style="width:'+pct+'%"></i></div>';
   function back(){if(cursor>0){cursor--;renderCet6();}}
   if(!entry){
+    lastSpokenEntry=null;
     card.innerHTML='<p>全库已练 '+done+' / '+total+'。当前没有待学词，可在下次到期后继续。</p>'+
       (cursor>0?'<button class="btn flat" id="cetPrev" type="button">3 上一词</button>':'');
     if($('cetPrev'))$('cetPrev').onclick=back;
@@ -297,6 +300,10 @@ function cetRenderQuestion(card, bank, owner) {
     if(button&&!button.hidden&&!button.disabled){e.preventDefault();button.click();}
   };
   paint();
+  if(lastSpokenEntry!==entry){
+    lastSpokenEntry=entry;
+    speak(word.word);
+  }
 }
 return {entry:cetEntry, read:cetRead, acceptRemote:cetAcceptRemote, populateCard:populateCard,
   keydown:function(e){if(cetQuestion)cetQuestion(e);}};
