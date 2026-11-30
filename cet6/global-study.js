@@ -67,7 +67,7 @@ function renderCet6() {
   var el = $('view-cet6'), owner = cetOwner();
   el.innerHTML = '<div class="crumb"><button class="back" id="cetBack" type="button">返回</button><span class="crumb-t">六级专项 V2</span></div>'+
     '<p class="tiny">V2 到期复习与记忆排程 · 不计入 Potential · '+(accountId()?'账号进度':'访客进度')+'</p>'+
-    '<p class="tiny">快捷键：1 认识／正确 · 2 遗忘／错误 · 3 上一词 · 4 永久记住</p>'+
+    '<p class="tiny">快捷键：1 认识／正确 · 2 遗忘／错误 · 3 上一词 · 4 永久记住／取消永久记住</p>'+
     '<p class="tiny"><button class="btn flat" id="cetAccount" type="button">账号与同步</button> <button class="btn flat" id="cetImport" type="button">导入本机 V2／访客进度</button> <a href="cet6/index.html">V2 诊断与原版工具</a></p>'+
     '<details id="cetPermanentList"><summary>管理永久记住的单词</summary><div id="cetPermanentItems">正在读取记录…</div></details>'+
     '<div id="cetProgress"></div><div id="cetReviewStatus"></div><div id="cetCard" aria-live="polite">正在加载六级专项…</div>';
@@ -116,6 +116,17 @@ function populateCard(button) {
     button.querySelector('.cc-bar i').style.width=(bank.length?100*done/bank.length:0)+'%';
   }).catch(function(){button.querySelector('.cc-s').textContent='词库加载失败 · 点击重试';});
 }
+function cancelPermanent(word,owner){
+  if(owner!==cetOwner()){cetEntry();return false;}
+  var progress=cetRead(owner),record=progress.memory[word.id];
+  if(!record?.permanent)return false;
+  progress.memory[word.id]=Object.assign({},record,{permanent:false,
+    permanentAt:Math.max(Date.now(),markTime(record)+1,record.last+1),due:Date.now()});
+  if(!cetSave(owner,progress))return false;
+  scheduleSync();
+  toast('已恢复复习：'+word.word);
+  return true;
+}
 function renderPermanentList(bank, owner) {
   var records=cetRead(owner).memory;
   var words=bank.filter(function(word){return records[word.id]?.permanent;});
@@ -134,17 +145,7 @@ function renderPermanentList(bank, owner) {
       button.className='btn flat';
       button.textContent='取消永久记住';
       button.setAttribute('aria-label','取消永久记住：'+word.word);
-      button.onclick=function(){
-        if(owner!==cetOwner())return cetEntry();
-        var progress=cetRead(owner),record=progress.memory[word.id];
-        if(!record?.permanent)return;
-        progress.memory[word.id]=Object.assign({},record,{permanent:false,
-          permanentAt:Math.max(Date.now(),markTime(record)+1,record.last+1),due:Date.now()});
-        if(!cetSave(owner,progress))return;
-        scheduleSync();
-        toast('已恢复复习：'+word.word);
-        cetEntry();
-      };
+      button.onclick=function(){if(cancelPermanent(word,owner))cetEntry();};
       row.append(button);
       items.append(row);
     });
@@ -240,7 +241,7 @@ function cetRenderQuestion(card, bank, owner) {
     $('cetOne').textContent=reviewed?'1 继续':revealed?'1 正确':'1 认识';
     $('cetTwo').textContent=reviewed?'':revealed?'2 错误':'2 遗忘';
     $('cetTwo').hidden=reviewed;
-    $('cetForever').disabled=!!current?.permanent;
+    $('cetForever').textContent=current?.permanent?'4 取消永久记住':'4 永久记住';
     $('cetPrev').disabled=cursor===0;
   }
   function grade(correct, permanent) {
@@ -278,7 +279,16 @@ function cetRenderQuestion(card, bank, owner) {
   };
   $('cetTwo').onclick=function(){if(!reviewed)grade(false,false);};
   $('cetPrev').onclick=back;
-  $('cetForever').onclick=function(){grade(true,true);};
+  $('cetForever').onclick=function(){
+    if(cetRead(owner).memory[word.id]?.permanent){
+      if(cancelPermanent(word,owner)){
+        trail[cursor]={item:{id:word.id,kind:'due'},word:word,owner:owner};
+        renderCet6();
+      }
+      return;
+    }
+    grade(true,true);
+  };
   $('cetListen').onclick=function(){speak(word.word);};
   cetQuestion=function(e){
     if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,[contenteditable]'))return;
