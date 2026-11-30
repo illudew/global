@@ -1,10 +1,14 @@
 /* WORDS Service Worker —— 离线可用（词库见 words.json，联网仅用于在线发音） */
-var CACHE = 'words-v7-64';
+var CACHE = 'words-v7-65';
 var ASSETS = [
   './',
   './index.html',
   './words.json',
-  './confusables/cet6-culture.html',
+  './cet6/index.html',
+  './cet6/words.json',
+  './cet6/sources.json',
+  './cet6/assets/index-CHE4iscU.js',
+  './cet6/assets/index-Crzn-llQ.css',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
@@ -44,6 +48,18 @@ self.addEventListener('fetch', function (e) {
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return; /* 在线词典等跨域请求直接放行 */
+
+  var scope = new URL(self.registration.scope);
+  if (!url.pathname.startsWith(scope.pathname)) return;
+  if (url.pathname.startsWith(new URL('cet6/', scope).pathname)) {
+    var key = url.pathname === new URL('cet6/', scope).pathname
+      ? new URL('cet6/index.html', scope).href : req;
+    e.respondWith(caches.open(CACHE).then(function (cache) {
+      return cache.match(key).then(function (hit) { return hit || fetch(req); });
+    }));
+    return;
+  }
+  if (url.pathname === new URL('confusables/cet6-culture.html', scope).pathname) return;
 
   /* 页面导航：网络优先，失败时回退到离线缓存 */
   if (req.mode === 'navigate') {

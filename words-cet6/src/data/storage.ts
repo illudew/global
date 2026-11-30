@@ -1,0 +1,9 @@
+import type {State,Settings} from './types';import {newDaily,localDate} from '../algorithms/scheduler';
+export const STORAGE_KEY='words-cet6.v1';
+export const DEFAULT_SETTINGS:Settings={retention:.85,newLimit:30,dailyLimit:100};
+export const initialState=():State=>({version:1,additions:[],builtin:true,memory:{},history:[],settings:{...DEFAULT_SETTINGS},daily:newDaily()});
+export function sanitizeSettings(s:Partial<Settings>):Settings{const n=(x:unknown,d:number,min:number,max:number)=>typeof x==='number'&&Number.isFinite(x)?Math.min(max,Math.max(min,x)):d;const dailyLimit=Math.round(n(s.dailyLimit,100,1,2000));return {retention:n(s.retention,.85,.5,.99),dailyLimit,newLimit:Math.min(dailyLimit,Math.round(n(s.newLimit,30,0,1000)))};}
+export function loadState():{state:State;error:string}{try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return {state:initialState(),error:''};const p=JSON.parse(raw) as State;if(p.version!==1||!Array.isArray(p.additions)||!Array.isArray(p.history)||!p.memory||!p.daily||!p.settings)throw Error('存档结构异常');return {state:{...p,settings:sanitizeSettings(p.settings),daily:p.daily.date===localDate()?p.daily:newDaily()},error:''};}catch(e){return {state:initialState(),error:`读取存档失败：${String(e)}。旧存档不会自动覆盖，请先导出原始备份或重置。`};}}
+export function saveState(s:State){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s));return '';}catch(e){return '本地保存失败（可能超出存储配额或浏览器禁用存储），请立即导出备份。'+String(e);}}
+export function downloadJSON(name:string,value:unknown){const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'});const href=URL.createObjectURL(blob);const a=document.createElement('a');a.href=href;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(href),1000);}
+export function resetData(){localStorage.removeItem(STORAGE_KEY);localStorage.removeItem('words-cet6.session');}

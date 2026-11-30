@@ -24,6 +24,10 @@
       },
       {
         "from": "../words.json"
+      },
+      {
+        "from": "../cet6",
+        "to": "cet6"
       }
     ],
     "directories": {

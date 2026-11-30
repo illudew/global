@@ -1,0 +1,14 @@
+export const LEVELS=['L1','L2','L3','L4','L5'] as const;
+export type Level=typeof LEVELS[number];
+export type Word={id:string;word:string;meaning:string;level:Level;frequencyRank?:number;rankBasis?:string;tags:string[];sources:string[];distractors?:string[];note?:string;confusables?:string[];examCount?:number;examDocs?:number;answerCount?:number;levelBasis?:string};
+export type Recognition={id:string;level:Level;correct:boolean;ms:number;score:number;choice:string|null;correctMeaning:string};
+export type Production={id:string;word:string;answer:string;correct:boolean;ms:number};
+export type Layer={level:Level;N:number;n:number;sum:number;obs:number|null;corrected:number|null;p:number;sd:number;uncertainty:number;lo:number;hi:number};
+export type Stage='薄弱'|'基础'|'较熟'|'掌握较好'|'高频掌握';
+export type Result={id:string;date:number;bankSize:number;bankSignature:string;layers:Layer[];V:number;M:number;lo:number;hi:number;production:number;combined:number;stage:Stage;weak:Level[];falseKnown:string[];recognition:Recognition[];productionAnswers:Production[];stopReason:string};
+export type Feedback='fast'|'slow'|'wrong';
+export type Memory={id:string;learned:boolean;last:number;due:number;S:number;D:number;reviews:number;correct:number;streak:number;avgMs:number;errors:Record<string,number>;sources:string[];consolidate:boolean};
+export type Settings={retention:number;newLimit:number;dailyLimit:number};
+export type PlanItem={id:string;kind:'due'|'consolidate'|'new'};
+export type Daily={date:string;done:string[];newDone:number;items:PlanItem[]};
+export type State={version:1;additions:Word[];builtin:boolean;memory:Record<string,Memory>;history:Result[];settings:Settings;daily:Daily;};
