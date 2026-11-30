@@ -270,6 +270,7 @@ function cetRenderQuestion(card, bank, owner) {
     entry.savedAt=at;
     if(reviewOnly)earlySeen.add(word.id);
     scheduleSync();
+    if(!correct && !revealed){renderCet6();return;}
     next();
   }
   $('cetOne').onclick=function(){
