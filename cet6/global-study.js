@@ -18,8 +18,14 @@ function cetMerge(a, b) {
   var recent = (b.settingsAt || 0) > (a.settingsAt || 0) ? b : a;
   var memory = Object.assign(Object.create(null), a.memory);
   Object.keys(b.memory).forEach(function(id) {
-    var record = b.memory[id];
-    if (record && (!memory[id] || (record.permanent && !memory[id].permanent) || (!memory[id].permanent && record.last > memory[id].last))) memory[id] = record;
+    var record = b.memory[id], previous = memory[id];
+    if (!record) return;
+    if (!previous) {memory[id] = record; return;}
+    var newest = record.last > previous.last ? record : previous;
+    var mark = markTime(record) > markTime(previous) ? record : previous;
+    memory[id] = markTime(mark)
+      ? Object.assign({}, newest, {permanent:!!mark.permanent, permanentAt:markTime(mark)})
+      : newest;
   });
   var daily = a.daily.date > b.daily.date ? a.daily : b.daily;
   if (a.daily.date === b.daily.date) {
@@ -34,6 +40,8 @@ function cetMerge(a, b) {
     additions:CET6V2.mergeBank(a.additions,b.additions)
   });
 }
+function markTime(record) {return record.permanentAt || (record.permanent ? record.last : 0);}
+function restored(record) {return !!(record && record.permanent===false && record.permanentAt>=record.last);}
 function cetSave(owner, progress) {
   if (trySet('global-cet6-v2:' + owner, JSON.stringify(progress))) return true;
   toast('六级进度保存失败，请检查浏览器存储空间');
@@ -58,7 +66,8 @@ function renderCet6() {
     '<p class="tiny">V2 到期复习与记忆排程 · 不计入 Potential · '+(accountId()?'账号进度':'访客进度')+'</p>'+
     '<p class="tiny">快捷键：1 认识／正确 · 2 遗忘／错误 · 3 上一词 · 4 永久记住</p>'+
     '<p class="tiny"><button class="btn flat" id="cetAccount" type="button">账号与同步</button> <button class="btn flat" id="cetImport" type="button">导入本机 V2／访客进度</button> <a href="cet6/index.html">V2 诊断与原版工具</a></p>'+
-    '<div id="cetCard" aria-live="polite">正在加载六级专项…</div>';
+    '<div id="cetProgress"></div><div id="cetCard" aria-live="polite">正在加载六级专项…</div>'+
+    '<details id="cetPermanentList"><summary>管理永久记住的单词</summary><div id="cetPermanentItems"></div></details>';
   $('cetBack').onclick = function(){cetQuestion=null;showView('cats')};
   $('cetAccount').onclick = function(){cetQuestion=null;showView('settings')};
   $('cetImport').onclick=function(){
@@ -79,6 +88,7 @@ function renderCet6() {
   loadBank().then(function(base){
     if (!card.isConnected || $('view-cet6').classList.contains('hidden')) return;
     if (owner !== cetOwner()) return renderCet6();
+    renderPermanentList(base, owner);
     cetRenderQuestion(card, base, owner);
   }).catch(function(){card.textContent='六级词库加载失败，请返回后重试。'});
 }
@@ -103,6 +113,40 @@ function populateCard(button) {
     button.querySelector('.cc-bar i').style.width=(bank.length?100*done/bank.length:0)+'%';
   }).catch(function(){button.querySelector('.cc-s').textContent='词库加载失败 · 点击重试';});
 }
+function renderPermanentList(bank, owner) {
+  var records=cetRead(owner).memory;
+  var words=bank.filter(function(word){return records[word.id]?.permanent;});
+  var list=$('cetPermanentList');
+  list.querySelector('summary').textContent='管理永久记住的单词（'+words.length.toLocaleString()+'）';
+  list.ontoggle=function(){
+    if(!list.open)return;
+    var items=$('cetPermanentItems');
+    items.replaceChildren();
+    if(!words.length){items.textContent='暂无永久记住的单词。';return;}
+    words.forEach(function(word){
+      var row=document.createElement('p');
+      row.append(document.createTextNode(word.word+' · '+word.meaning+' '));
+      var button=document.createElement('button');
+      button.type='button';
+      button.className='btn flat';
+      button.textContent='取消永久记住';
+      button.setAttribute('aria-label','取消永久记住：'+word.word);
+      button.onclick=function(){
+        if(owner!==cetOwner())return cetEntry();
+        var progress=cetRead(owner),record=progress.memory[word.id];
+        if(!record?.permanent)return;
+        progress.memory[word.id]=Object.assign({},record,{permanent:false,
+          permanentAt:Math.max(Date.now(),markTime(record)+1,record.last+1),due:Date.now()});
+        if(!cetSave(owner,progress))return;
+        scheduleSync();
+        toast('已恢复复习：'+word.word);
+        cetEntry();
+      };
+      row.append(button);
+      items.append(row);
+    });
+  };
+}
 function cetRenderQuestion(card, bank, owner) {
   var progress=cetRead(owner), now=Date.now();
   var daily=progress.daily.date===CET6V2.localDate(now)?progress.daily:CET6V2.newDaily(now);
@@ -115,13 +159,19 @@ function cetRenderQuestion(card, bank, owner) {
     var plan=CET6V2.buildPlan(available,progress.memory,
       Object.assign(CET6V2.sanitizeSettings(progress.settings),{dailyLimit:bank.length,newLimit:bank.length}),
       diagnostic?diagnostic.stage:'薄弱',diagnostic?diagnostic.weak:['L1','L2'],daily,now);
-    var item=plan[0];
+    var returned=available.find(function(word){return restored(progress.memory[word.id]);});
+    var item=returned?{id:returned.id,kind:'due'}:plan[0];
     if(item){
       entry={item:item, word:bank.find(function(w){return w.id===item.id}), owner:owner};
       trail[cursor]=entry;
     }
   }
-  var total=bank.length.toLocaleString(), done=coverage(bank,progress).toLocaleString();
+  var covered=coverage(bank,progress);
+  var total=bank.length.toLocaleString(), done=covered.toLocaleString();
+  var pct=bank.length?covered/bank.length*100:0;
+  var percent=(Math.floor(pct*100)/100).toFixed(2);
+  $('cetProgress').innerHTML='<div class="tiny">全库已练 '+done+' / '+total+' · '+percent+'%</div>'+
+    '<div class="cc-bar" role="progressbar" aria-label="全库已练进度" aria-valuemin="0" aria-valuemax="'+bank.length+'" aria-valuenow="'+covered+'" aria-valuetext="'+percent+'%"><i style="width:'+pct+'%"></i></div>';
   function back(){if(cursor>0){cursor--;renderCet6();}}
   if(!entry){
     card.innerHTML='<p>全库已练 '+done+' / '+total+'。当前没有待学词，可在下次到期后继续。</p>'+
@@ -134,7 +184,7 @@ function cetRenderQuestion(card, bank, owner) {
   var word=entry.word, current=progress.memory[word.id];
   var reviewed=!!entry.savedAt || !!current?.permanent;
   var revealed=reviewed, start=performance.now(), elapsed=0;
-  card.innerHTML='<div class="card"><div class="card-top"><div class="pills"><span class="pill">'+cetLabels[entry.item.kind]+' · '+escapeHtml(word.level)+'</span></div><span class="phonetic">全库已练 '+done+' / '+total+'</span></div>'+
+  card.innerHTML='<div class="card"><div class="card-top"><div class="pills"><span class="pill">'+cetLabels[entry.item.kind]+' · '+escapeHtml(word.level)+'</span></div></div>'+
     '<div class="word">'+escapeHtml(word.word)+'</div>'+
     '<div class="detail hidden" id="cetDetails"></div><div class="actions">'+
     '<button class="btn primary" id="cetOne" type="button"></button>'+
@@ -158,12 +208,13 @@ function cetRenderQuestion(card, bank, owner) {
     var at=Date.now(), latest=cetRead(owner), existing=latest.memory[word.id];
     if(existing?.permanent)return next();
     var day=latest.daily.date===CET6V2.localDate(at)?latest.daily:CET6V2.newDaily(at);
-    if (!permanent && day.done.includes(word.id)) return next();
+    if (!permanent && day.done.includes(word.id) && !restored(existing)) return next();
+    at=Math.max(at,existing?markTime(existing)+1:0);
     var ms=revealed?elapsed:performance.now()-start;
     // A permanent mark on a previously graded card must not add another review.
     var record=permanent&&existing?.learned?existing:CET6V2.updateMemory(word,existing,
       correct?(ms<=3000?'fast':'slow'):'wrong',ms,latest.settings.retention,at,'词义遗忘');
-    latest.memory[word.id]=permanent?Object.assign({},record,{permanent:true,last:at,due:null}):record;
+    latest.memory[word.id]=permanent?Object.assign({},record,{permanent:true,permanentAt:at,last:at,due:null}):record;
     if(!day.done.includes(word.id)){
       day.done.push(word.id);
       if(entry.item.kind==='new'&&!existing?.learned){
