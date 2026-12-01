@@ -5,6 +5,8 @@ var {$, tryGet, trySet, toast, showView, escapeHtml, speak, scheduleSync, accoun
 var cetBank, cetQuestion, trail = [], cursor = 0, mode = 'auto';
 var earlySeen = new Set();
 var lastSpokenEntry = null;
+var alphabetic = new Intl.Collator('en', {sensitivity:'base'});
+function compareWords(a,b){return alphabetic.compare(a.word,b.word);}
 var cetLabels = {due:'到期复习', consolidate:'重点巩固', new:'新词', early:'提前复习', sprint:'全库快刷', focus:'重点复盘'};
 var MISS_DELAY = 10 * 60000, SLOW_DELAY = 20 * 60000, SPRINT_GROUP = 100;
 
@@ -190,7 +192,7 @@ function cancelPermanent(word,owner){
 }
 function renderPermanentList(bank, owner) {
   var progress=cetRead(owner);
-  var words=bank.filter(function(word){return progress.memory[word.id]?.permanent && !isDeleted(progress,word.id);});
+  var words=bank.filter(function(word){return progress.memory[word.id]?.permanent && !isDeleted(progress,word.id);}).sort(compareWords);
   var list=$('cetPermanentList');
   list.querySelector('summary').textContent='管理永久记住的单词（'+words.length.toLocaleString()+'）';
   function populate(){
@@ -216,7 +218,7 @@ function renderPermanentList(bank, owner) {
 }
 function renderDeletedList(bank,owner){
   var progress=cetRead(owner);
-  var words=bank.filter(function(word){return isDeleted(progress,word.id);});
+  var words=bank.filter(function(word){return isDeleted(progress,word.id);}).sort(compareWords);
   var list=$('cetDeletedList');
   list.hidden=!words.length;
   list.querySelector('summary').textContent='管理已删除的单词（'+words.length.toLocaleString()+'）';
