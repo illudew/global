@@ -38,10 +38,28 @@ function cetMerge(a, b) {
   }
   var history = Array.from(new Map(a.history.concat(b.history).map(function(r){return [r.id,r]})).values());
   history.sort(function(x,y){return y.date-x.date});
+  var deleted = Object.assign(Object.create(null), a.deleted);
+  Object.keys(b.deleted || {}).forEach(function(id){
+    var mark=b.deleted[id];
+    if(mark && (!deleted[id] || mark.at>deleted[id].at))deleted[id]=mark;
+  });
   return Object.assign({}, recent, {
-    memory:memory, daily:daily, history:history.slice(0,100),
+    memory:memory, daily:daily, history:history.slice(0,100), deleted:deleted,
     additions:CET6V2.mergeBank(a.additions,b.additions)
   });
+}
+function isDeleted(state,id){return state.deleted?.[id]?.removed===true;}
+function setDeleted(word,owner,removed){
+  if(owner!==cetOwner()){cetEntry();return false;}
+  var progress=cetRead(owner);
+  if(isDeleted(progress,word.id)===removed)return false;
+  var marks=Object.assign(Object.create(null),progress.deleted);
+  marks[word.id]={removed:removed,at:Math.max(Date.now(),(marks[word.id]?.at||0)+1)};
+  progress.deleted=marks;
+  if(!cetSave(owner,progress))return false;
+  scheduleSync();
+  toast((removed?'已从学习队列删除：':'已撤销删除：')+word.word);
+  return true;
 }
 function markTime(record) {return record.permanentAt || (record.permanent ? record.last : 0);}
 function restored(record) {return !!(record && record.permanent===false && record.permanentAt>=record.last);}
@@ -76,9 +94,10 @@ function renderCet6() {
   var el = $('view-cet6'), owner = cetOwner();
   el.innerHTML = '<div class="crumb"><button class="back" id="cetBack" type="button">返回</button><span class="crumb-t">六级专项 V2</span></div>'+
     '<p class="tiny">V2 到期复习与记忆排程 · 不计入 Potential · '+(accountId()?'账号进度':'访客进度')+'</p>'+
-    '<p class="tiny">快捷键：1 认识／正确 · 2 遗忘／错误 · 3 上一词 · 4 永久记住／取消永久记住</p>'+
+    '<p class="tiny">快捷键：1 认识／正确 · 2 遗忘／错误 · 3 上一词 · 4 永久记住／取消 · 5 永久删除／撤销</p>'+
     '<p class="tiny"><button class="btn flat" id="cetAccount" type="button">账号与同步</button> <button class="btn flat" id="cetImport" type="button">导入本机 V2／访客进度</button> <a href="cet6/index.html">V2 诊断与原版工具</a></p>'+
     '<details id="cetPermanentList"><summary>管理永久记住的单词</summary><div id="cetPermanentItems">正在读取记录…</div></details>'+
+    '<details id="cetDeletedList" hidden><summary>管理已删除的单词</summary><div></div></details>'+
     '<div id="cetProgress"></div><div id="cetReviewStatus"></div><div id="cetSprint"></div><div id="cetCard" aria-live="polite">正在加载六级专项…</div>';
   $('cetBack').onclick = function(){cetQuestion=null;showView('cats')};
   $('cetAccount').onclick = function(){cetQuestion=null;showView('settings')};
@@ -101,6 +120,7 @@ function renderCet6() {
     if (!card.isConnected || $('view-cet6').classList.contains('hidden')) return;
     if (owner !== cetOwner()) return renderCet6();
     renderPermanentList(base, owner);
+    renderDeletedList(base, owner);
     cetRenderQuestion(card, base, owner);
   }).catch(function(){card.textContent='六级词库加载失败，请返回后重试。'});
 }
@@ -117,10 +137,12 @@ function coverage(bank, progress) {
     return count + Number(!!(record && (record.learned || record.permanent)));
   },0);
 }
-function renderSprint(bank, memory, daily, now) {
+function renderSprint(bank, progress, daily, now) {
+  var memory=progress.memory;
   var done = new Set(daily.done);
-  var answered = 0, skipped = 0, remaining = [], focus = [], waitingUntil = Infinity;
+  var answered = 0, skipped = 0, removed = 0, remaining = [], focus = [], waitingUntil = Infinity;
   bank.forEach(function(word){
+    if(isDeleted(progress,word.id)){removed++;return;}
     var record = memory[word.id];
     if (done.has(word.id)) answered++;
     else if (record?.permanent) skipped++;
@@ -129,10 +151,10 @@ function renderSprint(bank, memory, daily, now) {
     if (record.focusDue <= now) focus.push({id:word.id,kind:'focus'});
     else waitingUntil = Math.min(waitingUntil, record.focusDue);
   });
-  var left = bank.length - answered - skipped;
+  var left = bank.length - answered - skipped - removed;
   var groupLeft = left ? Math.min(left, SPRINT_GROUP - answered % SPRINT_GROUP) : 0;
   var detail = '今日已过 '+answered.toLocaleString()+' / '+bank.length.toLocaleString()+' · 待过 '+left.toLocaleString()+
-    ' · 永久免复习跳过 '+skipped.toLocaleString();
+    ' · 永久免复习跳过 '+skipped.toLocaleString()+(removed?' · 已删除 '+removed.toLocaleString():'');
   var focusText = '可复盘 '+focus.length.toLocaleString()+' 词'+(Number.isFinite(waitingUntil)
     ? ' · 下一批 '+new Date(waitingUntil).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : '');
   var box = $('cetSprint');
@@ -167,8 +189,8 @@ function cancelPermanent(word,owner){
   return true;
 }
 function renderPermanentList(bank, owner) {
-  var records=cetRead(owner).memory;
-  var words=bank.filter(function(word){return records[word.id]?.permanent;});
+  var progress=cetRead(owner);
+  var words=bank.filter(function(word){return progress.memory[word.id]?.permanent && !isDeleted(progress,word.id);});
   var list=$('cetPermanentList');
   list.querySelector('summary').textContent='管理永久记住的单词（'+words.length.toLocaleString()+'）';
   function populate(){
@@ -192,12 +214,31 @@ function renderPermanentList(bank, owner) {
   list.ontoggle=populate;
   populate();
 }
+function renderDeletedList(bank,owner){
+  var progress=cetRead(owner);
+  var words=bank.filter(function(word){return isDeleted(progress,word.id);});
+  var list=$('cetDeletedList');
+  list.hidden=!words.length;
+  list.querySelector('summary').textContent='管理已删除的单词（'+words.length.toLocaleString()+'）';
+  list.ontoggle=function(){
+    if(!list.open)return;
+    var items=list.querySelector('div');
+    items.replaceChildren();
+    words.forEach(function(word){
+      var row=document.createElement('p'), button=document.createElement('button');
+      button.type='button';button.className='btn flat';button.textContent='撤销删除';
+      button.setAttribute('aria-label','撤销删除：'+word.word);
+      button.onclick=function(){if(setDeleted(word,owner,false))cetEntry();};
+      row.append(document.createTextNode(word.word+' · '+word.meaning+' '),button);items.append(row);
+    });
+  };
+}
 function cetRenderQuestion(card, bank, owner) {
   var progress=cetRead(owner), now=Date.now();
   var daily=progress.daily.date===CET6V2.localDate(now)?progress.daily:CET6V2.newDaily(now);
   var signature=progress.history.length?CET6V2.signature(bank):null;
   var diagnostic=progress.history.find(function(r){return r.bankSignature===signature});
-  var available=bank.filter(function(w){return !progress.memory[w.id]?.permanent});
+  var available=bank.filter(function(w){return !progress.memory[w.id]?.permanent&&!isDeleted(progress,w.id);});
   var settings=CET6V2.sanitizeSettings(progress.settings);
   var due=[], upcoming=[];
   available.forEach(function(word){
@@ -216,7 +257,7 @@ function cetRenderQuestion(card, bank, owner) {
   $('cetReviewToggle').onclick=function(){
     changeMode(mode==='auto'?'review':'auto');
   };
-  var sprint=renderSprint(bank,progress.memory,daily,now);
+  var sprint=renderSprint(bank,progress,daily,now);
   var entry=trail[cursor];
   if (!entry) {
     var candidates=due.slice();
@@ -269,7 +310,8 @@ function cetRenderQuestion(card, bank, owner) {
   }
   if(entry.owner!==owner)return cetEntry();
   var word=entry.word, current=progress.memory[word.id];
-  var reviewed=!!entry.savedAt || !!current?.permanent;
+  var removed=isDeleted(progress,word.id);
+  var reviewed=!!entry.savedAt || !!current?.permanent || removed;
   var revealed=reviewed, start=performance.now(), elapsed=0;
   card.innerHTML='<div class="card"><div class="card-top"><div class="pills"><span class="pill">'+cetLabels[entry.item.kind]+' · '+escapeHtml(word.level)+'</span></div></div>'+
     '<div class="word">'+escapeHtml(word.word)+'</div>'+
@@ -278,22 +320,25 @@ function cetRenderQuestion(card, bank, owner) {
     '<button class="btn ghost" id="cetTwo" type="button"></button></div>'+
     '<div class="answer-tools"><button class="btn flat" id="cetPrev" type="button">3 上一词</button>'+
     '<button class="btn flat" id="cetForever" type="button">4 永久记住</button>'+
+    '<button class="btn flat" id="cetDelete" type="button">5 永久删除</button>'+
     '<button class="btn flat" id="cetListen" type="button">听发音</button></div></div>';
   function next(){cursor++;renderCet6();}
   function paint(){
     $('cetDetails').classList.toggle('hidden',!revealed);
     if(revealed)$('cetDetails').textContent=[word.meaning,word.note,(word.confusables||[]).join('、'),
-      current?.permanent?'已永久记住':null].filter(Boolean).join(' · ');
+      removed?'已从学习队列删除':current?.permanent?'已永久记住':null].filter(Boolean).join(' · ');
     $('cetOne').textContent=reviewed?'1 继续':revealed?'1 正确':'1 认识';
     $('cetTwo').textContent=reviewed?'':revealed?'2 错误':'2 遗忘';
     $('cetTwo').hidden=reviewed;
     $('cetForever').textContent=current?.permanent?'4 取消永久记住':'4 永久记住';
+    $('cetForever').disabled=removed;
+    $('cetDelete').textContent=removed?'5 撤销删除':'5 永久删除';
     $('cetPrev').disabled=cursor===0;
   }
   function grade(correct, permanent) {
     if(!card.isConnected || owner!==cetOwner() || $('view-cet6').classList.contains('hidden'))return;
     var at=Date.now(), latest=cetRead(owner), existing=latest.memory[word.id];
-    if(existing?.permanent)return next();
+    if(existing?.permanent||isDeleted(latest,word.id))return next();
     var day=latest.daily.date===CET6V2.localDate(at)?latest.daily:CET6V2.newDaily(at);
     var dueNow=existing?.learned && existing.last+CET6V2.interval(existing.S,CET6V2.sanitizeSettings(latest.settings).retention)<=at;
     var early=entry.item.kind==='early' && existing?.learned && !earlySeen.has(word.id);
@@ -346,9 +391,13 @@ function cetRenderQuestion(card, bank, owner) {
     grade(true,true);
   };
   $('cetListen').onclick=function(){speak(word.word);};
+  $('cetDelete').onclick=function(){
+    var deleted=isDeleted(cetRead(owner),word.id);
+    if(setDeleted(word,owner,!deleted))renderCet6();
+  };
   cetQuestion=function(e){
     if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,[contenteditable]'))return;
-    var button=$(({1:'cetOne',2:'cetTwo',3:'cetPrev',4:'cetForever'})[e.key]);
+    var button=$(({1:'cetOne',2:'cetTwo',3:'cetPrev',4:'cetForever',5:'cetDelete'})[e.key]);
     if(button&&!button.hidden&&!button.disabled){e.preventDefault();button.click();}
   };
   paint();
