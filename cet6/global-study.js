@@ -96,9 +96,9 @@ function renderCet6() {
   var el = $('view-cet6'), owner = cetOwner();
   el.innerHTML = '<div class="crumb"><button class="back" id="cetBack" type="button">返回</button><span class="crumb-t">六级专项 V2</span></div>'+
     '<p class="tiny">V2 到期复习与记忆排程 · 不计入 Potential · '+(accountId()?'账号进度':'访客进度')+'</p>'+
-    '<p class="tiny">快捷键：1 认识／正确 · 2 遗忘／错误 · 3 上一词 · 4 永久记住／取消 · 5 永久删除／撤销</p>'+
+    '<p class="tiny">快捷键：1 认识／正确 · 2 遗忘／错误 · 3 上一词 · 4 牢记／取消 · 5 删除／撤销 · 空格 听发音</p>'+
     '<p class="tiny"><button class="btn flat" id="cetAccount" type="button">账号与同步</button> <button class="btn flat" id="cetImport" type="button">导入本机 V2／访客进度</button> <a href="cet6/index.html">V2 诊断与原版工具</a></p>'+
-    '<details id="cetPermanentList"><summary>管理永久记住的单词</summary><div id="cetPermanentItems">正在读取记录…</div></details>'+
+    '<details id="cetPermanentList"><summary>管理牢记的单词</summary><div id="cetPermanentItems">正在读取记录…</div></details>'+
     '<details id="cetDeletedList" hidden><summary>管理已删除的单词</summary><div></div></details>'+
     '<div id="cetProgress"></div><div id="cetReviewStatus"></div><div id="cetSprint"></div><div id="cetCard" aria-live="polite">正在加载六级专项…</div>';
   $('cetBack').onclick = function(){cetQuestion=null;showView('cats')};
@@ -194,20 +194,20 @@ function renderPermanentList(bank, owner) {
   var progress=cetRead(owner);
   var words=bank.filter(function(word){return progress.memory[word.id]?.permanent && !isDeleted(progress,word.id);}).sort(compareWords);
   var list=$('cetPermanentList');
-  list.querySelector('summary').textContent='管理永久记住的单词（'+words.length.toLocaleString()+'）';
+  list.querySelector('summary').textContent='管理牢记的单词（'+words.length.toLocaleString()+'）';
   function populate(){
     if(!list.open)return;
     var items=$('cetPermanentItems');
     items.replaceChildren();
-    if(!words.length){items.textContent='暂无永久记住的单词。';return;}
+    if(!words.length){items.textContent='暂无牢记的单词。';return;}
     words.forEach(function(word){
       var row=document.createElement('p');
       row.append(document.createTextNode(word.word+' · '+word.meaning+' '));
       var button=document.createElement('button');
       button.type='button';
       button.className='btn flat';
-      button.textContent='取消永久记住';
-      button.setAttribute('aria-label','取消永久记住：'+word.word);
+      button.textContent='取消牢记';
+      button.setAttribute('aria-label','取消牢记：'+word.word);
       button.onclick=function(){if(cancelPermanent(word,owner))cetEntry();};
       row.append(button);
       items.append(row);
@@ -317,24 +317,25 @@ function cetRenderQuestion(card, bank, owner) {
   var revealed=reviewed, start=performance.now(), elapsed=0;
   card.innerHTML='<div class="card"><div class="card-top"><div class="pills"><span class="pill">'+cetLabels[entry.item.kind]+' · '+escapeHtml(word.level)+'</span></div></div>'+
     '<div class="word">'+escapeHtml(word.word)+'</div>'+
-    '<div class="detail hidden" id="cetDetails"></div><div class="actions">'+
+    '<div class="detail hidden" id="cetDetails"></div><div class="actions cet-card-actions">'+
     '<button class="btn primary" id="cetOne" type="button"></button>'+
-    '<button class="btn ghost" id="cetTwo" type="button"></button></div>'+
+    '<button class="btn ghost" id="cetTwo" type="button"></button>'+
+    '<button class="btn ghost" id="cetForever" type="button">4 牢记</button>'+
+    '<button class="btn ghost" id="cetDelete" type="button">5 删除</button></div>'+
     '<div class="answer-tools"><button class="btn flat" id="cetPrev" type="button">3 上一词</button>'+
-    '<button class="btn flat" id="cetForever" type="button">4 永久记住</button>'+
-    '<button class="btn flat" id="cetDelete" type="button">5 永久删除</button>'+
-    '<button class="btn flat" id="cetListen" type="button">听发音</button></div></div>';
+    '<button class="btn flat" id="cetListen" type="button" aria-keyshortcuts="Space">听发音（空格）</button></div></div>';
   function next(){cursor++;renderCet6();}
   function paint(){
     $('cetDetails').classList.toggle('hidden',!revealed);
     if(revealed)$('cetDetails').textContent=[word.meaning,word.note,(word.confusables||[]).join('、'),
-      removed?'已从学习队列删除':current?.permanent?'已永久记住':null].filter(Boolean).join(' · ');
+      removed?'已从学习队列删除':current?.permanent?'已牢记':null].filter(Boolean).join(' · ');
     $('cetOne').textContent=reviewed?'1 继续':revealed?'1 正确':'1 认识';
     $('cetTwo').textContent=reviewed?'':revealed?'2 错误':'2 遗忘';
     $('cetTwo').hidden=reviewed;
-    $('cetForever').textContent=current?.permanent?'4 取消永久记住':'4 永久记住';
+    $('cetOne').classList.toggle('cet-continue',reviewed);
+    $('cetForever').textContent=current?.permanent?'4 取消牢记':'4 牢记';
     $('cetForever').disabled=removed;
-    $('cetDelete').textContent=removed?'5 撤销删除':'5 永久删除';
+    $('cetDelete').textContent=removed?'5 撤销删除':'5 删除';
     $('cetPrev').disabled=cursor===0;
   }
   function grade(correct, permanent) {
@@ -399,6 +400,7 @@ function cetRenderQuestion(card, bank, owner) {
   };
   cetQuestion=function(e){
     if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,[contenteditable]'))return;
+    if(e.key===' ' && !e.target.closest('summary')){e.preventDefault();$('cetListen').click();return;}
     var button=$(({1:'cetOne',2:'cetTwo',3:'cetPrev',4:'cetForever',5:'cetDelete'})[e.key]);
     if(button&&!button.hidden&&!button.disabled){e.preventDefault();button.click();}
   };

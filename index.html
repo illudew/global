@@ -100,6 +100,8 @@ button{cursor:pointer}
 .feedback strong{color:var(--fg-strong)}
 .ptt-note{font-size:11px;color:var(--fg-4);margin-top:3px}
 .actions{display:flex;gap:9px;margin-top:14px}
+.actions.cet-card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cet-card-actions .cet-continue{grid-column:span 2}
 .btn{flex:1;border:none;border-radius:12px;padding:12px 14px;font-weight:650;font-size:14px;transition:.15s}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.42;cursor:default;transform:none}
