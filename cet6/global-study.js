@@ -7,6 +7,11 @@ var earlySeen = new Set();
 var lastSpokenEntry = null;
 var alphabetic = new Intl.Collator('en', {sensitivity:'base'});
 function compareWords(a,b){return alphabetic.compare(a.word,b.word);}
+function compareStudyOrder(a,b){
+  return a.level.localeCompare(b.level) ||
+    (a.frequencyRank || Infinity)-(b.frequencyRank || Infinity) ||
+    a.id.localeCompare(b.id);
+}
 var cetLabels = {due:'到期复习', consolidate:'重点巩固', new:'新词', early:'提前复习', sprint:'全库快刷', focus:'重点复盘'};
 var MISS_DELAY = 10 * 60000, SLOW_DELAY = 20 * 60000, SPRINT_GROUP = 100;
 
@@ -142,13 +147,13 @@ function coverage(bank, progress) {
 function renderSprint(bank, progress, daily, now) {
   var memory=progress.memory;
   var done = new Set(daily.done);
-  var answered = 0, skipped = 0, removed = 0, remaining = [], focus = [], waitingUntil = Infinity;
+  var answered = 0, skipped = 0, removed = 0, next = null, focus = [], waitingUntil = Infinity;
   bank.forEach(function(word){
     if(isDeleted(progress,word.id)){removed++;return;}
     var record = memory[word.id];
     if (done.has(word.id)) answered++;
     else if (record?.permanent) skipped++;
-    else if (mode === 'sprint') remaining.push({id:word.id,kind:'sprint'});
+    else if (mode === 'sprint' && (!next || compareStudyOrder(word,next)<0)) next=word;
     if (!record?.focusDue || record.permanent) return;
     if (record.focusDue <= now) focus.push({id:word.id,kind:'focus'});
     else waitingUntil = Math.min(waitingUntil, record.focusDue);
@@ -169,7 +174,7 @@ function renderSprint(bank, progress, daily, now) {
   $('cetFocusStart').setAttribute('aria-pressed',String(mode==='focus'));
   $('cetSprintStart').onclick=function(){changeMode('sprint');};
   $('cetFocusStart').onclick=function(){changeMode('focus');};
-  return {remaining:remaining,focus:focus,waitingUntil:waitingUntil};
+  return {next:next && {id:next.id,kind:'sprint'},focus:focus,waitingUntil:waitingUntil};
 }
 function populateCard(button) {
   if(typeof CET6V2==='undefined')return;
@@ -252,7 +257,7 @@ function cetRenderQuestion(card, bank, owner) {
     else upcoming.push(item);
   });
   var nextDue=upcoming.reduce(function(next,item){return Math.min(next,item.due);},Infinity);
-  var info=due.length?'到期复习 '+due.length+' 词 · 随机出词。':
+  var info=due.length?'到期复习 '+due.length+' 词。':
     upcoming.length?'暂无到期词。下一批到期：'+new Date(nextDue).toLocaleString()+'。':'暂无已学词可复习。';
   $('cetReviewStatus').innerHTML='<p class="tiny">'+escapeHtml(info)+' <button class="btn flat" type="button" id="cetReviewToggle">'+
     (mode==='auto'?'只复习已学词':'返回自动学习')+'</button></p>';
@@ -263,7 +268,8 @@ function cetRenderQuestion(card, bank, owner) {
   var entry=trail[cursor];
   if (!entry) {
     var candidates=due.slice();
-    if(mode==='sprint')candidates=sprint.remaining;
+    var nextNew=null;
+    if(mode==='sprint')candidates=[];
     else if(mode==='focus')candidates=sprint.focus;
     else if(mode==='review'){
       upcoming.forEach(function(item){
@@ -275,7 +281,10 @@ function cetRenderQuestion(card, bank, owner) {
       available.forEach(function(word){
         if(answeredToday.has(word.id))return;
         var record=progress.memory[word.id];
-        if(!record?.learned)candidates.push({id:word.id,kind:'new'});
+        if(!record?.learned){
+          candidates.push({id:word.id,kind:'new'});
+          if(!nextNew || compareStudyOrder(word,nextNew)<0)nextNew=word;
+        }
         else if(record.consolidate||weak.has(word.level)||Object.keys(record.errors||{}).length){
           if(record.last+CET6V2.interval(record.S,settings.retention)>now && !restored(record))
             candidates.push({id:word.id,kind:'consolidate'});
@@ -286,7 +295,9 @@ function cetRenderQuestion(card, bank, owner) {
       var restoredNow=due.filter(function(item){return item.restored;});
       if(restoredNow.length)candidates=restoredNow;
     }
-    var item=candidates[Math.floor(Math.random()*candidates.length)];
+    // Keep the review mix. Each new-word slot uses the first eligible word in study order.
+    var item=mode==='sprint'?sprint.next:candidates[Math.floor(Math.random()*candidates.length)];
+    if(item?.kind==='new')item={id:nextNew.id,kind:'new'};
     if(item){
       entry={item:item, word:bank.find(function(w){return w.id===item.id}), owner:owner};
       trail[cursor]=entry;
