@@ -1222,7 +1222,9 @@ function renderHome(){
      '<button class="home-btn" id="homeSearch" type="button"><span class="hb-ico">⌕</span><span class="hb-t">单词搜索</span><span class="hb-s">查词 / 音标 / 例句</span></button>'+
      '<button class="home-btn" id="homeSet" type="button"><span class="hb-ico">◌</span><span class="hb-t">设置</span><span class="hb-s">偏好 / 云端 / 数据</span></button>'+
    '</div>';
-  var independent=document.createElement('a');independent.className='home-btn';independent.href='#cet6';independent.onclick=function(e){e.preventDefault();cet6.entry()};independent.textContent='六级专项 V2（独立学习，不计入 Potential）';el.querySelector('.home-grid').appendChild(independent);
+  if(SHOW_CET6_ENTRY){
+    var independent=document.createElement('a');independent.className='home-btn';independent.href='#cet6';independent.onclick=function(e){e.preventDefault();cet6.entry()};independent.textContent='六级专项 V2（独立学习，不计入 Potential）';el.querySelector('.home-grid').appendChild(independent);
+  }
   $('homeStudy').onclick=function(){showView('cats')};
   $('homeRush').onclick=function(){showView('rush')};
   $('homeStats').onclick=function(){showView('stats')};
@@ -1291,13 +1293,15 @@ function renderCats(){
      var pct=tot?Math.round(done/tot*100):0;
      return '<button class="cat-card" data-cat="'+c.k+'" type="button"><div class="cc-t">'+escapeHtml(c.n)+' <span class="bandtag cat-'+c.band+'">'+c.band+'</span></div><div class="cc-s">'+c.count+' 词 · '+c.lists.length+' 个 List · 进度 '+done+'/'+tot+'</div><div class="cc-bar"><i style="width:'+pct+'%"></i></div></button>';
    }).join('')+'</div>';
-  var independent=document.createElement('button');
-  independent.type='button';
-  independent.className='cat-card';
-  independent.innerHTML='<div class="cc-t">六级专项 V2</div><div class="cc-s">正在读取全库进度…</div><div class="cc-bar"><i style="width:0%"></i></div>';
-  independent.onclick=function(){cet6.entry()};
-  el.querySelector('.cat-grid').appendChild(independent);
-  if(cet6.populateCard)cet6.populateCard(independent);
+  if(SHOW_CET6_ENTRY){
+    var independent=document.createElement('button');
+    independent.type='button';
+    independent.className='cat-card';
+    independent.innerHTML='<div class="cc-t">六级专项 V2</div><div class="cc-s">正在读取全库进度…</div><div class="cc-bar"><i style="width:0%"></i></div>';
+    independent.onclick=function(){cet6.entry()};
+    el.querySelector('.cat-grid').appendChild(independent);
+    if(cet6.populateCard)cet6.populateCard(independent);
+  }
   $('catsBack').onclick=function(){showView('home')};
   el.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){curCatKey=b.dataset.cat;showView('lists')}});
 }
@@ -2845,6 +2849,7 @@ function registerSW(){
   if(location.protocol!=='http:'&&location.protocol!=='https:')return;
   navigator.serviceWorker.register('sw.js').catch(function(){});
 }
+var SHOW_CET6_ENTRY=false;
 var cet6=typeof createCet6Study==='function'?createCet6Study({
   $:$, tryGet:tryGet, trySet:trySet, toast:toast, showView:showView,
   escapeHtml:escapeHtml, speak:speak, scheduleSync:function(){scheduleSync(true);},
