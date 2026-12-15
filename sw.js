@@ -1,5 +1,5 @@
 /* WORDS Service Worker —— 离线可用（词库见 words.json，联网仅用于在线发音） */
-var CACHE = 'global-words-v8-1';
+var CACHE = 'global-words-v9';
 var ASSETS = [
   './',
   './index.html',
@@ -69,7 +69,7 @@ self.addEventListener('fetch', function (e) {
   }
   if (url.pathname === new URL('confusables/cet6-culture.html', scope).pathname) return;
 
-  /* 优先获取最新页面，离线时为新版与旧版选择各自的缓存。专业英语共用旧版 HTML。 */
+  /* 优先获取最新页面，离线时为新版与旧版选择各自的缓存。 */
   if (req.mode === 'navigate') {
     var index = new URL('index.html', scope);
     var legacy = new URL('legacy.html', scope);

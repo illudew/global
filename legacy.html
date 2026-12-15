@@ -57,14 +57,6 @@ button{cursor:pointer}
 .top-meta{display:flex;align-items:center;gap:8px}
 .streak{font-size:12px;color:var(--fg-3);background:var(--surface);border:1px solid var(--border-2);padding:7px 12px;border-radius:999px;white-space:nowrap}
 
-.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(57,217,138,.08);cursor:pointer}
-.sync-dot.off{background:#4a5262;box-shadow:0 0 0 4px rgba(120,130,150,.08)}
-.sync-dot.busy{background:var(--accent);box-shadow:0 0 0 4px rgba(79,140,255,.12)}
-.sync-dot.err{background:var(--bad);box-shadow:0 0 0 4px rgba(255,107,107,.12)}
-.acct-status{font-size:12.5px;line-height:1.7;color:var(--fg-3);margin-bottom:4px}
-.acct-input{width:100%;background:var(--surface-3);border:1px solid var(--border-2);color:var(--fg);border-radius:11px;padding:11px 12px;font-size:14px;margin-top:8px}
-.acct-input:focus{outline:none;border-color:#3a68c8}
-.sql{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.6;background:var(--deep);border:1px solid var(--border-2);border-radius:10px;padding:10px;color:var(--accent-fg);white-space:pre-wrap;word-break:break-word;margin-top:8px;max-height:190px;overflow:auto}
 .main{padding:0 15px;padding-left:calc(15px + env(safe-area-inset-left));padding-right:calc(15px + env(safe-area-inset-right))}
 .view{animation:fade .22s ease}
 @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
@@ -514,7 +506,7 @@ html[data-theme="light"] .toast{background:#20293a;color:#f4f7fc;border-color:#3
   .list-toolbar{flex-direction:column;align-items:flex-start;gap:9px}
   .list-toolbar .rec-grid{grid-template-columns:repeat(auto-fit,minmax(62px,1fr));width:100%}
   /* iOS 上字号 <16px 的输入框聚焦会自动放大页面，这里统一抬到 16px */
-  .search-input,.acct-input,.answer-input{font-size:16px}
+  .search-input,.answer-input{font-size:16px}
   .home-btn .hb-s{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 
@@ -575,11 +567,9 @@ html[data-theme="light"] .toast{background:#20293a;color:#f4f7fc;border-color:#3
 }
 </style>
 <script>
-const professionalEntry = new URLSearchParams(location.search).get('section') === 'professional';
 function legacyStorageKey(key) {
-  return professionalEntry ? key : 'global-legacy-v1:' + key;
+  return 'global-legacy-v1:' + key;
 }
-if (professionalEntry) document.title = 'VOCABULARY · 专业英语';
 /* 主题需要在首屏绘制之前生效，否则会先闪一下深色再切浅色。
    这里直接读存档里的 settings.theme；没有配置时跟随系统。 */
 (function(){
@@ -602,7 +592,6 @@ if (professionalEntry) document.title = 'VOCABULARY · 专业英语';
     <div class="top-meta">
       <div class="streak" id="pttEl" title="单谱面潜力值 Potential">Potential 0.0000</div>
       <div class="streak" id="streakEl">0 天</div>
-      <div class="sync-dot" id="dataStatus" role="button" tabindex="0" aria-label="云同步状态" title="本地词库已就绪"></div>
     </div>
   </header>
   <main class="main">
@@ -671,11 +660,7 @@ var PROP_LV=12;
 function lvName(L){return L===PROP_LV?'专有名词':'Lv.'+L}
 /* 每日任务目标：固定 20 个不同单词（与每日新词、到期复习量无关），答满 80% 即 16 词签到 */
 var DAILY_GOAL=20;
-/* Supabase 云端账号与跨设备同步配置：填好下面 url 与 anonKey 后，账号功能自动启用（不填则保持纯本地）。
-   获取方式：supabase.com 新建项目 → Project Settings → API，复制 Project URL 与 anon public key。
-   建表 SQL 见设置页「云端账号」面板。 */
-var SB={url:'https://pxzirgzyryohqqinrgxu.supabase.co',anonKey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4emlyZ3p5cnlvaHFxaW5yZ3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEyNTQ4MzUsImV4cCI6MjEwNjgzMDgzNX0.BMTh2RNH4eni3j4ktKaS44aE0MgpbxV8-3EwQPjv1-8',table:'words_progress',cdn:'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'};
-var DEFAULT={schema:2,settings:{dailyNew:500,reviewLimit:1000,level:5,mode:'auto',accent:'us',speechRate:0.92,autoSpeak:false,mute:false,theme:'auto',hotkeys:{hint:'h',speak:' ',nextFeedback:'n',recallKnow:'ArrowRight',recallForgot:'ArrowLeft',option1:'1',option2:'2',option3:'3',option4:'4',submit:'Enter'}},words:{},days:{},streak:{count:0,last:null},totalAnswers:0,totalCorrect:0,totalSeconds:0,recent:[],pttHistory:[],rounds:[],lists:{},charts:{},sync:{auto:true,lastAt:0}};
+var DEFAULT={schema:2,settings:{dailyNew:500,reviewLimit:1000,level:5,mode:'auto',accent:'us',speechRate:0.92,autoSpeak:false,mute:false,theme:'auto',hotkeys:{hint:'h',speak:' ',nextFeedback:'n',recallKnow:'ArrowRight',recallForgot:'ArrowLeft',option1:'1',option2:'2',option3:'3',option4:'4',submit:'Enter'}},words:{},days:{},streak:{count:0,last:null},totalAnswers:0,totalCorrect:0,totalSeconds:0,recent:[],pttHistory:[],rounds:[],lists:{},charts:{}};
 /* 动作 -> 中文标签（设置页用） */
 var HK_LABEL={hint:'显示提示',speak:'播放发音',nextFeedback:'下一题（结算后）',recallKnow:'回忆 · 认识 / 正确',recallForgot:'回忆 · 遗忘',option1:'选 1',option2:'选 2',option3:'选 3',option4:'选 4',submit:'提交 / 下一题'};
 /* 把 KeyboardEvent.key 转成人能读的标签 */
@@ -693,14 +678,9 @@ var MAP=Object.create(null);WORDS.forEach(function(d){MAP[d.w]=d});
 var CATS=(window.EXAM_LISTS||[]).map(function(c){
   return {k:c.k,n:c.n,band:c.band||'PST',nodiff:!!c.nodiff,count:c.lists.reduce(function(s,l){return s+(l.w||[]).length},0),lists:c.lists.slice()};
 });
-var PROFESSIONAL_CATEGORIES=new Set(['tem4','tem8','phy']);
-var visibleCats=professionalEntry?CATS.filter(function(c){return PROFESSIONAL_CATEGORIES.has(c.k)}):CATS;
-var visibleWords=professionalEntry?new Set(visibleCats.flatMap(function(c){
-  return c.lists.flatMap(function(list){return list.w||[]});
-})):null;
-function inCurrentLibrary(word){return !visibleWords||visibleWords.has(word)}
+var visibleCats=CATS;
 var CAT_OF=Object.create(null),LIST_OF=Object.create(null),LIST_BY_KEY={},KEYS_OF=Object.create(null),BAND_WORDS={PST:[],PRS:[],FTR:[],BYD:[],ALL:[]};
-/* SP 难度（专有名词、物理专业英语等）单词不进入回忆模式 */
+/* SP 难度（专有名词等）单词不进入回忆模式 */
 var SP_WORDS=Object.create(null);
 (window.EXAM_LISTS||[]).forEach(function(c){
   if((c.band||'')==='SP'||c.nodiff)(c.lists||[]).forEach(function(l){(l.w||[]).forEach(function(w){SP_WORDS[w]=1})});
@@ -814,10 +794,10 @@ function normalize(o){
   var charts=(o.charts&&typeof o.charts==='object'&&!Array.isArray(o.charts))?o.charts:{};
   delete charts['recall'];   /* 旧回忆模式谱面不再参与统计 */
   var rounds=Array.isArray(o.rounds)?o.rounds.filter(function(x){return x&&isFinite(+x.v)}).slice(-200):[];
-  return {schema:2,settings:st,words:ws,days:days,streak:Object.assign({},DEFAULT.streak,(o.streak&&typeof o.streak==='object')?o.streak:{}),totalAnswers:+o.totalAnswers||0,totalCorrect:+o.totalCorrect||0,totalSeconds:+o.totalSeconds||0,recent:rec,pttHistory:hist,rounds:rounds,lists:lists,charts:charts,listDone:(o.listDone&&typeof o.listDone==='object'&&!Array.isArray(o.listDone))?o.listDone:{},ownershipV:+o.ownershipV||0,sync:Object.assign({auto:true,lastAt:0},(o.sync&&typeof o.sync==='object')?o.sync:{})};
+  return {schema:2,settings:st,words:ws,days:days,streak:Object.assign({},DEFAULT.streak,(o.streak&&typeof o.streak==='object')?o.streak:{}),totalAnswers:+o.totalAnswers||0,totalCorrect:+o.totalCorrect||0,totalSeconds:+o.totalSeconds||0,recent:rec,pttHistory:hist,rounds:rounds,lists:lists,charts:charts,listDone:(o.listDone&&typeof o.listDone==='object'&&!Array.isArray(o.listDone))?o.listDone:{},ownershipV:+o.ownershipV||0};
 }
 /* 统一写档：先写主档，成功后把「上一次的主档」转存为备份；写满则瘦身重试，仍失败会明确提示（绝不静默丢档） */
-function writeState(noSync){
+function writeState(){
   var str;try{str=JSON.stringify(state)}catch(e){return false}
   var prev=tryGet(STORE);
   var ok=trySet(STORE,str);
@@ -828,11 +808,10 @@ function writeState(noSync){
     if(!ok)toast('本地存档写入失败：存储空间不足，请到「设置 → 数据管理 → 导出」先备份');
   }
   if(ok&&prev&&prev!==str)trySet(STORE_BAK,prev);
-  if(!noSync)scheduleSync();
   return ok;
 }
-function save(){writeState(false)}
-function persistLocal(){writeState(true)}
+function save(){writeState()}
+function persistLocal(){writeState()}
 
 /* ---------- memory model ---------- */
 function userRec(w){var r=Object.prototype.hasOwnProperty.call(state.words,w)?state.words[w]:null;if(!r){r={stage:0,dueAt:Date.now(),introduced:null,meaningCorrect:0,productionCorrect:0,meaningWrong:0,productionWrong:0,hints:0,seen:0,correct:0,responseMs:0,streak:0,errStreak:0,penalty:0,memDamp:1,last:0};state.words[w]=r}return r}
@@ -1002,7 +981,6 @@ function getDue(){var t=reviewCutoff();return Object.keys(state.words).filter(fu
   var r=state.words[w];if(!(MAP[w]&&r.seen>0&&r.dueAt<=t))return false;
   /* 今日已完成的 List 不再计入待复习 */
   var own=ownerListOf(w);
-  if(professionalEntry&&(!own||!PROFESSIONAL_CATEGORIES.has(LIST_BY_KEY[own]?.catKey)))return false;
   return !(own&&listDoneToday(own));
 }).sort(function(a,b){return (state.words[a].dueAt||0)-(state.words[b].dueAt||0)})}
 function todayWords(){var t=today();return Object.keys(state.words).filter(function(w){var r=state.words[w];return MAP[w]&&r.seen>0&&r.introduced===t})}
@@ -1051,7 +1029,7 @@ function startList(catKey,idx,hard,mode){
 function mistakeWords(limit){
   var arr=[];
   Object.keys(state.words).forEach(function(w){
-    var r=state.words[w],d=MAP[w];if(!d||!(r.seen>0)||!inCurrentLibrary(w))return;
+    var r=state.words[w],d=MAP[w];if(!d||!(r.seen>0))return;
     var wrong=(r.meaningWrong||0)+(r.productionWrong||0);
     if(!wrong)return;
     arr.push({w:w,wrong:wrong,prof:proficiency(r)});
@@ -1148,7 +1126,6 @@ function dueWordsOfList(key){
 function dueListsInfo(){
   var out=[];
   Object.keys(LIST_BY_KEY).forEach(function(key){
-    if(professionalEntry&&!PROFESSIONAL_CATEGORIES.has(LIST_BY_KEY[key].catKey))return;
     var n=dueWordsOfList(key).length;
     if(!n)return;
     var L=LIST_BY_KEY[key];
@@ -1225,17 +1202,17 @@ function restartRound(){
 /* ---------- 首页 / 分类 / list / 回忆 ---------- */
 function renderHome(){
   var el=$('view-home');if(!el)return;
-  var learned=0;Object.keys(state.words).forEach(function(w){if(state.words[w]&&state.words[w].seen>0&&inCurrentLibrary(w))learned++});
+  var learned=0;Object.keys(state.words).forEach(function(w){if(state.words[w]&&state.words[w].seen>0)learned++});
   var totalLists=0;visibleCats.forEach(function(c){totalLists+=c.lists.length});
   var doneCharts=Object.keys(state.charts||{}).length;
-  el.innerHTML='<div class="section-head"><div><div class="eyebrow">VOCABULARY · '+(visibleWords?visibleWords.size:WORDS.length).toLocaleString()+' WORDS</div><h1 class="page-title">'+(professionalEntry?'专业英语':'VOCABULARY · 旧版')+'</h1></div></div>'+
+  el.innerHTML='<div class="section-head"><div><div class="eyebrow">VOCABULARY · '+WORDS.length.toLocaleString()+' WORDS</div><h1 class="page-title">VOCABULARY · 旧版</h1></div></div>'+
    dueListsHtml()+
    '<div class="home-grid">'+
      '<button class="home-btn cta" id="homeStudy" type="button"><span class="hb-ico">▤</span><span class="hb-t">背单词</span><span class="hb-s">'+visibleCats.length+' 类词库 · '+totalLists+' 个 List · 已记录 '+doneCharts+' 个谱面</span></button>'+
      '<button class="home-btn" id="homeRush" type="button"><span class="hb-ico">◐</span><span class="hb-t">回忆模式</span><span class="hb-s">选 List 快刷 · 认识 / 遗忘</span></button>'+
      '<button class="home-btn" id="homeStats" type="button"><span class="hb-ico">◒</span><span class="hb-t">统计</span><span class="hb-s">已学 '+learned+' 词</span></button>'+
      '<button class="home-btn" id="homeSearch" type="button"><span class="hb-ico">⌕</span><span class="hb-t">单词搜索</span><span class="hb-s">查词 / 音标 / 例句</span></button>'+
-     '<button class="home-btn" id="homeSet" type="button"><span class="hb-ico">◌</span><span class="hb-t">设置</span><span class="hb-s">偏好 / 云端 / 数据</span></button>'+
+     '<button class="home-btn" id="homeSet" type="button"><span class="hb-ico">◌</span><span class="hb-t">设置</span><span class="hb-s">偏好 / 数据</span></button>'+
    '</div>';
   if(SHOW_CET6_ENTRY){
     var independent=document.createElement('a');independent.className='home-btn';independent.href='#cet6';independent.onclick=function(e){e.preventDefault();cet6.entry()};independent.textContent='六级专项 V2（独立学习，不计入 Potential）';el.querySelector('.home-grid').appendChild(independent);
@@ -1265,7 +1242,6 @@ function searchWords(q){
   var out=[];
   for(var i=0;i<WORDS.length&&out.length<60;i++){
     var d=WORDS[i],lw=d.w.toLowerCase();
-    if(!inCurrentLibrary(d.w))continue;
     if(lw.indexOf(q)<0&&(!d.zh||d.zh.indexOf(q)<0)&&(!d.core||d.core.indexOf(q)<0))continue;
     out.push({d:d,rank:lw===q?0:(lw.indexOf(q)===0?1:2)});
   }
@@ -2278,7 +2254,7 @@ function renderStats(){
   var diffDist=new Array(PROP_LV+1).fill(0);
   var weak=[],lvSum=0,profSum=0;
   Object.keys(state.words).forEach(function(w){
-    var r=state.words[w],d=MAP[w];if(!d||!inCurrentLibrary(w))return;
+    var r=state.words[w],d=MAP[w];if(!d)return;
     if(!(r.seen>0))return;
     learned++;
     var st=Math.min(MAX_STAGE,r.stage||0);stageDist[st]++;
@@ -2355,9 +2331,8 @@ function renderSettings(){
    '<div class="tiny" style="margin-top:4px">发音使用有道在线音频，并会提前预取后续单词，卡片出现即出声。iOS 上会尝试与其他 App 混音（不暂停网易云音乐）；iPhone 侧边静音拨片打开时不会发声。</div>'+
    '<div class="range-row"><span class="tiny">语速</span><input id="rateRange" class="range" type="range" min="0.65" max="1.15" step="0.05" value="'+s.speechRate+'"><div id="rateVal" class="range-val">'+Number(s.speechRate).toFixed(2)+'</div></div></div>'+
    '<div class="panel"><div class="panel-title">快捷键（自由录制）</div><div id="hkList"></div><div class="tiny" style="margin-top:8px">点击右侧按钮后按下你想绑定的键（单个按键，不支持组合键）。按 Esc 可取消录制。</div><div class="actions" style="margin-top:10px"><button class="btn ghost" id="hkReset" type="button">恢复默认</button></div></div>'+
-   '<div class="panel"><div class="panel-title">云端账号（跨设备同步）</div>'+accountPanelHtml()+'</div>'+
    '<div class="panel"><div class="panel-title">数据管理</div><div class="actions"><button class="btn ghost" id="exportBtn" type="button">导出</button><button class="btn ghost" id="importBtn" type="button">导入</button><button class="btn danger" id="resetBtn" type="button">重置</button></div><input id="fileInput" type="file" accept="application/json,.json" class="hidden"></div>'+
-   '<div class="panel"><div class="panel-title">词库来源</div><div class="source-box">本地内置 <b>'+WORDS.length.toLocaleString()+'</b> 个核心词条，按 <b>小学 / 中考 / 高考 / 四级 / 六级 / 考研 / 托福 / 雅思 / GRE / 专业四级 / 专业八级 / 专有名词</b> 共 12 类整理。中文释义来自 <b>有道词典</b>；美式 / 英式音标来自 <b>open-dict-data/ipa-dict</b>；英文释义取自 <b>ECDICT / WordNet</b>；汉译英例句来自 <b>Tatoeba</b>（'+WORDS.filter(function(x){return x.sen}).length.toLocaleString()+' 词覆盖）；美 / 英音频联网时来自有道发音。完全离线可用。</div></div>';
+   '<div class="panel"><div class="panel-title">词库来源</div><div class="source-box">本地内置 <b>'+WORDS.length.toLocaleString()+'</b> 个核心词条，按 <b>小学 / 中考 / 高考 / 四级 / 六级 / 考研 / 托福 / 雅思 / GRE / 专有名词 / 极易混词</b> 共 11 类整理。中文释义来自 <b>有道词典</b>；美式 / 英式音标来自 <b>open-dict-data/ipa-dict</b>；英文释义取自 <b>ECDICT / WordNet</b>；汉译英例句来自 <b>Tatoeba</b>（'+WORDS.filter(function(x){return x.sen}).length.toLocaleString()+' 词覆盖）；美 / 英音频联网时来自有道发音。完全离线可用。</div></div>';
   document.querySelectorAll('#view-settings [data-level]').forEach(function(b){b.onclick=function(){
     state.settings.level=+b.dataset.level;save();renderSettings();toast('默认难度：'+lvName(state.settings.level));
   }});
@@ -2369,7 +2344,6 @@ function renderSettings(){
   $('muteToggle').onchange=function(e){state.settings.mute=e.target.checked;save();toast(state.settings.mute?'已开启静音模式':'已关闭静音模式')};
   $('rateRange').oninput=function(e){state.settings.speechRate=+e.target.value;$('rateVal').textContent=Number(e.target.value).toFixed(2);save()};
   $('exportBtn').onclick=exportData;$('importBtn').onclick=function(){$('fileInput').click()};$('fileInput').onchange=importData;$('resetBtn').onclick=resetData;
-  bindAccountPanel();
   $('settingsHome').onclick=function(){showView('home')};
   renderHotkeyPanel();
 }
@@ -2429,265 +2403,16 @@ function startRecordHotkey(action,btn){
 }
 function exportData(){var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='words-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url);toast('备份已导出')}
 function importData(e){var f=e.target.files&&e.target.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){try{state=normalize(JSON.parse(fr.result));save();session=null;renderAll();toast('备份导入成功')}catch(err){toast('文件格式错误')}};fr.readAsText(f);e.target.value=''}
-/* 专业英语重置只写回旧版已清空的字段，同时保留计划和其他独立存档。 */
+/* 清空此浏览器的旧版学习记录。 */
 function resetData(){
-  var message=professionalEntry?'确定清空旧版学习记录？新版计划仍可使用。':'确定清空此浏览器的旧版学习记录？';
-  if(!confirm(message))return;
-  if(syncTimer){clearTimeout(syncTimer);syncTimer=null;}
-  cetSyncDeadline=0;
+  if(!confirm('确定清空此浏览器的旧版学习记录？'))return;
   state=normalize({});
   try{localStorage.removeItem(legacyStorageKey(STORE));localStorage.removeItem(legacyStorageKey(STORE_BAK))}catch(e){}
   persistLocal();session=null;renderAll();
-  if(professionalEntry&&sbUser){
-    cloudPush(true).then(function(ok){
-      toast(ok?'旧版学习记录已重置':'本地记录已清空，云端重置失败');
-    });
-  }else toast('旧版学习记录已重置');
+  toast('旧版学习记录已重置');
 }
-function renderStreak(){$('streakEl').textContent='连续 '+(state.streak.count||0)+' 天';refreshPTT();refreshSyncDot()}
+function renderStreak(){$('streakEl').textContent='连续 '+(state.streak.count||0)+' 天';refreshPTT()}
 
-/* ---------- 云端账号与跨设备同步（Supabase） ---------- */
-var ACCT_SQL='create table if not exists public.words_progress (\n  user_id uuid primary key references auth.users(id) on delete cascade,\n  data jsonb not null default \'{}\'::jsonb,\n  updated_at timestamptz not null default now()\n);\nalter table public.words_progress enable row level security;\ncreate policy "own_row" on public.words_progress\n  for all using (auth.uid() = user_id)\n  with check (auth.uid() = user_id);';
-var sbClient=null,sbUser=null,sbLoading=null,syncTimer=null,syncing=false,sbLastErr='';
-function sbConfigured(){return professionalEntry&&!!(SB.url&&SB.anonKey)}
-function mkClient(){sbClient=window.supabase.createClient(SB.url,SB.anonKey,{auth:{persistSession:true,autoRefreshToken:true}});return sbClient}
-function loadSB(){
-  if(sbClient)return Promise.resolve(sbClient);
-  if(!sbConfigured())return Promise.reject(new Error('未配置 Supabase'));
-  if(sbLoading)return sbLoading;
-  sbLoading=new Promise(function(res,rej){
-    if(window.supabase&&window.supabase.createClient){try{return res(mkClient())}catch(e){return rej(e)}}
-    var s=document.createElement('script');s.src=SB.cdn;s.async=true;
-    s.onload=function(){try{res(mkClient())}catch(e){rej(e)}};
-    s.onerror=function(){sbLoading=null;rej(new Error('Supabase SDK 加载失败，请检查网络'))};
-    document.head.appendChild(s);
-  });
-  return sbLoading;
-}
-function sbErr(e){sbLastErr=(e&&e.message)?e.message:String(e);refreshSyncDot();return sbLastErr}
-function refreshSyncDot(){
-  var d=$('dataStatus');if(!d)return;d.className='sync-dot';
-  var t;
-  if(!sbConfigured()){d.classList.add('off');t='纯本地存储 · 未配置云端同步'}
-  else if(syncing){d.classList.add('busy');t='正在同步…'}
-  else if(sbUser){t='已登录 '+(sbUser.email||'')+(state.sync&&state.sync.lastAt?' · 上次同步 '+new Date(state.sync.lastAt).toLocaleString():'')+' · 点击立即同步'}
-  else if(sbLastErr){d.classList.add('err');t='同步异常：'+sbLastErr}
-  else {d.classList.add('off');t='云端已配置 · 未登录'}
-  d.title=t;d.setAttribute('aria-label','云同步状态：'+t);
-}
-function acctMsg(s){var m=$('acctMsg');if(m)m.textContent=s}
-function cloudLogin(){
-  var em=(($('acctEmail')||{}).value||'').trim(),pw=($('acctPwd')||{}).value||'';
-  if(!em||!pw){toast('请输入邮箱和密码');return}
-  acctMsg('登录中…');
-  loadSB().then(function(sb){return sb.auth.signInWithPassword({email:em,password:pw})}).then(function(r){
-    if(r.error)throw r.error;
-    sbUser=r.data.user;sbLastErr='';toast('已登录 '+(sbUser.email||''));renderSettings();cloudSyncSmart(true);
-  }).catch(function(e){acctMsg('');toast('登录失败：'+((e&&e.message)||e))});
-}
-function cloudRegister(){
-  var em=(($('acctEmail')||{}).value||'').trim(),pw=($('acctPwd')||{}).value||'';
-  if(!em||!pw){toast('请输入邮箱和密码');return}
-  if(pw.length<6){toast('密码至少 6 位');return}
-  acctMsg('注册中…');
-  loadSB().then(function(sb){return sb.auth.signUp({email:em,password:pw})}).then(function(r){
-    if(r.error)throw r.error;
-    if(r.data&&r.data.session){sbUser=r.data.user;sbLastErr='';acctMsg('');toast('注册成功，已登录');renderSettings();cloudSyncSmart(true)}
-    else{acctMsg('');toast('注册成功，请到邮箱确认后再登录')}
-  }).catch(function(e){acctMsg('');toast('注册失败：'+((e&&e.message)||e))});
-}
-function cloudLogout(){
-  loadSB().then(function(sb){return sb.auth.signOut()}).catch(function(e){sbErr(e)}).then(function(){
-    sbUser=null;sbLastErr='';toast('已退出登录');refreshSyncDot();renderSettings();
-  });
-}
-function sbRestore(){
-  if(!sbConfigured())return Promise.resolve(null);
-  return loadSB().then(function(sb){return sb.auth.getSession()}).then(function(r){
-    sbUser=r&&r.data&&r.data.session?r.data.session.user:null;return sbUser;
-  }).catch(function(e){sbErr(e);return null});
-}
-function sbPull(){
-  var owner=sbUser.id;
-  return loadSB().then(function(sb){return sb.from(SB.table).select('data,updated_at').eq('user_id',owner).maybeSingle()}).then(function(r){
-    if(!sbUser||sbUser.id!==owner)throw Error('账号已切换，请重新同步');
-    if(!r.error&&r.data&&r.data.data)cet6.acceptRemote(owner,r.data.data.cet6V2);
-    return r;
-  });
-}
-function sbPush(){
-  var owner=sbUser.id;
-  function write(attempt){
-    if(!sbUser||sbUser.id!==owner)return Promise.reject(Error('账号已切换，请重新同步'));
-    return sbPull().then(function(r){
-      if(r.error)throw r.error;
-      return loadSB().then(function(sb){
-        if(!sbUser||sbUser.id!==owner)throw Error('账号已切换，请重新同步');
-        var data=Object.assign({},r.data?.data,state);
-        if(typeof CET6V2!=='undefined'&&cet6.read)data.cet6V2=cet6.read(owner);
-        else if(r.data&&r.data.data)data.cet6V2=r.data.data.cet6V2;
-        var table=sb.from(SB.table);
-        var updatedAt=new Date(Math.max(Date.now(),r.data?(Date.parse(r.data.updated_at)||0)+1:0)).toISOString();
-        var row={data:data,updated_at:updatedAt};
-        if(r.data){
-          return table.update(row).eq('user_id',owner).eq('updated_at',r.data.updated_at).select('user_id').then(function(result){
-            if(!result.error&&!result.data.length&&attempt<3)return write(attempt+1);
-            if(!result.error&&!result.data.length)throw Error('其他设备正在更新进度，请重试');
-            return result;
-          });
-        }
-        return table.insert(Object.assign({user_id:owner},row)).then(function(result){
-          return result.error&&result.error.code==='23505'&&attempt<3?write(attempt+1):result;
-        });
-      });
-    });
-  }
-  return write(0);
-}
-/* 云端数据落地后的刷新：正在背单词时不打断这一轮（只刷新头部指标），
-   否则才回到首页。避免自动同步把用户从学习界面弹出去。 */
-function refreshAfterRemote(){
-  if (!$('view-cet6').classList.contains('hidden')) {refreshStreak();return;}
-
-  if(session&&session.queue.length){refreshStreak();refreshSyncDot();return}
-  session=null;renderAll();
-}
-function applyRemote(data){state=normalize(data);persistLocal();refreshAfterRemote();}
-/* 单条记录的「进度分」：以记忆阶段为主，正确率与练习量为辅，用于合并时择优 */
-function recProgress(r){r=r||{};return (r.stage||0)*1e9+((r.correct||0)*1e6)+(r.seen||0)*1e3+((r.last||0)/1e6)}
-/* 合并本机与云端两边的存档：逐词取进度更高的一条，每日/总计取较大值，历史去重合并。
-   这样多设备各自练习的进度都不会被对方的整份存档覆盖掉。 */
-function mergeState(a,b){
-  a=normalize(a);b=normalize(b);
-  var out=JSON.parse(JSON.stringify(a)),w=out.words;
-  Object.keys(b.words||{}).forEach(function(k){
-    var r=b.words[k],cur=w[k];
-    if(!cur){w[k]=r;return}
-    if(recProgress(r)>recProgress(cur))w[k]=r;
-  });
-  out.days=out.days||{};
-  Object.keys(b.days||{}).forEach(function(d){
-    var x=out.days[d],y=b.days[d];if(!y)return;
-    if(!x){out.days[d]=y;return}
-    out.days[d]={answers:Math.max(x.answers||0,y.answers||0),correct:Math.max(x.correct||0,y.correct||0),target:y.target||x.target,done:!!(x.done||y.done)};
-  });
-  out.totalAnswers=Math.max(a.totalAnswers||0,b.totalAnswers||0);
-  out.totalCorrect=Math.max(a.totalCorrect||0,b.totalCorrect||0);
-  out.totalSeconds=Math.max(a.totalSeconds||0,b.totalSeconds||0);
-  if(b.streak&&((b.streak.last||'')>(a.streak&&a.streak.last||'')))out.streak=Object.assign({},DEFAULT.streak,b.streak);
-  var seenR={},rec=[];
-  (a.recent||[]).concat(b.recent||[]).forEach(function(x){var k=JSON.stringify(x);if(seenR[k])return;seenR[k]=1;rec.push(x)});
-  out.recent=rec.slice(-100);
-  var seenP={};out.pttHistory=((a.pttHistory||[]).concat(b.pttHistory||[])).filter(function(x){
-    if(!x||!x.d||seenP[x.d])return false;seenP[x.d]=1;return true;
-  }).sort(function(p,q){return p.d<q.d?-1:p.d>q.d?1:0}).slice(-400);
-  /* 轮次记录：按时间戳去重合并，保留最近 200 轮 */
-  var seenRd={},rd=[];
-  (a.rounds||[]).concat(b.rounds||[]).forEach(function(x){if(!x||!isFinite(+x.v))return;var k=String(x.at||'');if(k&&seenRd[k])return;if(k)seenRd[k]=1;rd.push({at:+x.at||0,v:+x.v})});
-  rd.sort(function(p,q){return p.at-q.at});
-  out.rounds=rd.slice(-200);
-  /* 谱面：同一谱面取潜力更高的一条 */
-  out.charts=out.charts||{};
-  Object.keys(b.charts||{}).forEach(function(k){var x=out.charts[k],y=b.charts[k];if(!y)return;if(!x||(y.potential||0)>=(x.potential||0))out.charts[k]=y});
-  /* List 成绩：逐条取分数更高 */
-  out.lists=out.lists||{};
-  Object.keys(b.lists||{}).forEach(function(k){var x=out.lists[k],y=b.lists[k];if(!y)return;if(!x||Number(y.score||0)>=Number(x.score||0))out.lists[k]=y});
-  /* 旧版回忆模式已删除：清除历史回忆记录与旧回忆谱面，避免继续影响统计 */
-  out.recall=[];
-  if(out.charts)delete out.charts['recall'];
-  /* 今日已完成 List：取两边日期较新者 */
-  out.listDone=out.listDone||{};
-  Object.keys(b.listDone||{}).forEach(function(k){
-    var x=out.listDone[k],y=b.listDone[k];
-    if(!x||String(y)>String(x))out.listDone[k]=y;
-  });
-  return out;
-}
-function markSynced(at){state.sync.lastAt=at||Date.now();persistLocal();refreshSyncDot();var el=$('acctLast');if(el)el.textContent=new Date(state.sync.lastAt).toLocaleString()}
-var cetSyncDeadline=0;
-function scheduleSync(duringCet6){
-  if(!sbUser||!state.sync||!state.sync.auto)return;
-  var now=Date.now(), owner=sbUser.id;
-  if(duringCet6&&!cetSyncDeadline)cetSyncDeadline=now+30000;
-  if(syncTimer)clearTimeout(syncTimer);
-  var wait=cetSyncDeadline?Math.min(4000,Math.max(0,cetSyncDeadline-now)):4000;
-  syncTimer=setTimeout(function(){
-    syncTimer=null;cetSyncDeadline=0;
-    if(sbUser&&sbUser.id===owner&&state.sync.auto)cloudSyncSmart(true);
-  },wait);
-}
-function cloudPush(silent){
-  if(!sbUser){if(!silent)toast('请先登录');return Promise.resolve(false)}
-  syncing=true;refreshSyncDot();
-  return sbPush().then(function(r){
-    syncing=false;
-    if(r.error){sbErr(r.error);if(!silent)toast('同步失败：'+r.error.message);return false}
-    markSynced();if(!silent)toast('已上传到云端');return true;
-  }).catch(function(e){syncing=false;sbErr(e);if(!silent)toast('同步失败：'+sbLastErr);return false});
-}
-function cloudPull(force){
-  if(!sbUser){if(!force)toast('请先登录');return Promise.resolve(false)}
-  syncing=true;refreshSyncDot();
-  return sbPull().then(function(r){
-    syncing=false;
-    if(r.error){sbErr(r.error);toast('读取云端失败：'+r.error.message);return false}
-    if(!r.data){return cloudPush(false)}
-    applyRemote(r.data.data);markSynced(Date.parse(r.data.updated_at)||Date.now());
-    toast('已从云端恢复');renderSettings();return true;
-  }).catch(function(e){syncing=false;sbErr(e);toast('读取云端失败：'+sbLastErr);return false});
-}
-/* 智能同步：云端较新则拉取，否则上传本地 */
-function cloudSyncSmart(silent){
-  if(!sbUser)return Promise.resolve(false);
-  return sbPull().then(function(r){
-    if(r.error)throw r.error;
-    var remote=r.data,remoteAt=remote?(Date.parse(remote.updated_at)||0):0,localAt=(state.sync&&state.sync.lastAt)||0;
-    if(remote&&remoteAt>localAt+2000){
-      /* 不用云端整份覆盖本机：按单词/每日进度逐条合并，避免多设备互相「冲掉」存档 */
-      var merged=mergeState(state,remote.data);merged.sync.lastAt=remoteAt;
-      state=merged;persistLocal();refreshAfterRemote();refreshSyncDot();
-      if(!silent)toast('已合并云端与本机进度');
-      return cloudPush(true);
-    }
-    return cloudPush(true).then(function(ok){if(ok&&!silent)toast('已同步到云端');return ok});
-  }).catch(function(e){sbErr(e);if(!silent)toast('同步失败：'+sbLastErr);return false});
-}
-function accountPanelHtml(){
-  if(!sbConfigured())return '<p class="muted">旧版进度保存在此浏览器。</p>';
-  if(!sbUser){
-    return '<p class="muted">登录后学习进度会在多台设备间同步。首次登录时，若云端已有记录且较新，会自动拉取云端。</p>'+
-      '<input id="acctEmail" class="acct-input" type="email" autocomplete="username" placeholder="邮箱">'+
-      '<input id="acctPwd" class="acct-input" type="password" autocomplete="current-password" placeholder="密码（至少 6 位）">'+
-      '<div id="acctMsg" class="acct-status" style="margin-top:8px"></div>'+
-      '<div class="actions"><button class="btn primary" id="acctLogin" type="button">登录</button><button class="btn ghost" id="acctReg" type="button">注册</button></div>'+
-      '<div class="tiny" style="margin-top:8px">已连接 <b>'+escapeHtml(SB.url.replace(/^https?:\/\//,'').replace(/\/+$/,''))+'</b>。未登录时一切照旧，数据只存本地。</div>';
-  }
-  var last=(state.sync&&state.sync.lastAt)?new Date(state.sync.lastAt).toLocaleString():'—';
-  return '<div class="acct-status">已登录：<b>'+escapeHtml(sbUser.email||'')+'</b><br>上次同步：<span id="acctLast">'+escapeHtml(last)+'</span></div>'+
-    '<div class="actions"><button class="btn primary" id="acctSync" type="button">立即同步</button><button class="btn ghost" id="acctUpload" type="button">上传本地</button></div>'+
-    '<div class="actions"><button class="btn ghost" id="acctPull" type="button">从云端恢复</button><button class="btn ghost" id="acctOut" type="button">退出登录</button></div>'+
-    '<div class="toggle"><span>自动同步（作答后自动上传）</span><input id="acctAuto" class="switch" type="checkbox" '+(state.sync&&state.sync.auto!==false?'checked':'')+'></div>'+
-    '<div class="tiny">「立即同步」：云端较新则拉取，否则上传本地；「上传本地」用本机覆盖云端；「从云端恢复」用云端覆盖本机。多设备同时改动以最后同步时间为准。</div>';
-}
-function bindAccountPanel(){
-  var em=$('acctEmail');if(em)em.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();cloudLogin()}};
-  var pw=$('acctPwd');if(pw)pw.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();cloudLogin()}};
-  if($('acctLogin'))$('acctLogin').onclick=cloudLogin;
-  if($('acctReg'))$('acctReg').onclick=cloudRegister;
-  if($('acctSync'))$('acctSync').onclick=function(){cloudSyncSmart(false)};
-  if($('acctUpload'))$('acctUpload').onclick=function(){cloudPush(false)};
-  if($('acctPull'))$('acctPull').onclick=function(){if(confirm('将用云端数据覆盖本机学习记录，确定吗？'))cloudPull(true)};
-  if($('acctOut'))$('acctOut').onclick=cloudLogout;
-  if($('acctAuto'))$('acctAuto').onchange=function(e){state.sync.auto=e.target.checked;save();toast(state.sync.auto?'已开启自动同步':'已关闭自动同步')};
-}
-function restoreCloud(){
-  if(!sbConfigured())return;
-  sbRestore().then(function(u){refreshSyncDot();if(u)return cloudSyncSmart(true)}).catch(function(e){sbErr(e)});
-}
-function statusDotActivate(){if(sbUser)cloudSyncSmart(false);else if(sbConfigured())showView('settings');else toast('未配置云端同步')}
-var dsEl=$('dataStatus');
-if(dsEl&&!professionalEntry)dsEl.hidden=true;
-if(dsEl){dsEl.onclick=statusDotActivate;dsEl.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();statusDotActivate()}}}
 
 /* ---------- keyboard（快捷键全部查表） ---------- */
 function hotkeysOf(){
@@ -2834,7 +2559,7 @@ function migrateScores(){
   (state.rounds||[]).forEach(function(x){if(x&&+x.v<0){x.v=0;fixed++}});
   if(fixed){save();toast('已修正 '+fixed+' 处异常（负数）成绩')}
 }
-function renderAll(){applyTheme();renderStreak();session=null;showView(professionalEntry?'cats':'home')}
+function renderAll(){applyTheme();renderStreak();session=null;showView('home')}
 function boot(){
   try{
     if(!WORDS.length)throw new Error('词库为空');
@@ -2846,13 +2571,11 @@ function boot(){
     }catch(e){}
     buildIndex();
     renderStreak();
-    showView(professionalEntry?'cats':'home');
+    showView('home');
     toast('词库已就绪 · '+WORDS.length.toLocaleString()+' 词');
     /* 一次性数据校正放在首屏之后执行：有修复时会覆盖上面的提示，让用户看到结果 */
     repairOwnership();
     migrateScores();
-    refreshSyncDot();
-    restoreCloud();
   }catch(e){showError(e)}
 }
 function registerSW(){
@@ -2863,8 +2586,7 @@ function registerSW(){
 var SHOW_CET6_ENTRY=false;
 var cet6=typeof createCet6Study==='function'?createCet6Study({
   $:$, tryGet:tryGet, trySet:trySet, toast:toast, showView:showView,
-  escapeHtml:escapeHtml, speak:speak, scheduleSync:function(){scheduleSync(true);},
-  accountId:function(){return sbUser && sbUser.id;}
+  escapeHtml:escapeHtml, speak:speak
 }):{entry:function(){toast('六级专项未加载，请刷新后重试')},acceptRemote:function(){},keydown:function(){}};
 boot();
 registerSW();
