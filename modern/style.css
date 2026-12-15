@@ -37,7 +37,7 @@ h2{font-size:1.12rem;margin-bottom:16px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,23px);min-width:0}
 .library-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
 .level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.level-card,.plan-open,.other-links a{display:grid;gap:4px;align-content:center;min-height:71px;border:1px solid var(--line);border-radius:10px;background:#151a24;padding:10px 12px;text-decoration:none;color:var(--text);overflow-wrap:anywhere}
+.level-card,.plan-open,.other-links a{display:grid;gap:4px;align-content:center;min-height:71px;border:1px solid var(--line);border-radius:10px;background:#151a24;padding:10px 12px;text-decoration:none;color:var(--text);overflow-wrap:anywhere;text-align:left}
 .level-card span,.plan-open span,.other-links span{font-size:.83rem;color:var(--muted)}
 .plan-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center;margin-bottom:8px}
 .plan-item:last-child{margin-bottom:0}

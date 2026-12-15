@@ -10,10 +10,24 @@ export const LEVELS = [
   {id: 'gre', label: 'GRE'},
 ];
 
+// 专业英语自成一套计划，不能与九个等级混排。
+export const STANDALONE = {id: 'prof', label: '专业英语'};
+export const PLAN_LEVELS = [...LEVELS, STANDALONE];
+
 export async function loadBank() {
   const response = await fetch(new URL('../words.json', import.meta.url));
   if (!response.ok) throw new Error('词库加载失败');
   return buildBank(await response.json());
+}
+
+function buildStandalone(source) {
+  if (!Array.isArray(source?.words) || !Array.isArray(source?.lists)) {
+    throw new Error('专业英语词库格式错误');
+  }
+  const words = source.words.map(([id, word, meaning = '', note = '', example = '']) => ({
+    id, word, meaning, us: note, example, levelId: STANDALONE.id,
+  }));
+  return {id: STANDALONE.id, label: source.name || STANDALONE.label, words};
 }
 
 export function buildBank(data) {
@@ -42,10 +56,24 @@ export function buildBank(data) {
     }
     return {...level, words};
   });
-  return {levels, wordById};
+  return {levels, wordById, standalone: buildStandalone(data.professional)};
+}
+
+/** Labels for a plan range; null when the range is invalid or mixes 专业英语 with the levels. */
+export function planLevelRange(from, to, skipStart = false) {
+  const start = PLAN_LEVELS.findIndex(level => level.id === from);
+  const end = PLAN_LEVELS.findIndex(level => level.id === to);
+  if (start < 0 || end < start + Number(skipStart)) return null;
+  const startStandalone = start === LEVELS.length;
+  if (startStandalone !== (end === LEVELS.length)) return null;
+  return [PLAN_LEVELS[start].label, PLAN_LEVELS[end].label];
 }
 
 export function wordsInRange(bank, from, to, {skipStart = false} = {}) {
+  if (from === STANDALONE.id || to === STANDALONE.id) {
+    if (from !== to) throw new RangeError('专业英语是独立计划，不能与其他词库组合');
+    return skipStart ? [] : bank.standalone.words;
+  }
   const start = bank.levels.findIndex(level => level.id === from);
   const end = bank.levels.findIndex(level => level.id === to);
   if (start < 0 || end < start) throw new RangeError('学习计划的词库范围无效');

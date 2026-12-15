@@ -204515,5 +204515,7385 @@
 }
 ]
 }
+],
+"professional": {
+"name": "专业英语",
+"notes": [
+{
+"no": 1,
+"zh": "绪论与力学",
+"en": "Introduction & Mechanics"
+},
+{
+"no": 2,
+"zh": "热学",
+"en": "Thermal Physics"
+},
+{
+"no": 3,
+"zh": "电磁学与电动力学",
+"en": "Electromagnetics & Electrodynamics"
+},
+{
+"no": 4,
+"zh": "光学",
+"en": "Optics"
+},
+{
+"no": 5,
+"zh": "量子力学",
+"en": "Quantum Mechanics"
+},
+{
+"no": 6,
+"zh": "高等量子力学",
+"en": "Advanced Quantum Mechanics"
+},
+{
+"no": 7,
+"zh": "固体理论",
+"en": "Solid State Theory"
+}
+],
+"words": [
+[
+"particle",
+"particle",
+"质点",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"point-mass",
+"point mass",
+"质点（有质量、无大小的理想模型）",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"idealized",
+"idealized",
+"理想化的",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"reference-frame",
+"reference frame",
+"参考系",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"inertial-frame",
+"inertial frame",
+"惯性参考系",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"non-inertial-frame",
+"non-inertial frame",
+"非惯性参考系",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"coordinate-system",
+"coordinate system",
+"坐标系",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"cartesian-coordinates",
+"Cartesian coordinates",
+"笛卡尔坐标",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"polar-coordinates",
+"polar coordinates",
+"极坐标",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"polar-angle",
+"polar angle",
+"极角",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"azimuthal-angle",
+"azimuthal angle",
+"方位角",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"spherical-coordinates",
+"spherical coordinates",
+"球坐标",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"cylindrical-coordinates",
+"cylindrical coordinates",
+"柱坐标",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"transformation-formula",
+"transformation formula",
+"变换公式",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"kinematics",
+"kinematics",
+"运动学",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"position",
+"position",
+"位置",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"displacement",
+"displacement",
+"位移",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"velocity",
+"velocity",
+"速度",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"acceleration",
+"acceleration",
+"加速度",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"force",
+"force",
+"力",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"friction",
+"friction",
+"摩擦力",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"uniform-rectilinear-motion",
+"uniform rectilinear motion",
+"匀速直线运动",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"uniformly-accelerated-motion",
+"uniformly accelerated motion",
+"匀加速运动",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"projectile-motion",
+"projectile motion",
+"抛体运动",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"horizontal-component",
+"horizontal component",
+"水平分量",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"vertical-component",
+"vertical component",
+"竖直分量",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"circular-motion",
+"circular motion",
+"圆周运动",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"relative-motion",
+"relative motion",
+"相对运动",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"newton-s-first-law-law-of-inertia",
+"Newton's first law (law of inertia)",
+"牛顿第一定律（惯性定律）",
+"Note 1 · 绪论与力学",
+"An object remains at rest or in uniform motion in a straight line unless acted upon by a net external force."
+],
+[
+"net-force",
+"net force",
+"合力",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"inertial-mass",
+"inertial mass",
+"惯性质量",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"action-and-reaction",
+"action and reaction",
+"作用与反作用",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"newton-s-law-of-universal-gravitation",
+"Newton's law of universal gravitation",
+"牛顿万有引力定律",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"gravitational-mass",
+"gravitational mass",
+"引力质量",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"harmonic-oscillation",
+"harmonic oscillation",
+"简谐振动",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"hooke-s-law",
+"Hooke's law",
+"胡克定律",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"equation-of-motion",
+"equation of motion",
+"运动方程",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"second-order-differential-equation",
+"second-order differential equation",
+"二阶微分方程",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"momentum",
+"momentum",
+"动量",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"impulse",
+"impulse",
+"冲量",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"rocket-equation",
+"rocket equation",
+"火箭方程",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"rigid-body",
+"rigid body",
+"刚体",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"moment-of-inertia",
+"moment of inertia",
+"转动惯量",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"center-of-mass",
+"center of mass",
+"质心",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"angular-momentum",
+"angular momentum",
+"角动量",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"spin-angular-momentum",
+"spin angular momentum",
+"自旋角动量",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"orbital-angular-momentum",
+"orbital angular momentum",
+"轨道角动量",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"torque",
+"torque",
+"力矩",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"kinetic-energy",
+"kinetic energy",
+"动能",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"work",
+"work",
+"功",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"conservative-force",
+"conservative force",
+"保守力",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"potential-energy",
+"potential energy",
+"势能",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"mechanical-energy",
+"mechanical energy",
+"机械能",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"power",
+"power",
+"功率",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"lagrangian",
+"Lagrangian",
+"拉格朗日量",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"lagrangian-mechanics",
+"Lagrangian mechanics",
+"拉格朗日力学",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"action",
+"action",
+"作用量",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"action-principle",
+"action principle",
+"作用量原理",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"generalized-coordinate",
+"generalized coordinate",
+"广义坐标",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"euler-lagrange-equation",
+"Euler-Lagrange equation",
+"欧拉-拉格朗日方程",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"integration-by-parts",
+"integration by parts",
+"分部积分",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"noether-s-theorem",
+"Noether's theorem",
+"诺特定理",
+"Note 1 · 绪论与力学",
+"Every continuous symmetry of the action corresponds to a conserved quantity."
+],
+[
+"continuous-symmetry",
+"continuous symmetry",
+"连续对称性",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"conservation-law",
+"conservation law",
+"守恒定律",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"invariance",
+"invariance",
+"不变性",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"translation-invariance",
+"translation invariance",
+"平移不变性",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"rotation-invariance",
+"rotation invariance",
+"旋转不变性",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"hamiltonian",
+"Hamiltonian",
+"哈密顿量",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"hamiltonian-mechanics",
+"Hamiltonian mechanics",
+"哈密顿力学",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"legendre-transform",
+"Legendre transform",
+"勒让德变换",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"generalized-momentum",
+"generalized momentum",
+"广义动量",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"hamilton-s-equation",
+"Hamilton's equation",
+"哈密顿方程",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"phase-space",
+"phase space",
+"相空间",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"formulation",
+"formulation",
+"表述（形式体系）",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"constraint",
+"constraint",
+"约束",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"degree-of-freedom",
+"degree of freedom",
+"自由度",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"integrable-system",
+"integrable system",
+"可积系统",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"statistical-mechanics",
+"statistical mechanics",
+"统计力学",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"quantum-transition",
+"quantum transition",
+"量子跃迁",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"thermodynamic-system",
+"thermodynamic system",
+"热力学系统",
+"Note 2 · 热学",
+""
+],
+[
+"surroundings-environment",
+"surroundings / environment",
+"环境（外界）",
+"Note 2 · 热学",
+""
+],
+[
+"boundary",
+"boundary",
+"边界",
+"Note 2 · 热学",
+""
+],
+[
+"diathermal-wall",
+"diathermal wall",
+"透热壁",
+"Note 2 · 热学",
+""
+],
+[
+"adiabatic-wall",
+"adiabatic wall",
+"绝热壁",
+"Note 2 · 热学",
+""
+],
+[
+"impermeable",
+"impermeable",
+"不可渗透的",
+"Note 2 · 热学",
+""
+],
+[
+"ideal-insulator",
+"ideal insulator",
+"理想绝热体",
+"Note 2 · 热学",
+""
+],
+[
+"rigid-boundary",
+"rigid boundary",
+"刚性边界",
+"Note 2 · 热学",
+""
+],
+[
+"movable-boundary",
+"movable boundary",
+"可移动边界",
+"Note 2 · 热学",
+""
+],
+[
+"piston",
+"piston",
+"活塞",
+"Note 2 · 热学",
+""
+],
+[
+"cylinder",
+"cylinder",
+"气缸",
+"Note 2 · 热学",
+""
+],
+[
+"open-system",
+"open system",
+"开放系统",
+"Note 2 · 热学",
+""
+],
+[
+"closed-system",
+"closed system",
+"封闭系统",
+"Note 2 · 热学",
+""
+],
+[
+"isolated-system",
+"isolated system",
+"孤立系统",
+"Note 2 · 热学",
+""
+],
+[
+"thermodynamic-state",
+"thermodynamic state",
+"热力学状态",
+"Note 2 · 热学",
+""
+],
+[
+"state-variable-state-property",
+"state variable / state property",
+"状态变量（状态参量）",
+"Note 2 · 热学",
+""
+],
+[
+"intensive-variable",
+"intensive variable",
+"强度量",
+"Note 2 · 热学",
+""
+],
+[
+"extensive-variable",
+"extensive variable",
+"广延量",
+"Note 2 · 热学",
+""
+],
+[
+"molar-quantity",
+"molar quantity",
+"摩尔量",
+"Note 2 · 热学",
+""
+],
+[
+"refractive-index",
+"refractive index",
+"折射率",
+"Note 2 · 热学",
+""
+],
+[
+"state-function",
+"state function",
+"状态函数",
+"Note 2 · 热学",
+""
+],
+[
+"path-function",
+"path function",
+"路径函数",
+"Note 2 · 热学",
+""
+],
+[
+"equation-of-state",
+"equation of state",
+"状态方程",
+"Note 2 · 热学",
+""
+],
+[
+"ideal-gas-law",
+"ideal gas law",
+"理想气体定律",
+"Note 2 · 热学",
+""
+],
+[
+"van-der-waals-equation",
+"Van der Waals equation",
+"范德瓦尔斯方程",
+"Note 2 · 热学",
+""
+],
+[
+"intermolecular-attraction",
+"intermolecular attraction",
+"分子间引力",
+"Note 2 · 热学",
+""
+],
+[
+"finite-volume-of-molecules",
+"finite volume of molecules",
+"分子的有限体积",
+"Note 2 · 热学",
+""
+],
+[
+"thermodynamic-equilibrium",
+"thermodynamic equilibrium",
+"热力学平衡",
+"Note 2 · 热学",
+""
+],
+[
+"thermal-equilibrium",
+"thermal equilibrium",
+"热平衡",
+"Note 2 · 热学",
+""
+],
+[
+"mechanical-equilibrium",
+"mechanical equilibrium",
+"力学平衡",
+"Note 2 · 热学",
+""
+],
+[
+"chemical-equilibrium",
+"chemical equilibrium",
+"化学平衡",
+"Note 2 · 热学",
+""
+],
+[
+"steady-state",
+"steady state",
+"稳态",
+"Note 2 · 热学",
+""
+],
+[
+"quasi-static-process",
+"quasi-static process",
+"准静态过程",
+"Note 2 · 热学",
+""
+],
+[
+"reversible-process",
+"reversible process",
+"可逆过程",
+"Note 2 · 热学",
+""
+],
+[
+"irreversible-process",
+"irreversible process",
+"不可逆过程",
+"Note 2 · 热学",
+""
+],
+[
+"dissipative-effect",
+"dissipative effect",
+"耗散效应",
+"Note 2 · 热学",
+""
+],
+[
+"turbulence",
+"turbulence",
+"湍流",
+"Note 2 · 热学",
+""
+],
+[
+"isothermal-process",
+"isothermal process",
+"等温过程",
+"Note 2 · 热学",
+""
+],
+[
+"isobaric-process",
+"isobaric process",
+"等压过程",
+"Note 2 · 热学",
+""
+],
+[
+"isochoric-process",
+"isochoric process",
+"等容过程",
+"Note 2 · 热学",
+""
+],
+[
+"adiabatic-process",
+"adiabatic process",
+"绝热过程",
+"Note 2 · 热学",
+""
+],
+[
+"expansion",
+"expansion",
+"膨胀",
+"Note 2 · 热学",
+""
+],
+[
+"compression",
+"compression",
+"压缩",
+"Note 2 · 热学",
+""
+],
+[
+"zeroth-law-of-thermodynamics",
+"Zeroth Law of Thermodynamics",
+"热力学第零定律",
+"Note 2 · 热学",
+"If two systems are each in thermal equilibrium with a third, they are in thermal equilibrium with each other."
+],
+[
+"thermometer",
+"thermometer",
+"温度计",
+"Note 2 · 热学",
+""
+],
+[
+"first-law-of-thermodynamics",
+"First Law of Thermodynamics",
+"热力学第一定律",
+"Note 2 · 热学",
+""
+],
+[
+"energy-conservation",
+"energy conservation",
+"能量守恒",
+"Note 2 · 热学",
+""
+],
+[
+"internal-energy",
+"internal energy",
+"内能",
+"Note 2 · 热学",
+""
+],
+[
+"heat",
+"heat",
+"热（量）",
+"Note 2 · 热学",
+""
+],
+[
+"reservoir",
+"reservoir",
+"热库（储热器）",
+"Note 2 · 热学",
+""
+],
+[
+"second-law-of-thermodynamics",
+"Second Law of Thermodynamics",
+"热力学第二定律",
+"Note 2 · 热学",
+""
+],
+[
+"kelvin-planck-statement",
+"Kelvin-Planck statement",
+"开尔文-普朗克表述",
+"Note 2 · 热学",
+""
+],
+[
+"clausius-statement",
+"Clausius statement",
+"克劳修斯表述",
+"Note 2 · 热学",
+""
+],
+[
+"heat-engine",
+"heat engine",
+"热机",
+"Note 2 · 热学",
+""
+],
+[
+"efficiency",
+"efficiency",
+"效率",
+"Note 2 · 热学",
+""
+],
+[
+"entropy",
+"entropy",
+"熵",
+"Note 2 · 热学",
+""
+],
+[
+"disorder",
+"disorder",
+"无序（度）",
+"Note 2 · 热学",
+""
+],
+[
+"randomness",
+"randomness",
+"随机性",
+"Note 2 · 热学",
+""
+],
+[
+"microstate",
+"microstate",
+"微观态",
+"Note 2 · 热学",
+""
+],
+[
+"macroscopic-state",
+"macroscopic state",
+"宏观态",
+"Note 2 · 热学",
+""
+],
+[
+"principle-of-increase-of-entropy",
+"principle of increase of entropy",
+"熵增原理",
+"Note 2 · 热学",
+"The total entropy of an isolated system never decreases; it grows for irreversible processes and stays constant for reversible ones."
+],
+[
+"arrow-of-time",
+"arrow of time",
+"时间之箭",
+"Note 2 · 热学",
+""
+],
+[
+"spontaneous-process",
+"spontaneous process",
+"自发过程",
+"Note 2 · 热学",
+""
+],
+[
+"refrigerator",
+"refrigerator",
+"制冷机",
+"Note 2 · 热学",
+""
+],
+[
+"carnot-efficiency",
+"Carnot efficiency",
+"卡诺效率",
+"Note 2 · 热学",
+""
+],
+[
+"third-law-of-thermodynamics",
+"Third Law of Thermodynamics",
+"热力学第三定律",
+"Note 2 · 热学",
+""
+],
+[
+"perfect-crystal",
+"perfect crystal",
+"完美晶体",
+"Note 2 · 热学",
+""
+],
+[
+"absolute-zero",
+"absolute zero",
+"绝对零度",
+"Note 2 · 热学",
+""
+],
+[
+"unattainability-statement",
+"unattainability statement",
+"不可达到原理（表述）",
+"Note 2 · 热学",
+""
+],
+[
+"principle-of-equal-a-priori-probability",
+"principle of equal a priori probability",
+"等概率原理",
+"Note 2 · 热学",
+""
+],
+[
+"ensemble-average",
+"ensemble average",
+"系综平均",
+"Note 2 · 热学",
+""
+],
+[
+"random-variable",
+"random variable",
+"随机变量",
+"Note 2 · 热学",
+""
+],
+[
+"thermodynamic-potential",
+"thermodynamic potential",
+"热力学势",
+"Note 2 · 热学",
+""
+],
+[
+"enthalpy",
+"enthalpy",
+"焓",
+"Note 2 · 热学",
+""
+],
+[
+"helmholtz-free-energy",
+"Helmholtz free energy",
+"亥姆霍兹自由能",
+"Note 2 · 热学",
+""
+],
+[
+"gibbs-free-energy",
+"Gibbs free energy",
+"吉布斯自由能",
+"Note 2 · 热学",
+""
+],
+[
+"ensemble",
+"ensemble",
+"系综",
+"Note 2 · 热学",
+""
+],
+[
+"microcanonical-ensemble",
+"microcanonical ensemble",
+"微正则系综",
+"Note 2 · 热学",
+""
+],
+[
+"canonical-ensemble",
+"canonical ensemble",
+"正则系综",
+"Note 2 · 热学",
+""
+],
+[
+"grand-canonical-ensemble",
+"grand canonical ensemble",
+"巨正则系综",
+"Note 2 · 热学",
+""
+],
+[
+"partition-function",
+"partition function",
+"配分函数",
+"Note 2 · 热学",
+""
+],
+[
+"number-of-microstates",
+"number of microstates",
+"微观态数",
+"Note 2 · 热学",
+""
+],
+[
+"boltzmann-entropy",
+"Boltzmann entropy",
+"玻尔兹曼熵",
+"Note 2 · 热学",
+""
+],
+[
+"grand-potential",
+"grand potential",
+"巨势",
+"Note 2 · 热学",
+""
+],
+[
+"phase-transition",
+"phase transition",
+"相变",
+"Note 2 · 热学",
+""
+],
+[
+"latent-heat",
+"latent heat",
+"潜热",
+"Note 2 · 热学",
+""
+],
+[
+"supercritical-fluid",
+"supercritical fluid",
+"超临界流体",
+"Note 2 · 热学",
+""
+],
+[
+"critical-point",
+"critical point",
+"临界点",
+"Note 2 · 热学",
+""
+],
+[
+"coexistence-curve",
+"coexistence curve",
+"共存曲线",
+"Note 2 · 热学",
+""
+],
+[
+"clausius-clapeyron-equation",
+"Clausius-Clapeyron equation",
+"克劳修斯-克拉珀龙方程",
+"Note 2 · 热学",
+""
+],
+[
+"first-order-phase-transition",
+"first-order phase transition",
+"一级相变",
+"Note 2 · 热学",
+""
+],
+[
+"kinetic-theory-of-gases",
+"kinetic theory of gases",
+"气体动理论",
+"Note 2 · 热学",
+""
+],
+[
+"translational-kinetic-energy",
+"translational kinetic energy",
+"平动动能",
+"Note 2 · 热学",
+""
+],
+[
+"molecular-collision",
+"molecular collision",
+"分子碰撞",
+"Note 2 · 热学",
+""
+],
+[
+"boltzmann-factor",
+"Boltzmann factor",
+"玻尔兹曼因子",
+"Note 2 · 热学",
+""
+],
+[
+"accessible-microstates",
+"accessible microstates",
+"可达微观态",
+"Note 2 · 热学",
+""
+],
+[
+"logarithmic-measure",
+"logarithmic measure",
+"对数度量",
+"Note 2 · 热学",
+""
+],
+[
+"electrostatics",
+"electrostatics",
+"静电学",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"magnetostatics",
+"magnetostatics",
+"静磁学",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"electrodynamics",
+"electrodynamics",
+"电动力学",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"electric-charge",
+"electric charge",
+"电荷",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"coulomb",
+"Coulomb",
+"库仑",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"conservation-of-charge",
+"conservation of charge",
+"电荷守恒",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"quantization-of-charge",
+"quantization of charge",
+"电荷量子化",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"elementary-charge",
+"elementary charge",
+"基本电荷",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"coulomb-s-law",
+"Coulomb's law",
+"库仑定律",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"point-charge",
+"point charge",
+"点电荷",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"principle-of-superposition",
+"principle of superposition",
+"叠加原理",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"vector-sum",
+"vector sum",
+"矢量和",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"electric-field",
+"electric field",
+"电场",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"test-charge",
+"test charge",
+"检验电荷",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"electric-field-line",
+"electric field line",
+"电场线",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"electric-dipole",
+"electric dipole",
+"电偶极子",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"action-at-a-distance",
+"action at a distance",
+"超距作用",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"permeate",
+"permeate",
+"渗透、充满",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"tangent",
+"tangent",
+"切线",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"electric-flux",
+"electric flux",
+"电通量",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"gaussian-surface",
+"Gaussian surface",
+"高斯面",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"gauss-s-law",
+"Gauss's law",
+"高斯定理",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"enclosed-charge",
+"enclosed charge",
+"包围电荷",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"permittivity-of-free-space",
+"permittivity of free space",
+"真空介电常数",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"integral-form",
+"integral form",
+"积分形式",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"symmetry",
+"symmetry",
+"对称性",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"electric-potential-energy",
+"electric potential energy",
+"电势能",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"electric-potential",
+"electric potential",
+"电势",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"potential-difference",
+"potential difference",
+"电势差",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"voltage",
+"voltage",
+"电压",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"equipotential-surface",
+"equipotential surface",
+"等势面",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"gradient",
+"gradient",
+"梯度",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"steepest-decrease",
+"steepest decrease",
+"最陡下降",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"scalar-quantity",
+"scalar quantity",
+"标量",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"vector-field",
+"vector field",
+"矢量场",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"magnetic-field",
+"magnetic field",
+"磁场",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"tesla",
+"Tesla",
+"特斯拉",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"lorentz-force",
+"Lorentz force",
+"洛伦兹力",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"right-hand-rule",
+"right-hand rule",
+"右手定则",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"mnemonic",
+"mnemonic",
+"助记方法",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"magnetic-monopole",
+"magnetic monopole",
+"磁单极子",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"centripetal-force",
+"centripetal force",
+"向心力",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"uniform-magnetic-field",
+"uniform magnetic field",
+"匀强磁场",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"electric-current",
+"electric current",
+"电流",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"biot-savart-law",
+"Biot-Savart law",
+"毕奥-萨伐尔定律",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"current-element",
+"current element",
+"电流元",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"ampere-s-law",
+"Ampere's law",
+"安培定律",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"amperian-loop",
+"Amperian loop",
+"安培环路",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"line-integral",
+"line integral",
+"线积分",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"closed-loop",
+"closed loop",
+"闭合回路",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"solenoid",
+"solenoid",
+"螺线管",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"duality",
+"duality",
+"对偶性",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"faraday-s-law-of-induction",
+"Faraday's law of induction",
+"法拉第电磁感应定律",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"magnetic-flux",
+"magnetic flux",
+"磁通量",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"electromotive-force-emf",
+"electromotive force (EMF)",
+"电动势",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"non-electrostatic-force",
+"non-electrostatic force",
+"非静电力",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"lenz-s-law",
+"Lenz's law",
+"楞次定律",
+"Note 3 · 电磁学与电动力学",
+"The induced current flows in the direction that opposes the change of magnetic flux producing it."
+],
+[
+"induced-current",
+"induced current",
+"感应电流",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"electric-generator",
+"electric generator",
+"发电机",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"transformer",
+"transformer",
+"变压器",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"induction-cooktop",
+"induction cooktop",
+"电磁炉",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"displacement-current",
+"displacement current",
+"位移电流",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"ampere-maxwell-law",
+"Ampere-Maxwell law",
+"安培-麦克斯韦定律",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"maxwell-s-equations",
+"Maxwell's equations",
+"麦克斯韦方程组",
+"Note 3 · 电磁学与电动力学",
+"Four equations (Gauss, Gauss for magnetism, Faraday, Ampère–Maxwell) unifying electricity, magnetism and optics."
+],
+[
+"international-system-of-units-si",
+"International System of Units (SI)",
+"国际单位制",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"gaussian-system",
+"Gaussian system",
+"高斯单位制",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"differential-equation",
+"differential equation",
+"微分方程",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"electromagnetic-wave",
+"electromagnetic wave",
+"电磁波",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"self-propagating",
+"self-propagating",
+"自传播的",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"perpendicular",
+"perpendicular",
+"垂直的",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"direction-of-propagation",
+"direction of propagation",
+"传播方向",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"speed-of-light",
+"speed of light",
+"光速",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"vacuum",
+"vacuum",
+"真空",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"self-sustaining-interplay",
+"self-sustaining interplay",
+"自持的相互作用",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"energy-density",
+"energy density",
+"能量密度",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"poynting-vector",
+"Poynting vector",
+"坡印亭矢量",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"energy-flux-density",
+"energy flux density",
+"能流密度",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"poynting-s-theorem",
+"Poynting's theorem",
+"坡印亭定理",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"work-energy-theorem",
+"work-energy theorem",
+"动能定理",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"radiation-pressure",
+"radiation pressure",
+"辐射压",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"intensity",
+"intensity",
+"强度",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"time-averaged",
+"time-averaged",
+"时间平均的",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"special-relativity",
+"special relativity",
+"狭义相对论",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"observer",
+"observer",
+"观察者",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"frame-of-reference",
+"frame of reference",
+"参考系",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"electromagnetic-field-tensor",
+"electromagnetic field tensor",
+"电磁场张量",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"charge-carrier",
+"charge carrier",
+"载流子",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"relativistic-theory",
+"relativistic theory",
+"相对论性理论",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"inertial-observer",
+"inertial observer",
+"惯性观察者",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"optics",
+"optics",
+"光学",
+"Note 4 · 光学",
+""
+],
+[
+"geometrical-optics",
+"geometrical optics",
+"几何光学",
+"Note 4 · 光学",
+""
+],
+[
+"wave-optics",
+"wave optics",
+"波动光学",
+"Note 4 · 光学",
+""
+],
+[
+"physical-optics",
+"physical optics",
+"物理光学",
+"Note 4 · 光学",
+""
+],
+[
+"modern-optics",
+"modern optics",
+"现代光学",
+"Note 4 · 光学",
+""
+],
+[
+"quantum-optics",
+"quantum optics",
+"量子光学",
+"Note 4 · 光学",
+""
+],
+[
+"ray",
+"ray",
+"光线",
+"Note 4 · 光学",
+""
+],
+[
+"straight-line-propagation",
+"straight-line propagation",
+"直线传播",
+"Note 4 · 光学",
+""
+],
+[
+"uniform-medium",
+"uniform medium",
+"均匀介质",
+"Note 4 · 光学",
+""
+],
+[
+"reflection",
+"reflection",
+"反射",
+"Note 4 · 光学",
+""
+],
+[
+"refraction",
+"refraction",
+"折射",
+"Note 4 · 光学",
+""
+],
+[
+"interface",
+"interface",
+"界面",
+"Note 4 · 光学",
+""
+],
+[
+"wavelength",
+"wavelength",
+"波长",
+"Note 4 · 光学",
+""
+],
+[
+"monochromatic-light",
+"monochromatic light",
+"单色光",
+"Note 4 · 光学",
+""
+],
+[
+"light-source",
+"light source",
+"光源",
+"Note 4 · 光学",
+""
+],
+[
+"rectilinear-propagation",
+"rectilinear propagation",
+"直线传播",
+"Note 4 · 光学",
+""
+],
+[
+"diffraction",
+"diffraction",
+"衍射",
+"Note 4 · 光学",
+""
+],
+[
+"interference",
+"interference",
+"干涉",
+"Note 4 · 光学",
+""
+],
+[
+"macroscopic",
+"macroscopic",
+"宏观的",
+"Note 4 · 光学",
+""
+],
+[
+"camera-lens",
+"camera lens",
+"相机镜头",
+"Note 4 · 光学",
+""
+],
+[
+"dimensionless",
+"dimensionless",
+"无量纲的",
+"Note 4 · 光学",
+""
+],
+[
+"optical-path",
+"optical path",
+"光程",
+"Note 4 · 光学",
+""
+],
+[
+"fermat-s-principle",
+"Fermat's principle",
+"费马原理",
+"Note 4 · 光学",
+"Light travels along the path of stationary (usually least) optical path length."
+],
+[
+"total-internal-reflection",
+"total internal reflection",
+"全反射",
+"Note 4 · 光学",
+""
+],
+[
+"critical-angle",
+"critical angle",
+"临界角",
+"Note 4 · 光学",
+""
+],
+[
+"optical-fiber",
+"optical fiber",
+"光纤",
+"Note 4 · 光学",
+""
+],
+[
+"snell-s-law",
+"Snell's law",
+"斯涅尔定律",
+"Note 4 · 光学",
+""
+],
+[
+"image-formation",
+"image formation",
+"成像",
+"Note 4 · 光学",
+""
+],
+[
+"lens",
+"lens",
+"透镜",
+"Note 4 · 光学",
+""
+],
+[
+"mirror",
+"mirror",
+"反射镜",
+"Note 4 · 光学",
+""
+],
+[
+"paraxial-approximation",
+"paraxial approximation",
+"近轴近似",
+"Note 4 · 光学",
+""
+],
+[
+"optical-axis",
+"optical axis",
+"光轴",
+"Note 4 · 光学",
+""
+],
+[
+"focal-length",
+"focal length",
+"焦距",
+"Note 4 · 光学",
+""
+],
+[
+"focal-plane",
+"focal plane",
+"焦平面",
+"Note 4 · 光学",
+""
+],
+[
+"thin-lens-equation",
+"thin-lens equation",
+"薄透镜方程",
+"Note 4 · 光学",
+""
+],
+[
+"object-distance",
+"object distance",
+"物距",
+"Note 4 · 光学",
+""
+],
+[
+"image-distance",
+"image distance",
+"像距",
+"Note 4 · 光学",
+""
+],
+[
+"lateral-magnification",
+"lateral magnification",
+"横向放大率",
+"Note 4 · 光学",
+""
+],
+[
+"convex-lens",
+"convex lens",
+"凸透镜",
+"Note 4 · 光学",
+""
+],
+[
+"concave-lens",
+"concave lens",
+"凹透镜",
+"Note 4 · 光学",
+""
+],
+[
+"converging-lens",
+"converging lens",
+"会聚透镜",
+"Note 4 · 光学",
+""
+],
+[
+"diverging-lens",
+"diverging lens",
+"发散透镜",
+"Note 4 · 光学",
+""
+],
+[
+"plano-convex",
+"plano-convex",
+"平凸的",
+"Note 4 · 光学",
+""
+],
+[
+"biconvex",
+"biconvex",
+"双凸的",
+"Note 4 · 光学",
+""
+],
+[
+"meniscus",
+"meniscus",
+"弯月形的",
+"Note 4 · 光学",
+""
+],
+[
+"biconcave",
+"biconcave",
+"双凹的",
+"Note 4 · 光学",
+""
+],
+[
+"real-image",
+"real image",
+"实像",
+"Note 4 · 光学",
+""
+],
+[
+"virtual-image",
+"virtual image",
+"虚像",
+"Note 4 · 光学",
+""
+],
+[
+"extrapolation",
+"extrapolation",
+"外推",
+"Note 4 · 光学",
+""
+],
+[
+"ray-tracing",
+"ray tracing",
+"光线追迹",
+"Note 4 · 光学",
+""
+],
+[
+"sign-convention",
+"sign convention",
+"符号约定",
+"Note 4 · 光学",
+""
+],
+[
+"upright",
+"upright",
+"正立的",
+"Note 4 · 光学",
+""
+],
+[
+"laterally-inverted",
+"laterally inverted",
+"左右反转的",
+"Note 4 · 光学",
+""
+],
+[
+"principal-axis",
+"principal axis",
+"主光轴",
+"Note 4 · 光学",
+""
+],
+[
+"aberration",
+"aberration",
+"像差",
+"Note 4 · 光学",
+""
+],
+[
+"spherical-aberration",
+"spherical aberration",
+"球差",
+"Note 4 · 光学",
+""
+],
+[
+"chromatic-aberration",
+"chromatic aberration",
+"色差",
+"Note 4 · 光学",
+""
+],
+[
+"dispersion",
+"dispersion",
+"色散",
+"Note 4 · 光学",
+""
+],
+[
+"achromatic-doublet",
+"achromatic doublet",
+"消色差双合透镜",
+"Note 4 · 光学",
+""
+],
+[
+"crown-glass",
+"crown glass",
+"冕牌玻璃",
+"Note 4 · 光学",
+""
+],
+[
+"flint-glass",
+"flint glass",
+"火石玻璃",
+"Note 4 · 光学",
+""
+],
+[
+"astigmatism",
+"astigmatism",
+"像散、散光",
+"Note 4 · 光学",
+""
+],
+[
+"coma",
+"coma",
+"彗差",
+"Note 4 · 光学",
+""
+],
+[
+"off-axis",
+"off-axis",
+"离轴的",
+"Note 4 · 光学",
+""
+],
+[
+"aspheric-surface",
+"aspheric surface",
+"非球面",
+"Note 4 · 光学",
+""
+],
+[
+"diffraction-limited",
+"diffraction-limited",
+"衍射极限的",
+"Note 4 · 光学",
+""
+],
+[
+"wave-nature-of-light",
+"wave nature of light",
+"光的波动性",
+"Note 4 · 光学",
+""
+],
+[
+"polarization",
+"polarization",
+"偏振",
+"Note 4 · 光学",
+""
+],
+[
+"newton-s-ring",
+"Newton's ring",
+"牛顿环",
+"Note 4 · 光学",
+""
+],
+[
+"interferogram",
+"interferogram",
+"干涉图",
+"Note 4 · 光学",
+""
+],
+[
+"young-s-double-slit-interference",
+"Young's double-slit interference",
+"杨氏双缝干涉",
+"Note 4 · 光学",
+""
+],
+[
+"superposition-principle",
+"superposition principle",
+"叠加原理",
+"Note 4 · 光学",
+""
+],
+[
+"algebraic-sum",
+"algebraic sum",
+"代数和",
+"Note 4 · 光学",
+""
+],
+[
+"wavefront",
+"wavefront",
+"波前",
+"Note 4 · 光学",
+""
+],
+[
+"spherical-wavefront",
+"spherical wavefront",
+"球面波前",
+"Note 4 · 光学",
+""
+],
+[
+"planar-wavefront",
+"planar wavefront",
+"平面波前",
+"Note 4 · 光学",
+""
+],
+[
+"coherence",
+"coherence",
+"相干性",
+"Note 4 · 光学",
+""
+],
+[
+"phase-difference",
+"phase difference",
+"相位差",
+"Note 4 · 光学",
+""
+],
+[
+"constructive-interference",
+"constructive interference",
+"相长干涉",
+"Note 4 · 光学",
+""
+],
+[
+"destructive-interference",
+"destructive interference",
+"相消干涉",
+"Note 4 · 光学",
+""
+],
+[
+"anti-reflection-coating",
+"anti-reflection coating",
+"增透膜",
+"Note 4 · 光学",
+""
+],
+[
+"temporal-coherence",
+"temporal coherence",
+"时间相干性",
+"Note 4 · 光学",
+""
+],
+[
+"spatial-coherence",
+"spatial coherence",
+"空间相干性",
+"Note 4 · 光学",
+""
+],
+[
+"monochromaticity",
+"monochromaticity",
+"单色性",
+"Note 4 · 光学",
+""
+],
+[
+"michelson-interferometer",
+"Michelson interferometer",
+"迈克尔孙干涉仪",
+"Note 4 · 光学",
+""
+],
+[
+"thin-film",
+"thin film",
+"薄膜",
+"Note 4 · 光学",
+""
+],
+[
+"resolution",
+"resolution",
+"分辨",
+"Note 4 · 光学",
+""
+],
+[
+"resolving-power",
+"resolving power",
+"分辨本领",
+"Note 4 · 光学",
+""
+],
+[
+"huygens-fresnel-principle",
+"Huygens-Fresnel principle",
+"惠更斯-菲涅耳原理",
+"Note 4 · 光学",
+""
+],
+[
+"secondary-spherical-wavelet",
+"secondary spherical wavelet",
+"次级球面子波",
+"Note 4 · 光学",
+""
+],
+[
+"bending",
+"bending",
+"弯曲",
+"Note 4 · 光学",
+""
+],
+[
+"fraunhofer-diffraction",
+"Fraunhofer diffraction",
+"夫琅禾费衍射",
+"Note 4 · 光学",
+""
+],
+[
+"far-field",
+"far-field",
+"远场",
+"Note 4 · 光学",
+""
+],
+[
+"single-slit-diffraction",
+"single-slit diffraction",
+"单缝衍射",
+"Note 4 · 光学",
+""
+],
+[
+"bright-and-dark-fringe",
+"bright and dark fringe",
+"明暗条纹",
+"Note 4 · 光学",
+""
+],
+[
+"central-maximum",
+"central maximum",
+"中央极大",
+"Note 4 · 光学",
+""
+],
+[
+"diffraction-grating",
+"diffraction grating",
+"光栅",
+"Note 4 · 光学",
+""
+],
+[
+"slit",
+"slit",
+"狭缝",
+"Note 4 · 光学",
+""
+],
+[
+"intensity-maximum",
+"intensity maximum",
+"强度极大",
+"Note 4 · 光学",
+""
+],
+[
+"high-resolution-spectroscopy",
+"high-resolution spectroscopy",
+"高分辨光谱学",
+"Note 4 · 光学",
+""
+],
+[
+"rayleigh-criterion",
+"Rayleigh criterion",
+"瑞利判据",
+"Note 4 · 光学",
+""
+],
+[
+"circular-aperture",
+"circular aperture",
+"圆孔（光阑）",
+"Note 4 · 光学",
+""
+],
+[
+"minimum-resolvable-angle",
+"minimum resolvable angle",
+"最小可分辨角",
+"Note 4 · 光学",
+""
+],
+[
+"optical-instrument",
+"optical instrument",
+"光学仪器",
+"Note 4 · 光学",
+""
+],
+[
+"polarizer",
+"polarizer",
+"偏振片",
+"Note 4 · 光学",
+""
+],
+[
+"transmission-axis",
+"transmission axis",
+"透光轴",
+"Note 4 · 光学",
+""
+],
+[
+"linear-polarization",
+"linear polarization",
+"线偏振",
+"Note 4 · 光学",
+""
+],
+[
+"circular-polarization",
+"circular polarization",
+"圆偏振",
+"Note 4 · 光学",
+""
+],
+[
+"elliptical-polarization",
+"elliptical polarization",
+"椭圆偏振",
+"Note 4 · 光学",
+""
+],
+[
+"brewster-s-angle",
+"Brewster's angle",
+"布儒斯特角",
+"Note 4 · 光学",
+""
+],
+[
+"angle-of-incidence",
+"angle of incidence",
+"入射角",
+"Note 4 · 光学",
+""
+],
+[
+"plane-of-incidence",
+"plane of incidence",
+"入射面",
+"Note 4 · 光学",
+""
+],
+[
+"s-polarization",
+"s-polarization",
+"s偏振",
+"Note 4 · 光学",
+""
+],
+[
+"p-polarization",
+"p-polarization",
+"p偏振",
+"Note 4 · 光学",
+""
+],
+[
+"birefringence",
+"birefringence",
+"双折射",
+"Note 4 · 光学",
+""
+],
+[
+"ordinary-ray-o-ray",
+"ordinary ray (o-ray)",
+"寻常光",
+"Note 4 · 光学",
+""
+],
+[
+"extraordinary-ray-e-ray",
+"extraordinary ray (e- ray)",
+"非常光",
+"Note 4 · 光学",
+""
+],
+[
+"fresnel-equations",
+"Fresnel equations",
+"菲涅耳方程",
+"Note 4 · 光学",
+"They give the amplitudes and intensities of reflected and transmitted light for s and p polarizations at a dielectric interface."
+],
+[
+"reflectance",
+"reflectance",
+"反射率",
+"Note 4 · 光学",
+""
+],
+[
+"transmittance",
+"transmittance",
+"透射率",
+"Note 4 · 光学",
+""
+],
+[
+"anisotropic-medium",
+"anisotropic medium",
+"各向异性介质",
+"Note 4 · 光学",
+""
+],
+[
+"permittivity-tensor",
+"permittivity tensor",
+"介电张量",
+"Note 4 · 光学",
+""
+],
+[
+"optic-axis",
+"optic axis",
+"光轴",
+"Note 4 · 光学",
+""
+],
+[
+"uniaxial-crystal",
+"uniaxial crystal",
+"单轴晶体",
+"Note 4 · 光学",
+""
+],
+[
+"biaxial-crystal",
+"biaxial crystal",
+"双轴晶体",
+"Note 4 · 光学",
+""
+],
+[
+"wave-plate-retarder",
+"wave plate (retarder)",
+"波片（延迟器）",
+"Note 4 · 光学",
+""
+],
+[
+"quarter-wave-plate",
+"quarter-wave plate",
+"四分之一波片",
+"Note 4 · 光学",
+""
+],
+[
+"half-wave-plate",
+"half-wave plate",
+"二分之一波片",
+"Note 4 · 光学",
+""
+],
+[
+"phase-retardation",
+"phase retardation",
+"相位延迟",
+"Note 4 · 光学",
+""
+],
+[
+"angular-momentum-of-light",
+"angular momentum of light",
+"光的角动量",
+"Note 4 · 光学",
+""
+],
+[
+"laser",
+"laser",
+"激光",
+"Note 4 · 光学",
+""
+],
+[
+"stimulated-emission",
+"stimulated emission",
+"受激辐射",
+"Note 4 · 光学",
+""
+],
+[
+"spontaneous-emission",
+"spontaneous emission",
+"自发辐射",
+"Note 4 · 光学",
+""
+],
+[
+"excited-atom",
+"excited atom",
+"激发态原子",
+"Note 4 · 光学",
+""
+],
+[
+"incident-photon",
+"incident photon",
+"入射光子",
+"Note 4 · 光学",
+""
+],
+[
+"coherent-photon",
+"coherent photon",
+"相干光子",
+"Note 4 · 光学",
+""
+],
+[
+"population-inversion",
+"population inversion",
+"粒子数反转",
+"Note 4 · 光学",
+""
+],
+[
+"upper-energy-level",
+"upper energy level",
+"上能级",
+"Note 4 · 光学",
+""
+],
+[
+"lower-energy-level",
+"lower energy level",
+"下能级",
+"Note 4 · 光学",
+""
+],
+[
+"pumping",
+"pumping",
+"泵浦",
+"Note 4 · 光学",
+""
+],
+[
+"gain-medium",
+"gain medium",
+"增益介质",
+"Note 4 · 光学",
+""
+],
+[
+"optical-resonator",
+"optical resonator",
+"光学谐振腔",
+"Note 4 · 光学",
+""
+],
+[
+"optical-feedback",
+"optical feedback",
+"光反馈",
+"Note 4 · 光学",
+""
+],
+[
+"amplification",
+"amplification",
+"放大",
+"Note 4 · 光学",
+""
+],
+[
+"resonant-mode",
+"resonant mode",
+"谐振模",
+"Note 4 · 光学",
+""
+],
+[
+"longitudinal-mode",
+"longitudinal mode",
+"纵模",
+"Note 4 · 光学",
+""
+],
+[
+"spatial-characteristic",
+"spatial characteristic",
+"空间特性",
+"Note 4 · 光学",
+""
+],
+[
+"fourier-optics",
+"Fourier optics",
+"傅里叶光学",
+"Note 4 · 光学",
+""
+],
+[
+"fourier-transform",
+"Fourier transform",
+"傅里叶变换",
+"Note 4 · 光学",
+""
+],
+[
+"spatial-distribution",
+"spatial distribution",
+"空间分布",
+"Note 4 · 光学",
+""
+],
+[
+"spatial-frequency",
+"spatial frequency",
+"空间频率",
+"Note 4 · 光学",
+""
+],
+[
+"spatial-frequency-spectrum",
+"spatial frequency spectrum",
+"空间频谱",
+"Note 4 · 光学",
+""
+],
+[
+"fourier-plane",
+"Fourier plane",
+"傅里叶平面",
+"Note 4 · 光学",
+""
+],
+[
+"back-focal-plane",
+"back focal plane",
+"后焦面",
+"Note 4 · 光学",
+""
+],
+[
+"abbe-s-theory-of-imaging",
+"Abbe's theory of imaging",
+"阿贝成像理论",
+"Note 4 · 光学",
+""
+],
+[
+"two-step-diffraction-process",
+"two-step diffraction process",
+"两步衍射过程",
+"Note 4 · 光学",
+""
+],
+[
+"spatial-filtering",
+"spatial filtering",
+"空间滤波",
+"Note 4 · 光学",
+""
+],
+[
+"phase-contrast-microscopy",
+"phase contrast microscopy",
+"相衬显微术",
+"Note 4 · 光学",
+""
+],
+[
+"edge-enhancement",
+"edge enhancement",
+"边缘增强",
+"Note 4 · 光学",
+""
+],
+[
+"image-processing",
+"image processing",
+"图像处理",
+"Note 4 · 光学",
+""
+],
+[
+"noise-reduction",
+"noise reduction",
+"降噪",
+"Note 4 · 光学",
+""
+],
+[
+"band-pass-filter",
+"band-pass filter",
+"带通滤波器",
+"Note 4 · 光学",
+""
+],
+[
+"nonlinear-optics",
+"nonlinear optics",
+"非线性光学",
+"Note 4 · 光学",
+""
+],
+[
+"nonlinear-polarization",
+"nonlinear polarization",
+"非线性极化",
+"Note 4 · 光学",
+""
+],
+[
+"second-harmonic-generation-shg",
+"second harmonic generation (SHG)",
+"二次谐波产生",
+"Note 4 · 光学",
+""
+],
+[
+"frequency-doubling",
+"frequency doubling",
+"倍频",
+"Note 4 · 光学",
+""
+],
+[
+"phase-matching",
+"phase matching",
+"相位匹配",
+"Note 4 · 光学",
+""
+],
+[
+"phase-velocity",
+"phase velocity",
+"相速度",
+"Note 4 · 光学",
+""
+],
+[
+"conversion-efficiency",
+"conversion efficiency",
+"转换效率",
+"Note 4 · 光学",
+""
+],
+[
+"optical-parametric-oscillation-opo",
+"optical parametric oscillation (OPO)",
+"光学参量振荡",
+"Note 4 · 光学",
+""
+],
+[
+"pump-photon",
+"pump photon",
+"泵浦光子",
+"Note 4 · 光学",
+""
+],
+[
+"signal",
+"signal",
+"信号光",
+"Note 4 · 光学",
+""
+],
+[
+"idler",
+"idler",
+"闲频光",
+"Note 4 · 光学",
+""
+],
+[
+"kerr-effect",
+"Kerr effect",
+"克尔效应",
+"Note 4 · 光学",
+""
+],
+[
+"mode-locking",
+"mode-locking",
+"锁模",
+"Note 4 · 光学",
+""
+],
+[
+"ultrashort-pulse-laser",
+"ultrashort pulse laser",
+"超短脉冲激光",
+"Note 4 · 光学",
+""
+],
+[
+"quantization-of-the-field",
+"quantization of the field",
+"场量子化",
+"Note 4 · 光学",
+""
+],
+[
+"quantum-harmonic-oscillator",
+"quantum harmonic oscillator",
+"量子谐振子",
+"Note 4 · 光学",
+""
+],
+[
+"photon-number-state",
+"photon number state",
+"光子数态",
+"Note 4 · 光学",
+""
+],
+[
+"vacuum-field-fluctuation",
+"vacuum field fluctuation",
+"真空场涨落",
+"Note 4 · 光学",
+""
+],
+[
+"zero-point-energy",
+"zero-point energy",
+"零点能",
+"Note 4 · 光学",
+""
+],
+[
+"uncertainty-principle",
+"uncertainty principle",
+"不确定原理",
+"Note 4 · 光学",
+""
+],
+[
+"quantum-electrodynamics-qed",
+"quantum electrodynamics (QED)",
+"量子电动力学",
+"Note 4 · 光学",
+""
+],
+[
+"relativistic-quantum-field-theory",
+"relativistic quantum field theory",
+"相对论量子场论",
+"Note 4 · 光学",
+""
+],
+[
+"lamb-shift",
+"Lamb shift",
+"兰姆位移",
+"Note 4 · 光学",
+""
+],
+[
+"holography",
+"holography",
+"全息术",
+"Note 4 · 光学",
+""
+],
+[
+"holographic-optics",
+"holographic optics",
+"全息光学",
+"Note 4 · 光学",
+""
+],
+[
+"reference-beam",
+"reference beam",
+"参考光",
+"Note 4 · 光学",
+""
+],
+[
+"object-beam",
+"object beam",
+"物光",
+"Note 4 · 光学",
+""
+],
+[
+"hologram",
+"hologram",
+"全息图",
+"Note 4 · 光学",
+""
+],
+[
+"holographic-plate",
+"holographic plate",
+"全息干板",
+"Note 4 · 光学",
+""
+],
+[
+"unmodulated-beam",
+"unmodulated beam",
+"未调制光束",
+"Note 4 · 光学",
+""
+],
+[
+"reconstruction",
+"reconstruction",
+"重建",
+"Note 4 · 光学",
+""
+],
+[
+"three-dimensional-image",
+"three-dimensional image",
+"三维图像",
+"Note 4 · 光学",
+""
+],
+[
+"viewing-parallax",
+"viewing parallax",
+"观察视差",
+"Note 4 · 光学",
+""
+],
+[
+"interference-pattern",
+"interference pattern",
+"干涉图样",
+"Note 4 · 光学",
+""
+],
+[
+"quantum-mechanics",
+"quantum mechanics",
+"量子力学",
+"Note 5 · 量子力学",
+""
+],
+[
+"blackbody",
+"blackbody",
+"黑体",
+"Note 5 · 量子力学",
+""
+],
+[
+"blackbody-radiation",
+"blackbody radiation",
+"黑体辐射",
+"Note 5 · 量子力学",
+""
+],
+[
+"perfect-absorber",
+"perfect absorber",
+"完全吸收体",
+"Note 5 · 量子力学",
+""
+],
+[
+"spectral-radiance",
+"spectral radiance",
+"光谱辐射亮度",
+"Note 5 · 量子力学",
+""
+],
+[
+"emittance",
+"emittance",
+"发射本领",
+"Note 5 · 量子力学",
+""
+],
+[
+"solid-angle",
+"solid angle",
+"立体角",
+"Note 5 · 量子力学",
+""
+],
+[
+"wien-s-displacement-law",
+"Wien's displacement law",
+"维恩位移定律",
+"Note 5 · 量子力学",
+""
+],
+[
+"equipartition-theorem",
+"equipartition theorem",
+"能量均分定理",
+"Note 5 · 量子力学",
+""
+],
+[
+"rayleigh-jeans-law",
+"Rayleigh-Jeans law",
+"瑞利-金斯定律",
+"Note 5 · 量子力学",
+""
+],
+[
+"ultraviolet-catastrophe",
+"ultraviolet catastrophe",
+"紫外灾难",
+"Note 5 · 量子力学",
+""
+],
+[
+"divergence",
+"divergence",
+"发散",
+"Note 5 · 量子力学",
+""
+],
+[
+"planck-s-quantum-hypothesis",
+"Planck's quantum hypothesis",
+"普朗克量子假设",
+"Note 5 · 量子力学",
+""
+],
+[
+"energy-quantum",
+"energy quantum",
+"能量子",
+"Note 5 · 量子力学",
+""
+],
+[
+"planck-s-constant",
+"Planck's constant",
+"普朗克常数",
+"Note 5 · 量子力学",
+""
+],
+[
+"reduced-planck-s-constant",
+"reduced Planck's constant",
+"约化普朗克常数",
+"Note 5 · 量子力学",
+""
+],
+[
+"planck-s-law",
+"Planck's law",
+"普朗克定律",
+"Note 5 · 量子力学",
+""
+],
+[
+"cavity",
+"cavity",
+"空腔",
+"Note 5 · 量子力学",
+""
+],
+[
+"paradigm-shift",
+"paradigm shift",
+"范式转变",
+"Note 5 · 量子力学",
+""
+],
+[
+"postulate",
+"postulate",
+"假设、公设",
+"Note 5 · 量子力学",
+""
+],
+[
+"discrete",
+"discrete",
+"分立的",
+"Note 5 · 量子力学",
+""
+],
+[
+"continuous",
+"continuous",
+"连续的",
+"Note 5 · 量子力学",
+""
+],
+[
+"photoelectric-effect",
+"photoelectric effect",
+"光电效应",
+"Note 5 · 量子力学",
+""
+],
+[
+"photoelectron",
+"photoelectron",
+"光电子",
+"Note 5 · 量子力学",
+""
+],
+[
+"ejection",
+"ejection",
+"发射、逸出",
+"Note 5 · 量子力学",
+""
+],
+[
+"threshold-frequency",
+"threshold frequency",
+"截止频率",
+"Note 5 · 量子力学",
+""
+],
+[
+"work-function",
+"work function",
+"逸出功",
+"Note 5 · 量子力学",
+""
+],
+[
+"stopping-potential",
+"stopping potential",
+"遏止电压",
+"Note 5 · 量子力学",
+""
+],
+[
+"photon",
+"photon",
+"光子",
+"Note 5 · 量子力学",
+""
+],
+[
+"massless",
+"massless",
+"无质量的",
+"Note 5 · 量子力学",
+""
+],
+[
+"compton-scattering",
+"Compton scattering",
+"康普顿散射",
+"Note 5 · 量子力学",
+""
+],
+[
+"x-ray",
+"X-ray",
+"X射线",
+"Note 5 · 量子力学",
+""
+],
+[
+"scattering-angle",
+"scattering angle",
+"散射角",
+"Note 5 · 量子力学",
+""
+],
+[
+"photocurrent",
+"photocurrent",
+"光电流",
+"Note 5 · 量子力学",
+""
+],
+[
+"time-lag",
+"time-lag",
+"时间延迟",
+"Note 5 · 量子力学",
+""
+],
+[
+"instantaneous",
+"instantaneous",
+"瞬时的",
+"Note 5 · 量子力学",
+""
+],
+[
+"incontrovertible-evidence",
+"incontrovertible evidence",
+"确凿证据",
+"Note 5 · 量子力学",
+""
+],
+[
+"wave-particle-duality",
+"wave-particle duality",
+"波粒二象性",
+"Note 5 · 量子力学",
+""
+],
+[
+"de-broglie-hypothesis",
+"de Broglie hypothesis",
+"德布罗意假设",
+"Note 5 · 量子力学",
+""
+],
+[
+"matter-wave",
+"matter wave",
+"物质波",
+"Note 5 · 量子力学",
+""
+],
+[
+"electron-diffraction",
+"electron diffraction",
+"电子衍射",
+"Note 5 · 量子力学",
+""
+],
+[
+"davisson-germer-experiment",
+"Davisson-Germer experiment",
+"戴维孙-革末实验",
+"Note 5 · 量子力学",
+""
+],
+[
+"principle-of-complementarity",
+"principle of complementarity",
+"互补原理",
+"Note 5 · 量子力学",
+""
+],
+[
+"complementary",
+"complementary",
+"互补的",
+"Note 5 · 量子力学",
+""
+],
+[
+"mutually-exclusive",
+"mutually exclusive",
+"互斥的",
+"Note 5 · 量子力学",
+""
+],
+[
+"wave-function",
+"wave function",
+"波函数",
+"Note 5 · 量子力学",
+""
+],
+[
+"probability-amplitude",
+"probability amplitude",
+"概率幅",
+"Note 5 · 量子力学",
+""
+],
+[
+"complex-valued",
+"complex-valued",
+"复值的",
+"Note 5 · 量子力学",
+""
+],
+[
+"born-s-statistical-interpretation",
+"Born's statistical interpretation",
+"玻恩统计诠释",
+"Note 5 · 量子力学",
+""
+],
+[
+"probability-density",
+"probability density",
+"概率密度",
+"Note 5 · 量子力学",
+""
+],
+[
+"modulus-squared",
+"modulus squared",
+"模平方",
+"Note 5 · 量子力学",
+""
+],
+[
+"normalization-condition",
+"normalization condition",
+"归一化条件",
+"Note 5 · 量子力学",
+""
+],
+[
+"linearity",
+"linearity",
+"线性",
+"Note 5 · 量子力学",
+""
+],
+[
+"linear-combination",
+"linear combination",
+"线性组合",
+"Note 5 · 量子力学",
+""
+],
+[
+"time-dependent-schrodinger-equation",
+"time-dependent Schrödinger equation",
+"含时薛定谔方程",
+"Note 5 · 量子力学",
+""
+],
+[
+"time-independent-schrodinger-equation",
+"time-independent Schrödinger equation",
+"定态薛定谔方程",
+"Note 5 · 量子力学",
+""
+],
+[
+"hamiltonian-operator",
+"Hamiltonian operator",
+"哈密顿算符",
+"Note 5 · 量子力学",
+""
+],
+[
+"eigenvalue-equation",
+"eigenvalue equation",
+"本征方程",
+"Note 5 · 量子力学",
+""
+],
+[
+"eigenfunction",
+"eigenfunction",
+"本征函数",
+"Note 5 · 量子力学",
+""
+],
+[
+"eigenvalue",
+"eigenvalue",
+"本征值",
+"Note 5 · 量子力学",
+""
+],
+[
+"stationary-state",
+"stationary state",
+"定态",
+"Note 5 · 量子力学",
+""
+],
+[
+"phase-factor",
+"phase factor",
+"相位因子",
+"Note 5 · 量子力学",
+""
+],
+[
+"deterministic",
+"deterministic",
+"决定论的",
+"Note 5 · 量子力学",
+""
+],
+[
+"probabilistic",
+"probabilistic",
+"概率性的",
+"Note 5 · 量子力学",
+""
+],
+[
+"intrinsic",
+"intrinsic",
+"固有的",
+"Note 5 · 量子力学",
+""
+],
+[
+"conjugate-variables",
+"conjugate variables",
+"共轭变量",
+"Note 5 · 量子力学",
+""
+],
+[
+"canonical-conjugate-variables",
+"canonical conjugate variables",
+"正则共轭变量",
+"Note 5 · 量子力学",
+""
+],
+[
+"incompatible-observables",
+"incompatible observables",
+"不相容可观测量",
+"Note 5 · 量子力学",
+""
+],
+[
+"commutator",
+"commutator",
+"对易子",
+"Note 5 · 量子力学",
+""
+],
+[
+"standard-deviation",
+"standard deviation",
+"标准差",
+"Note 5 · 量子力学",
+""
+],
+[
+"non-commutativity",
+"non-commutativity",
+"非对易性",
+"Note 5 · 量子力学",
+""
+],
+[
+"generalized-uncertainty-principle",
+"generalized uncertainty principle",
+"广义不确定原理",
+"Note 5 · 量子力学",
+""
+],
+[
+"postulates-of-quantum-mechanics",
+"postulates of quantum mechanics",
+"量子力学基本假设",
+"Note 5 · 量子力学",
+"States are vectors in Hilbert space, observables are Hermitian operators, probabilities follow the Born rule, evolution is unitary, and measurement causes collapse."
+],
+[
+"hilbert-space",
+"Hilbert space",
+"希尔伯特空间",
+"Note 5 · 量子力学",
+""
+],
+[
+"inner-product-space",
+"inner product space",
+"内积空间",
+"Note 5 · 量子力学",
+""
+],
+[
+"state-vector",
+"state vector",
+"态矢量",
+"Note 5 · 量子力学",
+""
+],
+[
+"ket",
+"ket",
+"右矢",
+"Note 5 · 量子力学",
+""
+],
+[
+"bra",
+"bra",
+"左矢",
+"Note 5 · 量子力学",
+""
+],
+[
+"linear-functional",
+"linear functional",
+"线性泛函",
+"Note 5 · 量子力学",
+""
+],
+[
+"dual-space",
+"dual space",
+"对偶空间",
+"Note 5 · 量子力学",
+""
+],
+[
+"hermitian-conjugate",
+"Hermitian conjugate",
+"厄米共轭",
+"Note 5 · 量子力学",
+""
+],
+[
+"adjoint",
+"adjoint",
+"伴随",
+"Note 5 · 量子力学",
+""
+],
+[
+"dirac-bra-ket-notation",
+"Dirac (bra-ket) notation",
+"狄拉克（左右矢）符号",
+"Note 5 · 量子力学",
+""
+],
+[
+"inner-product",
+"inner product",
+"内积",
+"Note 5 · 量子力学",
+""
+],
+[
+"observable",
+"observable",
+"可观测量",
+"Note 5 · 量子力学",
+""
+],
+[
+"hermitian-operator",
+"Hermitian operator",
+"厄米算符",
+"Note 5 · 量子力学",
+""
+],
+[
+"orthogonal",
+"orthogonal",
+"正交的",
+"Note 5 · 量子力学",
+""
+],
+[
+"collapse-of-the-wave-function",
+"collapse of the wave function",
+"波函数坍缩",
+"Note 5 · 量子力学",
+""
+],
+[
+"state-vector-reduction",
+"state vector reduction",
+"态矢量约化",
+"Note 5 · 量子力学",
+""
+],
+[
+"measurement-problem",
+"measurement problem",
+"测量问题",
+"Note 5 · 量子力学",
+""
+],
+[
+"copenhagen-interpretation",
+"Copenhagen interpretation",
+"哥本哈根诠释",
+"Note 5 · 量子力学",
+""
+],
+[
+"born-rule",
+"Born rule",
+"玻恩规则",
+"Note 5 · 量子力学",
+""
+],
+[
+"particle-in-a-box",
+"particle in a box",
+"箱中粒子",
+"Note 5 · 量子力学",
+""
+],
+[
+"infinite-potential-well",
+"infinite potential well",
+"无限深势阱",
+"Note 5 · 量子力学",
+""
+],
+[
+"energy-quantization",
+"energy quantization",
+"能量量子化",
+"Note 5 · 量子力学",
+""
+],
+[
+"boundary-condition",
+"boundary condition",
+"边界条件",
+"Note 5 · 量子力学",
+""
+],
+[
+"quantum-tunneling",
+"quantum tunneling",
+"量子隧穿",
+"Note 5 · 量子力学",
+""
+],
+[
+"potential-barrier",
+"potential barrier",
+"势垒",
+"Note 5 · 量子力学",
+""
+],
+[
+"alpha-decay",
+"alpha decay",
+"α衰变",
+"Note 5 · 量子力学",
+""
+],
+[
+"scanning-tunneling-microscope-stm",
+"scanning tunneling microscope (STM)",
+"扫描隧道显微镜",
+"Note 5 · 量子力学",
+""
+],
+[
+"evanescent-wave",
+"evanescent wave",
+"倏逝波",
+"Note 5 · 量子力学",
+""
+],
+[
+"transmission-probability",
+"transmission probability",
+"透射概率",
+"Note 5 · 量子力学",
+""
+],
+[
+"classically-forbidden",
+"classically forbidden",
+"经典禁戒的",
+"Note 5 · 量子力学",
+""
+],
+[
+"equally-spaced-energy-levels",
+"equally spaced energy levels",
+"等间距能级",
+"Note 5 · 量子力学",
+""
+],
+[
+"ground-state-energy",
+"ground-state energy",
+"基态能量",
+"Note 5 · 量子力学",
+""
+],
+[
+"exactly-solvable-model",
+"exactly solvable model",
+"精确可解模型",
+"Note 5 · 量子力学",
+""
+],
+[
+"approximation-method",
+"approximation method",
+"近似方法",
+"Note 5 · 量子力学",
+""
+],
+[
+"angular-momentum-algebra",
+"angular momentum algebra",
+"角动量代数",
+"Note 5 · 量子力学",
+""
+],
+[
+"commutation-relation",
+"commutation relation",
+"对易关系",
+"Note 5 · 量子力学",
+""
+],
+[
+"spin",
+"spin",
+"自旋",
+"Note 5 · 量子力学",
+""
+],
+[
+"spin-quantum-number",
+"spin quantum number",
+"自旋量子数",
+"Note 5 · 量子力学",
+""
+],
+[
+"pauli-matrices",
+"Pauli matrices",
+"泡利矩阵",
+"Note 5 · 量子力学",
+""
+],
+[
+"clebsch-gordan-coefficients",
+"Clebsch-Gordan coefficients",
+"克莱布施-戈登系数",
+"Note 5 · 量子力学",
+""
+],
+[
+"uncoupled-basis",
+"uncoupled basis",
+"非耦合基",
+"Note 5 · 量子力学",
+""
+],
+[
+"identical-particles",
+"identical particles",
+"全同粒子",
+"Note 5 · 量子力学",
+""
+],
+[
+"indistinguishable",
+"indistinguishable",
+"不可区分的",
+"Note 5 · 量子力学",
+""
+],
+[
+"boson",
+"boson",
+"玻色子",
+"Note 5 · 量子力学",
+""
+],
+[
+"fermion",
+"fermion",
+"费米子",
+"Note 5 · 量子力学",
+""
+],
+[
+"integer-spin",
+"integer spin",
+"整数自旋",
+"Note 5 · 量子力学",
+""
+],
+[
+"half-integer-spin",
+"half-integer spin",
+"半整数自旋",
+"Note 5 · 量子力学",
+""
+],
+[
+"symmetric",
+"symmetric",
+"对称的",
+"Note 5 · 量子力学",
+""
+],
+[
+"antisymmetric",
+"antisymmetric",
+"反对称的",
+"Note 5 · 量子力学",
+""
+],
+[
+"particle-exchange",
+"particle exchange",
+"粒子交换",
+"Note 5 · 量子力学",
+""
+],
+[
+"pauli-exclusion-principle",
+"Pauli exclusion principle",
+"泡利不相容原理",
+"Note 5 · 量子力学",
+"No two identical fermions can occupy the same quantum state."
+],
+[
+"periodic-table",
+"periodic table",
+"元素周期表",
+"Note 5 · 量子力学",
+""
+],
+[
+"central-potential",
+"central potential",
+"中心势",
+"Note 5 · 量子力学",
+""
+],
+[
+"separation-of-variables",
+"separation of variables",
+"分离变量法",
+"Note 5 · 量子力学",
+""
+],
+[
+"radial-equation",
+"radial equation",
+"径向方程",
+"Note 5 · 量子力学",
+""
+],
+[
+"angular-equation",
+"angular equation",
+"角向方程",
+"Note 5 · 量子力学",
+""
+],
+[
+"quantum-number",
+"quantum number",
+"量子数",
+"Note 5 · 量子力学",
+""
+],
+[
+"principal-quantum-number",
+"principal quantum number",
+"主量子数",
+"Note 5 · 量子力学",
+""
+],
+[
+"orbital-quantum-number",
+"orbital quantum number",
+"轨道量子数",
+"Note 5 · 量子力学",
+""
+],
+[
+"magnetic-quantum-number",
+"magnetic quantum number",
+"磁量子数",
+"Note 5 · 量子力学",
+""
+],
+[
+"degeneracy",
+"degeneracy",
+"简并",
+"Note 5 · 量子力学",
+""
+],
+[
+"coulomb-potential",
+"Coulomb potential",
+"库仑势",
+"Note 5 · 量子力学",
+""
+],
+[
+"conserved-operator",
+"conserved operator",
+"守恒算符",
+"Note 5 · 量子力学",
+""
+],
+[
+"discrete-energy-spectrum",
+"discrete energy spectrum",
+"分立能谱",
+"Note 5 · 量子力学",
+""
+],
+[
+"hidden-symmetry",
+"hidden symmetry",
+"隐藏对称性",
+"Note 5 · 量子力学",
+""
+],
+[
+"perturbation-theory",
+"perturbation theory",
+"微扰论",
+"Note 5 · 量子力学",
+""
+],
+[
+"perturbation",
+"perturbation",
+"微扰",
+"Note 5 · 量子力学",
+""
+],
+[
+"time-independent-perturbation-theory",
+"time-independent perturbation theory",
+"定态微扰论",
+"Note 5 · 量子力学",
+""
+],
+[
+"time-dependent-perturbation-theory",
+"time-dependent perturbation theory",
+"含时微扰论",
+"Note 5 · 量子力学",
+""
+],
+[
+"first-order",
+"first order",
+"一阶",
+"Note 5 · 量子力学",
+""
+],
+[
+"second-order",
+"second order",
+"二阶",
+"Note 5 · 量子力学",
+""
+],
+[
+"transition-probability",
+"transition probability",
+"跃迁概率",
+"Note 5 · 量子力学",
+""
+],
+[
+"entanglement",
+"entanglement",
+"量子纠缠",
+"Note 5 · 量子力学",
+""
+],
+[
+"quantum-information",
+"quantum information",
+"量子信息",
+"Note 5 · 量子力学",
+""
+],
+[
+"non-local",
+"non-local",
+"非局域的",
+"Note 5 · 量子力学",
+""
+],
+[
+"non-separable-state",
+"non-separable state",
+"不可分离态",
+"Note 5 · 量子力学",
+""
+],
+[
+"epr-paradox",
+"EPR paradox",
+"EPR佯谬",
+"Note 5 · 量子力学",
+""
+],
+[
+"thought-experiment",
+"thought experiment",
+"思想实验",
+"Note 5 · 量子力学",
+""
+],
+[
+"bell-s-theorem",
+"Bell's theorem",
+"贝尔定理",
+"Note 5 · 量子力学",
+"No local hidden-variable theory can reproduce all predictions of quantum mechanics."
+],
+[
+"bell-inequalities",
+"Bell inequalities",
+"贝尔不等式",
+"Note 5 · 量子力学",
+""
+],
+[
+"local-hidden-variables",
+"local hidden variables",
+"局域隐变量",
+"Note 5 · 量子力学",
+""
+],
+[
+"qubit",
+"qubit",
+"量子比特",
+"Note 5 · 量子力学",
+""
+],
+[
+"quantum-computing",
+"quantum computing",
+"量子计算",
+"Note 5 · 量子力学",
+""
+],
+[
+"shor-s-algorithm",
+"Shor's algorithm",
+"Shor算法",
+"Note 5 · 量子力学",
+""
+],
+[
+"factoring",
+"factoring",
+"因数分解",
+"Note 5 · 量子力学",
+""
+],
+[
+"superposition",
+"superposition",
+"叠加",
+"Note 5 · 量子力学",
+""
+],
+[
+"cryptography",
+"cryptography",
+"密码学",
+"Note 5 · 量子力学",
+""
+],
+[
+"spooky-action-at-a-distance",
+"spooky action at a distance",
+"鬼魅般的超距作用",
+"Note 5 · 量子力学",
+""
+],
+[
+"formalism",
+"formalism",
+"形式体系",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"representation-theory",
+"representation theory",
+"表示论",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"wave-mechanics",
+"wave mechanics",
+"波动力学",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"coordinate-representation",
+"coordinate representation",
+"坐标表象",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"representation-independent",
+"representation- independent",
+"与表象无关的",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"time-evolution-picture",
+"time evolution picture",
+"时间演化图像（绘景）",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"schrodinger-picture",
+"Schrödinger picture",
+"薛定谔绘景",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"heisenberg-picture",
+"Heisenberg picture",
+"海森堡绘景",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"interaction-dirac-picture",
+"interaction (Dirac) picture",
+"相互作用（狄拉克）绘景",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"poisson-bracket",
+"Poisson bracket",
+"泊松括号",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"density-operator",
+"density operator",
+"密度算符",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"density-matrix",
+"density matrix",
+"密度矩阵",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"statistical-ensemble",
+"statistical ensemble",
+"统计系综",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"pure-state",
+"pure state",
+"纯态",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"mixed-state",
+"mixed state",
+"混态",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"time-evolution-operator",
+"time evolution operator",
+"时间演化算符",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"heisenberg-equation-of-motion",
+"Heisenberg equation of motion",
+"海森堡运动方程",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"expectation-value",
+"expectation value",
+"期望值",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"open-quantum-system",
+"open quantum system",
+"开放量子系统",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"symmetry-transformation",
+"symmetry transformation",
+"对称变换",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"invariant",
+"invariant",
+"不变的",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"discrete-symmetry",
+"discrete symmetry",
+"离散对称性",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"parity",
+"parity",
+"宇称",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"time-reversal",
+"time reversal",
+"时间反演",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"charge-conjugation",
+"charge conjugation",
+"电荷共轭",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"generator",
+"generator",
+"生成元",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"lie-group",
+"Lie group",
+"李群",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"lie-algebra",
+"Lie algebra",
+"李代数",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"transition-amplitude",
+"transition amplitude",
+"跃迁振幅",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"dyson-series",
+"Dyson series",
+"戴森级数",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"fermi-s-golden-rule",
+"Fermi's Golden Rule",
+"费米黄金定则",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"transition-rate",
+"transition rate",
+"跃迁速率",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"matrix-element",
+"matrix element",
+"矩阵元",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"density-of-states",
+"density of states",
+"态密度",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"adiabatic-approximation",
+"adiabatic approximation",
+"绝热近似",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"instantaneous-eigenstate",
+"instantaneous eigenstate",
+"瞬时本征态",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"sudden-approximation",
+"sudden approximation",
+"突变近似",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"adiabatic-theorem",
+"adiabatic theorem",
+"绝热定理",
+"Note 6 · 高等量子力学",
+"A system starting in an eigenstate stays in the instantaneous eigenstate if the Hamiltonian changes slowly enough."
+],
+[
+"berry-phase",
+"Berry phase",
+"贝里相位",
+"Note 6 · 高等量子力学",
+"Under cyclic adiabatic evolution the state acquires a geometric phase depending only on the path in parameter space."
+],
+[
+"geometric-phase",
+"geometric phase",
+"几何相位",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"dynamical-phase",
+"dynamical phase",
+"动力学相位",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"parameter-space",
+"parameter space",
+"参数空间",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"level-crossing",
+"level crossing",
+"能级交叉",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"berry-connection",
+"Berry connection",
+"贝里联络",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"berry-curvature",
+"Berry curvature",
+"贝里曲率",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"quantum-hall-effect",
+"quantum Hall effect",
+"量子霍尔效应",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"scattering-theory",
+"scattering theory",
+"散射理论",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"cross-section",
+"cross section",
+"截面",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"differential-cross-section",
+"differential cross section",
+"微分截面",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"scattering-amplitude",
+"scattering amplitude",
+"散射振幅",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"asymptotic-states",
+"asymptotic states",
+"渐近态",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"lippmann-schwinger-equation",
+"Lippmann-Schwinger equation",
+"李普曼-施温格方程",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"born-approximation",
+"Born approximation",
+"玻恩近似",
+"Note 6 · 高等量子力学",
+"The first-order perturbative solution of the Lippmann–Schwinger equation, valid for weak potentials or high energies."
+],
+[
+"partial-wave-analysis",
+"partial wave analysis",
+"分波分析",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"phase-shift",
+"phase shift",
+"相移",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"optical-theorem",
+"optical theorem",
+"光学定理",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"unitarity",
+"unitarity",
+"幺正性",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"s-matrix",
+"S-matrix",
+"S矩阵",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"forward-scattering-amplitude",
+"forward scattering amplitude",
+"前向散射振幅",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"quantum-many-body-physics",
+"quantum many-body physics",
+"量子多体物理",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"second-quantization",
+"second quantization",
+"二次量子化",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"indistinguishability",
+"indistinguishability",
+"不可区分性",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"permutation-symmetry",
+"permutation symmetry",
+"置换对称性",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"fock-space",
+"Fock space",
+"福克空间",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"creation-operator",
+"creation operator",
+"产生算符",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"annihilation-operator",
+"annihilation operator",
+"湮灭算符",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"number-operator",
+"number operator",
+"数算符",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"anticommutation-relation",
+"anticommutation relation",
+"反对易关系",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"ad-hoc-rule",
+"ad-hoc rule",
+"特设规则",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"many-body-hamiltonian",
+"many-body Hamiltonian",
+"多体哈密顿量",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"relativistic-quantum-mechanics",
+"relativistic quantum mechanics",
+"相对论量子力学",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"klein-gordon-equation",
+"Klein-Gordon equation",
+"克莱因-高登方程",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"dirac-equation",
+"Dirac equation",
+"狄拉克方程",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"lorentz-covariance",
+"Lorentz covariance",
+"洛伦兹协变性",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"lorentz-transformation",
+"Lorentz transformation",
+"洛伦兹变换",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"negative-probability-density",
+"negative probability density",
+"负概率密度",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"spinor",
+"spinor",
+"旋量",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"gamma-matrices",
+"gamma matrices",
+"伽马矩阵",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"negative-energy-state",
+"negative energy state",
+"负能态",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"dirac-sea",
+"Dirac sea",
+"狄拉克海",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"hole",
+"hole",
+"空穴",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"antimatter",
+"antimatter",
+"反物质",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"positron",
+"positron",
+"正电子",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"majorana",
+"Majorana",
+"马约拉纳",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"quantum-field-theory",
+"quantum field theory",
+"量子场论",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"field-quantization",
+"field quantization",
+"场量子化",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"harmonic-oscillator",
+"harmonic oscillator",
+"谐振子",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"excitation",
+"excitation",
+"激发",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"canonical-quantization",
+"canonical quantization",
+"正则量子化",
+"Note 6 · 高等量子力学",
+"Classical fields and their conjugate momenta are promoted to operators obeying commutation (bosons) or anticommutation (fermions) relations."
+],
+[
+"conjugate-momentum",
+"conjugate momentum",
+"共轭动量",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"propagator",
+"propagator",
+"传播子",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"feynman-diagram",
+"Feynman diagram",
+"费曼图",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"standard-model",
+"Standard Model",
+"标准模型",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"particle-creation",
+"particle creation",
+"粒子产生",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"particle-annihilation",
+"particle annihilation",
+"粒子湮灭",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"solid-state-theory",
+"solid state theory",
+"固体理论",
+"Note 7 · 固体理论",
+""
+],
+[
+"crystal-structure",
+"crystal structure",
+"晶体结构",
+"Note 7 · 固体理论",
+""
+],
+[
+"crystal-lattice",
+"crystal lattice",
+"晶格",
+"Note 7 · 固体理论",
+""
+],
+[
+"array",
+"array",
+"阵列",
+"Note 7 · 固体理论",
+""
+],
+[
+"basis",
+"basis",
+"基元",
+"Note 7 · 固体理论",
+""
+],
+[
+"lattice-point",
+"lattice point",
+"格点",
+"Note 7 · 固体理论",
+""
+],
+[
+"primitive-translation-vector",
+"primitive translation vector",
+"基矢（原平移矢量）",
+"Note 7 · 固体理论",
+""
+],
+[
+"unit-cell",
+"unit cell",
+"晶胞",
+"Note 7 · 固体理论",
+""
+],
+[
+"primitive-cell",
+"primitive cell",
+"原胞",
+"Note 7 · 固体理论",
+""
+],
+[
+"wigner-seitz-cell",
+"Wigner-Seitz cell",
+"维格纳-赛茨胞",
+"Note 7 · 固体理论",
+""
+],
+[
+"perpendicular-bisector",
+"perpendicular bisector",
+"中垂线",
+"Note 7 · 固体理论",
+""
+],
+[
+"nearest-neighbor",
+"nearest neighbor",
+"最近邻",
+"Note 7 · 固体理论",
+""
+],
+[
+"crystal-system",
+"crystal system",
+"晶系",
+"Note 7 · 固体理论",
+""
+],
+[
+"cubic",
+"cubic",
+"立方（晶系）",
+"Note 7 · 固体理论",
+""
+],
+[
+"tetragonal",
+"tetragonal",
+"四方（晶系）",
+"Note 7 · 固体理论",
+""
+],
+[
+"orthorhombic",
+"orthorhombic",
+"正交（晶系）",
+"Note 7 · 固体理论",
+""
+],
+[
+"hexagonal",
+"hexagonal",
+"六方（晶系）",
+"Note 7 · 固体理论",
+""
+],
+[
+"trigonal",
+"trigonal",
+"三方（晶系）",
+"Note 7 · 固体理论",
+""
+],
+[
+"monoclinic",
+"monoclinic",
+"单斜（晶系）",
+"Note 7 · 固体理论",
+""
+],
+[
+"triclinic",
+"triclinic",
+"三斜（晶系）",
+"Note 7 · 固体理论",
+""
+],
+[
+"bravais-lattice",
+"Bravais lattice",
+"布拉维格子",
+"Note 7 · 固体理论",
+""
+],
+[
+"translational-symmetry",
+"translational symmetry",
+"平移对称性",
+"Note 7 · 固体理论",
+""
+],
+[
+"centering-type",
+"centering type",
+"带心类型",
+"Note 7 · 固体理论",
+""
+],
+[
+"primitive-simple",
+"primitive / simple",
+"简单（格子）",
+"Note 7 · 固体理论",
+""
+],
+[
+"body-centered",
+"body-centered",
+"体心（格子）",
+"Note 7 · 固体理论",
+""
+],
+[
+"face-centered",
+"face-centered",
+"面心（格子）",
+"Note 7 · 固体理论",
+""
+],
+[
+"base-centered",
+"base-centered",
+"底心（格子）",
+"Note 7 · 固体理论",
+""
+],
+[
+"coordination-number",
+"coordination number",
+"配位数",
+"Note 7 · 固体理论",
+""
+],
+[
+"packing-fraction",
+"packing fraction",
+"填充率（堆积分数）",
+"Note 7 · 固体理论",
+""
+],
+[
+"convolution",
+"convolution",
+"卷积",
+"Note 7 · 固体理论",
+""
+],
+[
+"symmetry-operation",
+"symmetry operation",
+"对称操作",
+"Note 7 · 固体理论",
+""
+],
+[
+"point-group",
+"point group",
+"点群",
+"Note 7 · 固体理论",
+""
+],
+[
+"space-group",
+"space group",
+"空间群",
+"Note 7 · 固体理论",
+""
+],
+[
+"point-symmetry-operation",
+"point symmetry operation",
+"点对称操作",
+"Note 7 · 固体理论",
+""
+],
+[
+"rotation-axis",
+"rotation axis",
+"旋转轴",
+"Note 7 · 固体理论",
+""
+],
+[
+"reflection-plane",
+"reflection plane",
+"镜面（反射面）",
+"Note 7 · 固体理论",
+""
+],
+[
+"inversion-center",
+"inversion center",
+"反演中心",
+"Note 7 · 固体理论",
+""
+],
+[
+"compound-operation",
+"compound operation",
+"复合操作",
+"Note 7 · 固体理论",
+""
+],
+[
+"screw-axis",
+"screw axis",
+"螺旋轴",
+"Note 7 · 固体理论",
+""
+],
+[
+"glide-plane",
+"glide plane",
+"滑移面",
+"Note 7 · 固体理论",
+""
+],
+[
+"quasicrystal",
+"quasicrystal",
+"准晶",
+"Note 7 · 固体理论",
+""
+],
+[
+"hierarchy",
+"hierarchy",
+"层级（分类体系）",
+"Note 7 · 固体理论",
+""
+],
+[
+"reciprocal-lattice",
+"reciprocal lattice",
+"倒格子",
+"Note 7 · 固体理论",
+""
+],
+[
+"reciprocal-space",
+"reciprocal space",
+"倒空间",
+"Note 7 · 固体理论",
+""
+],
+[
+"momentum-space",
+"momentum space",
+"动量空间",
+"Note 7 · 固体理论",
+""
+],
+[
+"k-space",
+"k-space",
+"k空间",
+"Note 7 · 固体理论",
+""
+],
+[
+"reciprocal-lattice-vector",
+"reciprocal lattice vector",
+"倒格矢",
+"Note 7 · 固体理论",
+""
+],
+[
+"kronecker-delta",
+"Kronecker delta",
+"克罗内克δ",
+"Note 7 · 固体理论",
+""
+],
+[
+"levi-civita-symbol",
+"Levi-Civita symbol",
+"列维-奇维塔符号",
+"Note 7 · 固体理论",
+""
+],
+[
+"first-brillouin-zone",
+"first Brillouin zone",
+"第一布里渊区",
+"Note 7 · 固体理论",
+""
+],
+[
+"lattice-plane",
+"lattice plane",
+"晶面",
+"Note 7 · 固体理论",
+""
+],
+[
+"x-ray-diffraction",
+"X-ray diffraction",
+"X射线衍射",
+"Note 7 · 固体理论",
+""
+],
+[
+"bragg-s-law",
+"Bragg's law",
+"布拉格定律",
+"Note 7 · 固体理论",
+""
+],
+[
+"lattice-constant",
+"lattice constant",
+"晶格常数",
+"Note 7 · 固体理论",
+""
+],
+[
+"path-difference",
+"path difference",
+"光程差",
+"Note 7 · 固体理论",
+""
+],
+[
+"von-laue-formulation",
+"Von Laue formulation",
+"劳厄公式",
+"Note 7 · 固体理论",
+""
+],
+[
+"wave-vector",
+"wave vector",
+"波矢量",
+"Note 7 · 固体理论",
+""
+],
+[
+"momentum-conservation",
+"momentum conservation",
+"动量守恒",
+"Note 7 · 固体理论",
+""
+],
+[
+"atomic-form-factor",
+"atomic form factor",
+"原子形状因子",
+"Note 7 · 固体理论",
+""
+],
+[
+"scattering-power",
+"scattering power",
+"散射本领",
+"Note 7 · 固体理论",
+""
+],
+[
+"electron-cloud",
+"electron cloud",
+"电子云",
+"Note 7 · 固体理论",
+""
+],
+[
+"structure-factor",
+"structure factor",
+"结构因子",
+"Note 7 · 固体理论",
+""
+],
+[
+"specular-reflection",
+"specular reflection",
+"镜面反射",
+"Note 7 · 固体理论",
+""
+],
+[
+"lattice-vibrations",
+"lattice vibrations",
+"晶格振动",
+"Note 7 · 固体理论",
+""
+],
+[
+"phonon",
+"phonon",
+"声子",
+"Note 7 · 固体理论",
+""
+],
+[
+"dispersion-relation",
+"dispersion relation",
+"色散关系",
+"Note 7 · 固体理论",
+""
+],
+[
+"angular-frequency",
+"angular frequency",
+"角频率",
+"Note 7 · 固体理论",
+""
+],
+[
+"wavevector",
+"wavevector",
+"波矢",
+"Note 7 · 固体理论",
+""
+],
+[
+"traveling-wave-solution",
+"traveling wave solution",
+"行波解",
+"Note 7 · 固体理论",
+""
+],
+[
+"acoustic-branch",
+"acoustic branch",
+"声学支",
+"Note 7 · 固体理论",
+""
+],
+[
+"optical-branch",
+"optical branch",
+"光学支",
+"Note 7 · 固体理论",
+""
+],
+[
+"in-phase",
+"in phase",
+"同相",
+"Note 7 · 固体理论",
+""
+],
+[
+"out-of-phase",
+"out of phase",
+"反相",
+"Note 7 · 固体理论",
+""
+],
+[
+"density-of-states-dos",
+"density of states (DOS)",
+"态密度",
+"Note 7 · 固体理论",
+""
+],
+[
+"debye-model",
+"Debye model",
+"德拜模型",
+"Note 7 · 固体理论",
+""
+],
+[
+"continuous-elastic-medium",
+"continuous elastic medium",
+"连续弹性介质",
+"Note 7 · 固体理论",
+""
+],
+[
+"debye-frequency",
+"Debye frequency",
+"德拜频率",
+"Note 7 · 固体理论",
+""
+],
+[
+"heat-capacity",
+"heat capacity",
+"热容",
+"Note 7 · 固体理论",
+""
+],
+[
+"crystal-momentum",
+"crystal momentum",
+"晶体动量",
+"Note 7 · 固体理论",
+""
+],
+[
+"normal-process-n-process",
+"normal process (N- process)",
+"正常过程（N过程）",
+"Note 7 · 固体理论",
+""
+],
+[
+"umklapp-process-u-process",
+"Umklapp process (U- process)",
+"倒逆过程（U过程）",
+"Note 7 · 固体理论",
+""
+],
+[
+"free-electron-fermi-gas",
+"free electron Fermi gas",
+"自由电子费米气体",
+"Note 7 · 固体理论",
+""
+],
+[
+"drude-model",
+"Drude model",
+"德鲁德模型",
+"Note 7 · 固体理论",
+""
+],
+[
+"sommerfeld-model",
+"Sommerfeld model",
+"索末菲模型",
+"Note 7 · 固体理论",
+""
+],
+[
+"fermi-dirac-statistics",
+"Fermi-Dirac statistics",
+"费米-狄拉克统计",
+"Note 7 · 固体理论",
+""
+],
+[
+"fermi-dirac-distribution-function",
+"Fermi-Dirac distribution function",
+"费米-狄拉克分布函数",
+"Note 7 · 固体理论",
+""
+],
+[
+"step-function",
+"step function",
+"阶跃函数",
+"Note 7 · 固体理论",
+""
+],
+[
+"non-interacting-particles",
+"non-interacting particles",
+"无相互作用粒子",
+"Note 7 · 固体理论",
+""
+],
+[
+"periodic-boundary-condition",
+"periodic boundary condition",
+"周期性边界条件",
+"Note 7 · 固体理论",
+""
+],
+[
+"born-von-karman-boundary-condition",
+"Born-von Karman boundary condition",
+"玻恩-冯·卡门边界条件",
+"Note 7 · 固体理论",
+""
+],
+[
+"plane-wave",
+"plane wave",
+"平面波",
+"Note 7 · 固体理论",
+""
+],
+[
+"energy-eigenvalue",
+"energy eigenvalue",
+"能量本征值",
+"Note 7 · 固体理论",
+""
+],
+[
+"fermi-sphere",
+"Fermi sphere",
+"费米球",
+"Note 7 · 固体理论",
+""
+],
+[
+"fermi-wavevector",
+"Fermi wavevector",
+"费米波矢",
+"Note 7 · 固体理论",
+""
+],
+[
+"fermi-surface",
+"Fermi surface",
+"费米面",
+"Note 7 · 固体理论",
+""
+],
+[
+"fermi-energy",
+"Fermi energy",
+"费米能",
+"Note 7 · 固体理论",
+""
+],
+[
+"chemical-potential",
+"chemical potential",
+"化学势",
+"Note 7 · 固体理论",
+""
+],
+[
+"electron-heat-capacity",
+"electron heat capacity",
+"电子热容",
+"Note 7 · 固体理论",
+""
+],
+[
+"degenerate-fermi-gas",
+"degenerate Fermi gas",
+"简并费米气体",
+"Note 7 · 固体理论",
+""
+],
+[
+"band-theory",
+"band theory",
+"能带理论",
+"Note 7 · 固体理论",
+""
+],
+[
+"bloch-s-theorem",
+"Bloch's theorem",
+"布洛赫定理",
+"Note 7 · 固体理论",
+""
+],
+[
+"periodic-potential",
+"periodic potential",
+"周期势",
+"Note 7 · 固体理论",
+""
+],
+[
+"bloch-wave",
+"Bloch wave",
+"布洛赫波",
+"Note 7 · 固体理论",
+""
+],
+[
+"energy-band",
+"energy band",
+"能带",
+"Note 7 · 固体理论",
+""
+],
+[
+"tight-binding-model",
+"tight-binding model",
+"紧束缚模型",
+"Note 7 · 固体理论",
+""
+],
+[
+"linear-combination-of-atomic-orbitals-lcao",
+"linear combination of atomic orbitals (LCAO)",
+"原子轨道线性组合",
+"Note 7 · 固体理论",
+""
+],
+[
+"overlap-integral",
+"overlap integral",
+"交叠积分",
+"Note 7 · 固体理论",
+""
+],
+[
+"hopping",
+"hopping",
+"跳跃（跃迁）",
+"Note 7 · 固体理论",
+""
+],
+[
+"effective-mass",
+"effective mass",
+"有效质量",
+"Note 7 · 固体理论",
+""
+],
+[
+"group-velocity",
+"group velocity",
+"群速度",
+"Note 7 · 固体理论",
+""
+],
+[
+"band-dispersion",
+"band dispersion",
+"能带色散",
+"Note 7 · 固体理论",
+""
+],
+[
+"classification-of-solids",
+"classification of solids",
+"固体分类",
+"Note 7 · 固体理论",
+""
+],
+[
+"metal",
+"metal",
+"金属",
+"Note 7 · 固体理论",
+""
+],
+[
+"conductor",
+"conductor",
+"导体",
+"Note 7 · 固体理论",
+""
+],
+[
+"insulator",
+"insulator",
+"绝缘体",
+"Note 7 · 固体理论",
+""
+],
+[
+"semiconductor",
+"semiconductor",
+"半导体",
+"Note 7 · 固体理论",
+""
+],
+[
+"valence-band",
+"valence band",
+"价带",
+"Note 7 · 固体理论",
+""
+],
+[
+"conduction-band",
+"conduction band",
+"导带",
+"Note 7 · 固体理论",
+""
+],
+[
+"band-gap",
+"band gap",
+"带隙（禁带）",
+"Note 7 · 固体理论",
+""
+],
+[
+"fermi-level",
+"Fermi level",
+"费米能级",
+"Note 7 · 固体理论",
+""
+],
+[
+"partially-filled-band",
+"partially filled band",
+"部分填充能带",
+"Note 7 · 固体理论",
+""
+],
+[
+"thermal-excitation",
+"thermal excitation",
+"热激发",
+"Note 7 · 固体理论",
+""
+],
+[
+"magnetism",
+"magnetism",
+"磁性",
+"Note 7 · 固体理论",
+""
+],
+[
+"magnetic-moment",
+"magnetic moment",
+"磁矩",
+"Note 7 · 固体理论",
+""
+],
+[
+"bohr-magneton",
+"Bohr magneton",
+"玻尔磁子",
+"Note 7 · 固体理论",
+""
+],
+[
+"hund-s-rules",
+"Hund's rules",
+"洪特规则",
+"Note 7 · 固体理论",
+""
+],
+[
+"orbital-angular-momentum-quenching",
+"orbital angular momentum quenching",
+"轨道角动量淬灭",
+"Note 7 · 固体理论",
+""
+],
+[
+"crystal-field",
+"crystal field",
+"晶体场",
+"Note 7 · 固体理论",
+""
+],
+[
+"rotational-symmetry",
+"rotational symmetry",
+"旋转对称性",
+"Note 7 · 固体理论",
+""
+],
+[
+"exchange-interaction",
+"exchange interaction",
+"交换相互作用",
+"Note 7 · 固体理论",
+""
+],
+[
+"heisenberg-hamiltonian",
+"Heisenberg Hamiltonian",
+"海森堡哈密顿量",
+"Note 7 · 固体理论",
+""
+],
+[
+"coulomb-repulsion",
+"Coulomb repulsion",
+"库仑斥力",
+"Note 7 · 固体理论",
+""
+],
+[
+"magnetic-dipole",
+"magnetic dipole",
+"磁偶极子",
+"Note 7 · 固体理论",
+""
+],
+[
+"susceptibility",
+"susceptibility",
+"磁化率",
+"Note 7 · 固体理论",
+""
+],
+[
+"diamagnetism",
+"diamagnetism",
+"抗磁性",
+"Note 7 · 固体理论",
+""
+],
+[
+"paramagnetism",
+"paramagnetism",
+"顺磁性",
+"Note 7 · 固体理论",
+""
+],
+[
+"ferromagnetism",
+"ferromagnetism",
+"铁磁性",
+"Note 7 · 固体理论",
+""
+],
+[
+"antiferromagnetism",
+"antiferromagnetism",
+"反铁磁性",
+"Note 7 · 固体理论",
+""
+],
+[
+"spontaneous-magnetization",
+"spontaneous magnetization",
+"自发磁化",
+"Note 7 · 固体理论",
+""
+],
+[
+"thermal-agitation",
+"thermal agitation",
+"热运动（热骚动）",
+"Note 7 · 固体理论",
+""
+],
+[
+"spin-wave",
+"spin wave",
+"自旋波",
+"Note 7 · 固体理论",
+""
+],
+[
+"magnon",
+"magnon",
+"磁振子",
+"Note 7 · 固体理论",
+""
+],
+[
+"spin-precession",
+"spin precession",
+"自旋进动",
+"Note 7 · 固体理论",
+""
+],
+[
+"quasiparticle",
+"quasiparticle",
+"准粒子",
+"Note 7 · 固体理论",
+""
+],
+[
+"magnetic-resonance",
+"magnetic resonance",
+"磁共振",
+"Note 7 · 固体理论",
+""
+],
+[
+"thermal-demagnetization",
+"thermal demagnetization",
+"热退磁",
+"Note 7 · 固体理论",
+""
+],
+[
+"newton-s-second-law",
+"Newton's Second Law",
+"牛顿第二定律",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"newton-s-third-law",
+"Newton's Third Law",
+"牛顿第三定律",
+"Note 1 · 绪论与力学",
+"For every action there is an equal and opposite reaction; the forces two bodies exert on each other are equal in magnitude and opposite in direction."
+],
+[
+"conservation-of-linear-momentum",
+"Conservation of Linear Momentum",
+"动量守恒定律",
+"Note 1 · 绪论与力学",
+"If the net external force on a system is zero, its total linear momentum remains constant."
+],
+[
+"conservation-of-angular-momentum",
+"Conservation of Angular Momentum",
+"角动量守恒定律",
+"Note 1 · 绪论与力学",
+"If the net external torque on a system is zero, its total angular momentum remains constant."
+],
+[
+"conservation-of-mechanical-energy",
+"Conservation of Mechanical Energy",
+"机械能守恒定律",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"principle-of-least-action-action-principle",
+"Principle of Least Action (Action Principle)",
+"最小作用量原理（作用量原理）",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"eulerlagrange-equation",
+"Euler–Lagrange Equation",
+"欧拉-拉格朗日方程",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"hamilton-s-canonical-equations",
+"Hamilton's Canonical Equations",
+"哈密顿正则方程",
+"Note 1 · 绪论与力学",
+""
+],
+[
+"second-law-kelvinplanck-statement",
+"Second Law (Kelvin–Planck Statement)",
+"热力学第二定律（开尔文-普朗克表述）",
+"Note 2 · 热学",
+"No cyclic device can convert heat from a single reservoir entirely into work."
+],
+[
+"second-law-clausius-statement",
+"Second Law (Clausius Statement)",
+"热力学第二定律（克劳修斯表述）",
+"Note 2 · 热学",
+"Heat cannot flow spontaneously from a colder to a hotter body without external work."
+],
+[
+"conservation-of-electric-charge",
+"Conservation of Electric Charge",
+"电荷守恒定律",
+"Note 3 · 电磁学与电动力学",
+"The total electric charge of an isolated system is constant."
+],
+[
+"carnot-s-theorem",
+"Carnot's Theorem",
+"卡诺定理",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"boltzmann-s-entropy-formula",
+"Boltzmann's Entropy Formula",
+"玻尔兹曼熵公式",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"rayleighjeans-law",
+"Rayleigh–Jeans Law",
+"瑞利-金斯定律",
+"Note 3 · 电磁学与电动力学",
+"The classical prediction for blackbody spectral radiance; valid at long wavelengths but diverging at high frequency (ultraviolet catastrophe)."
+],
+[
+"clausiusclapeyron-equation",
+"Clausius–Clapeyron Equation",
+"克劳修斯-克拉珀龙方程",
+"Note 3 · 电磁学与电动力学",
+""
+],
+[
+"law-of-reflection",
+"Law of Reflection",
+"反射定律",
+"Note 4 · 光学",
+"The angle of incidence equals the angle of reflection, and the incident ray, reflected ray and normal lie in one plane."
+],
+[
+"snell-s-law-law-of-refraction",
+"Snell's Law (Law of Refraction)",
+"斯涅尔定律（折射定律）",
+"Note 4 · 光学",
+""
+],
+[
+"principle-of-superposition-fields",
+"Principle of Superposition (Fields)",
+"叠加原理",
+"Note 4 · 光学",
+"The net force or field due to several charges is the vector sum of the individual contributions."
+],
+[
+"condition-for-total-internal-reflection",
+"Condition for Total Internal Reflection",
+"全反射条件",
+"Note 4 · 光学",
+""
+],
+[
+"gauss-s-law-for-magnetism",
+"Gauss's Law for Magnetism",
+"磁高斯定理",
+"Note 4 · 光学",
+"The net magnetic flux through any closed surface is zero; magnetic monopoles do not exist."
+],
+[
+"principle-of-superposition-waves",
+"Principle of Superposition (Waves)",
+"波的叠加原理",
+"Note 4 · 光学",
+"The net displacement at any point is the algebraic sum of the displacements of the individual waves."
+],
+[
+"biotsavart-law",
+"Biot–Savart Law",
+"毕奥-萨伐尔定律",
+"Note 4 · 光学",
+""
+],
+[
+"huygensfresnel-principle",
+"Huygens–Fresnel Principle",
+"惠更斯-菲涅耳原理",
+"Note 4 · 光学",
+"Every point on a wavefront acts as a source of secondary spherical wavelets; their superposition determines the field."
+],
+[
+"ampere-s-circuital-law",
+"Ampère's Circuital Law",
+"安培环路定理",
+"Note 4 · 光学",
+""
+],
+[
+"condition-for-constructive-interference",
+"Condition for Constructive Interference",
+"相长干涉条件",
+"Note 4 · 光学",
+""
+],
+[
+"lorentz-force-law",
+"Lorentz Force Law",
+"洛伦兹力公式",
+"Note 4 · 光学",
+""
+],
+[
+"brewster-s-law",
+"Brewster's Law",
+"布儒斯特定律",
+"Note 4 · 光学",
+""
+],
+[
+"amperemaxwell-law",
+"Ampère–Maxwell Law",
+"安培-麦克斯韦定律",
+"Note 4 · 光学",
+""
+],
+[
+"einstein-s-photoelectric-equation",
+"Einstein's Photoelectric Equation",
+"爱因斯坦光电方程",
+"Note 5 · 量子力学",
+""
+],
+[
+"de-broglie-relation",
+"de Broglie Relation",
+"德布罗意关系",
+"Note 5 · 量子力学",
+""
+],
+[
+"bohr-s-principle-of-complementarity",
+"Bohr's Principle of Complementarity",
+"玻尔互补原理",
+"Note 5 · 量子力学",
+"Wave and particle aspects are complementary: both are needed for a complete description but cannot appear simultaneously."
+],
+[
+"compton-scattering-formula",
+"Compton Scattering Formula",
+"康普顿散射公式",
+"Note 5 · 量子力学",
+""
+],
+[
+"schrodinger-equation",
+"Schrödinger Equation",
+"薛定谔方程",
+"Note 5 · 量子力学",
+""
+],
+[
+"superposition-principle-quantum",
+"Superposition Principle (Quantum)",
+"量子叠加原理",
+"Note 5 · 量子力学",
+""
+],
+[
+"heisenberg-uncertainty-principle",
+"Heisenberg Uncertainty Principle",
+"海森堡不确定原理",
+"Note 5 · 量子力学",
+""
+],
+[
+"abbe-s-theory-of-image-formation",
+"Abbe's Theory of Image Formation",
+"阿贝成像原理",
+"Note 5 · 量子力学",
+"Imaging is a two-step diffraction process: an object spectrum forms in the back focal plane and is then re-diffracted to reconstruct the image."
+],
+[
+"canonical-commutation-relation",
+"Canonical Commutation Relation",
+"正则对易关系",
+"Note 6 · 高等量子力学",
+""
+],
+[
+"noether-s-theorem-quantum-version",
+"Noether's Theorem (Quantum Version)",
+"诺特定理（量子形式）",
+"Note 6 · 高等量子力学",
+"If Ĥ is invariant under a continuous transformation, its generator commutes with Ĥ and is conserved."
+],
+[
+"laue-condition",
+"Laue Condition",
+"劳厄条件",
+"Note 7 · 固体理论",
+""
+],
+[
+"debye-t3-law",
+"Debye T³ Law",
+"德拜 T³ 定律",
+"Note 7 · 固体理论",
+""
+],
+[
+"fermidirac-distribution",
+"Fermi–Dirac Distribution",
+"费米-狄拉克分布",
+"Note 7 · 固体理论",
+""
+],
+[
+"lippmannschwinger-equation",
+"Lippmann–Schwinger Equation",
+"李普曼-施温格方程",
+"Note 7 · 固体理论",
+"The integral form of the Schrödinger equation that incorporates scattering boundary conditions."
+],
+[
+"heisenberg-exchange-interaction",
+"Heisenberg Exchange Interaction",
+"海森堡交换相互作用",
+"Note 7 · 固体理论",
+""
+],
+[
+"kleingordon-equation",
+"Klein–Gordon Equation",
+"克莱因-高登方程",
+"Note 7 · 固体理论",
+""
+],
+[
+"unitarity-conservation-of-probability",
+"Unitarity (Conservation of Probability)",
+"幺正性（概率守恒）",
+"Note 7 · 固体理论",
+""
 ]
+],
+"lists": [
+{
+"name": "Note 1 · 绪论与力学",
+"words": [
+"particle",
+"point-mass",
+"idealized",
+"reference-frame",
+"inertial-frame",
+"non-inertial-frame",
+"coordinate-system",
+"cartesian-coordinates",
+"polar-coordinates",
+"polar-angle",
+"azimuthal-angle",
+"spherical-coordinates",
+"cylindrical-coordinates",
+"transformation-formula",
+"kinematics",
+"position",
+"displacement",
+"velocity",
+"acceleration",
+"force",
+"friction",
+"uniform-rectilinear-motion",
+"uniformly-accelerated-motion",
+"projectile-motion",
+"horizontal-component",
+"vertical-component",
+"circular-motion",
+"relative-motion",
+"newton-s-first-law-law-of-inertia",
+"net-force",
+"inertial-mass",
+"action-and-reaction",
+"newton-s-law-of-universal-gravitation",
+"gravitational-mass",
+"harmonic-oscillation",
+"hooke-s-law",
+"equation-of-motion",
+"second-order-differential-equation",
+"momentum",
+"impulse",
+"rocket-equation",
+"rigid-body",
+"moment-of-inertia",
+"center-of-mass",
+"angular-momentum",
+"spin-angular-momentum",
+"orbital-angular-momentum",
+"torque",
+"kinetic-energy",
+"work",
+"conservative-force",
+"potential-energy",
+"mechanical-energy",
+"power",
+"lagrangian",
+"lagrangian-mechanics",
+"action",
+"action-principle",
+"generalized-coordinate",
+"euler-lagrange-equation",
+"integration-by-parts",
+"noether-s-theorem",
+"continuous-symmetry",
+"conservation-law",
+"invariance",
+"translation-invariance",
+"rotation-invariance",
+"hamiltonian",
+"hamiltonian-mechanics",
+"legendre-transform",
+"generalized-momentum",
+"hamilton-s-equation",
+"phase-space",
+"formulation",
+"constraint",
+"degree-of-freedom",
+"integrable-system",
+"statistical-mechanics",
+"quantum-transition",
+"newton-s-second-law",
+"newton-s-third-law",
+"conservation-of-linear-momentum",
+"conservation-of-angular-momentum",
+"conservation-of-mechanical-energy",
+"principle-of-least-action-action-principle",
+"eulerlagrange-equation",
+"hamilton-s-canonical-equations"
+]
+},
+{
+"name": "Note 2 · 热学",
+"words": [
+"thermodynamic-system",
+"surroundings-environment",
+"boundary",
+"diathermal-wall",
+"adiabatic-wall",
+"impermeable",
+"ideal-insulator",
+"rigid-boundary",
+"movable-boundary",
+"piston",
+"cylinder",
+"open-system",
+"closed-system",
+"isolated-system",
+"thermodynamic-state",
+"state-variable-state-property",
+"intensive-variable",
+"extensive-variable",
+"molar-quantity",
+"refractive-index",
+"state-function",
+"path-function",
+"equation-of-state",
+"ideal-gas-law",
+"van-der-waals-equation",
+"intermolecular-attraction",
+"finite-volume-of-molecules",
+"thermodynamic-equilibrium",
+"thermal-equilibrium",
+"mechanical-equilibrium",
+"chemical-equilibrium",
+"steady-state",
+"quasi-static-process",
+"reversible-process",
+"irreversible-process",
+"dissipative-effect",
+"turbulence",
+"isothermal-process",
+"isobaric-process",
+"isochoric-process",
+"adiabatic-process",
+"expansion",
+"compression",
+"zeroth-law-of-thermodynamics",
+"thermometer",
+"first-law-of-thermodynamics",
+"energy-conservation",
+"internal-energy",
+"heat",
+"work",
+"reservoir",
+"second-law-of-thermodynamics",
+"kelvin-planck-statement",
+"clausius-statement",
+"heat-engine",
+"efficiency",
+"entropy",
+"disorder",
+"randomness",
+"microstate",
+"macroscopic-state",
+"principle-of-increase-of-entropy",
+"arrow-of-time",
+"spontaneous-process",
+"refrigerator",
+"carnot-efficiency",
+"third-law-of-thermodynamics",
+"perfect-crystal",
+"absolute-zero",
+"unattainability-statement",
+"statistical-mechanics",
+"principle-of-equal-a-priori-probability",
+"ensemble-average",
+"random-variable",
+"thermodynamic-potential",
+"enthalpy",
+"helmholtz-free-energy",
+"gibbs-free-energy",
+"ensemble",
+"microcanonical-ensemble",
+"canonical-ensemble",
+"grand-canonical-ensemble",
+"partition-function",
+"number-of-microstates",
+"boltzmann-entropy",
+"grand-potential",
+"phase-transition",
+"latent-heat",
+"supercritical-fluid",
+"critical-point",
+"coexistence-curve",
+"clausius-clapeyron-equation",
+"first-order-phase-transition",
+"kinetic-theory-of-gases",
+"translational-kinetic-energy",
+"molecular-collision",
+"boltzmann-factor",
+"accessible-microstates",
+"logarithmic-measure",
+"equipartition-theorem",
+"second-law-kelvinplanck-statement",
+"second-law-clausius-statement",
+"noether-s-theorem"
+]
+},
+{
+"name": "Note 3 · 电磁学与电动力学",
+"words": [
+"electrostatics",
+"magnetostatics",
+"electrodynamics",
+"electric-charge",
+"coulomb",
+"conservation-of-charge",
+"quantization-of-charge",
+"elementary-charge",
+"coulomb-s-law",
+"point-charge",
+"principle-of-superposition",
+"vector-sum",
+"electric-field",
+"test-charge",
+"electric-field-line",
+"electric-dipole",
+"action-at-a-distance",
+"permeate",
+"tangent",
+"electric-flux",
+"gaussian-surface",
+"gauss-s-law",
+"enclosed-charge",
+"permittivity-of-free-space",
+"integral-form",
+"symmetry",
+"electric-potential-energy",
+"electric-potential",
+"potential-difference",
+"voltage",
+"equipotential-surface",
+"gradient",
+"steepest-decrease",
+"scalar-quantity",
+"vector-field",
+"magnetic-field",
+"tesla",
+"lorentz-force",
+"right-hand-rule",
+"mnemonic",
+"magnetic-monopole",
+"centripetal-force",
+"uniform-magnetic-field",
+"electric-current",
+"biot-savart-law",
+"current-element",
+"ampere-s-law",
+"amperian-loop",
+"line-integral",
+"closed-loop",
+"solenoid",
+"duality",
+"faraday-s-law-of-induction",
+"magnetic-flux",
+"electromotive-force-emf",
+"non-electrostatic-force",
+"lenz-s-law",
+"induced-current",
+"electric-generator",
+"transformer",
+"induction-cooktop",
+"displacement-current",
+"ampere-maxwell-law",
+"maxwell-s-equations",
+"international-system-of-units-si",
+"gaussian-system",
+"differential-equation",
+"electromagnetic-wave",
+"self-propagating",
+"perpendicular",
+"direction-of-propagation",
+"speed-of-light",
+"vacuum",
+"self-sustaining-interplay",
+"energy-density",
+"poynting-vector",
+"energy-flux-density",
+"poynting-s-theorem",
+"work-energy-theorem",
+"radiation-pressure",
+"intensity",
+"time-averaged",
+"special-relativity",
+"observer",
+"frame-of-reference",
+"electromagnetic-field-tensor",
+"charge-carrier",
+"relativistic-theory",
+"inertial-observer",
+"conservation-of-electric-charge",
+"principle-of-increase-of-entropy",
+"carnot-s-theorem",
+"third-law-of-thermodynamics",
+"boltzmann-s-entropy-formula",
+"wien-s-displacement-law",
+"rayleighjeans-law",
+"planck-s-law",
+"clausiusclapeyron-equation"
+]
+},
+{
+"name": "Note 4 · 光学",
+"words": [
+"optics",
+"geometrical-optics",
+"wave-optics",
+"physical-optics",
+"modern-optics",
+"quantum-optics",
+"ray",
+"straight-line-propagation",
+"uniform-medium",
+"reflection",
+"refraction",
+"interface",
+"wavelength",
+"monochromatic-light",
+"light-source",
+"rectilinear-propagation",
+"diffraction",
+"interference",
+"macroscopic",
+"camera-lens",
+"refractive-index",
+"dimensionless",
+"optical-path",
+"fermat-s-principle",
+"total-internal-reflection",
+"critical-angle",
+"optical-fiber",
+"snell-s-law",
+"image-formation",
+"lens",
+"mirror",
+"paraxial-approximation",
+"optical-axis",
+"focal-length",
+"focal-plane",
+"thin-lens-equation",
+"object-distance",
+"image-distance",
+"lateral-magnification",
+"convex-lens",
+"concave-lens",
+"converging-lens",
+"diverging-lens",
+"plano-convex",
+"biconvex",
+"meniscus",
+"biconcave",
+"real-image",
+"virtual-image",
+"extrapolation",
+"ray-tracing",
+"sign-convention",
+"upright",
+"laterally-inverted",
+"principal-axis",
+"aberration",
+"spherical-aberration",
+"chromatic-aberration",
+"dispersion",
+"achromatic-doublet",
+"crown-glass",
+"flint-glass",
+"astigmatism",
+"coma",
+"off-axis",
+"aspheric-surface",
+"diffraction-limited",
+"wave-nature-of-light",
+"polarization",
+"newton-s-ring",
+"interferogram",
+"young-s-double-slit-interference",
+"superposition-principle",
+"algebraic-sum",
+"wavefront",
+"spherical-wavefront",
+"planar-wavefront",
+"coherence",
+"phase-difference",
+"constructive-interference",
+"destructive-interference",
+"anti-reflection-coating",
+"temporal-coherence",
+"spatial-coherence",
+"monochromaticity",
+"michelson-interferometer",
+"thin-film",
+"resolution",
+"resolving-power",
+"huygens-fresnel-principle",
+"secondary-spherical-wavelet",
+"bending",
+"fraunhofer-diffraction",
+"far-field",
+"single-slit-diffraction",
+"bright-and-dark-fringe",
+"central-maximum",
+"diffraction-grating",
+"slit",
+"intensity-maximum",
+"high-resolution-spectroscopy",
+"rayleigh-criterion",
+"circular-aperture",
+"minimum-resolvable-angle",
+"optical-instrument",
+"polarizer",
+"transmission-axis",
+"linear-polarization",
+"circular-polarization",
+"elliptical-polarization",
+"brewster-s-angle",
+"angle-of-incidence",
+"plane-of-incidence",
+"s-polarization",
+"p-polarization",
+"birefringence",
+"ordinary-ray-o-ray",
+"extraordinary-ray-e-ray",
+"fresnel-equations",
+"reflectance",
+"transmittance",
+"anisotropic-medium",
+"permittivity-tensor",
+"optic-axis",
+"uniaxial-crystal",
+"biaxial-crystal",
+"wave-plate-retarder",
+"quarter-wave-plate",
+"half-wave-plate",
+"phase-retardation",
+"angular-momentum-of-light",
+"laser",
+"stimulated-emission",
+"spontaneous-emission",
+"excited-atom",
+"incident-photon",
+"coherent-photon",
+"population-inversion",
+"upper-energy-level",
+"lower-energy-level",
+"pumping",
+"gain-medium",
+"optical-resonator",
+"optical-feedback",
+"amplification",
+"resonant-mode",
+"longitudinal-mode",
+"spatial-characteristic",
+"fourier-optics",
+"fourier-transform",
+"spatial-distribution",
+"spatial-frequency",
+"spatial-frequency-spectrum",
+"fourier-plane",
+"back-focal-plane",
+"abbe-s-theory-of-imaging",
+"two-step-diffraction-process",
+"spatial-filtering",
+"phase-contrast-microscopy",
+"edge-enhancement",
+"image-processing",
+"noise-reduction",
+"band-pass-filter",
+"nonlinear-optics",
+"nonlinear-polarization",
+"second-harmonic-generation-shg",
+"frequency-doubling",
+"phase-matching",
+"phase-velocity",
+"conversion-efficiency",
+"optical-parametric-oscillation-opo",
+"pump-photon",
+"signal",
+"idler",
+"kerr-effect",
+"mode-locking",
+"ultrashort-pulse-laser",
+"quantization-of-the-field",
+"quantum-harmonic-oscillator",
+"photon-number-state",
+"vacuum-field-fluctuation",
+"zero-point-energy",
+"uncertainty-principle",
+"quantum-electrodynamics-qed",
+"relativistic-quantum-field-theory",
+"lamb-shift",
+"holography",
+"holographic-optics",
+"reference-beam",
+"object-beam",
+"hologram",
+"holographic-plate",
+"unmodulated-beam",
+"reconstruction",
+"three-dimensional-image",
+"viewing-parallax",
+"interference-pattern",
+"law-of-reflection",
+"snell-s-law-law-of-refraction",
+"principle-of-superposition-fields",
+"condition-for-total-internal-reflection",
+"gauss-s-law",
+"gauss-s-law-for-magnetism",
+"principle-of-superposition-waves",
+"biotsavart-law",
+"huygensfresnel-principle",
+"ampere-s-circuital-law",
+"condition-for-constructive-interference",
+"lorentz-force-law",
+"faraday-s-law-of-induction",
+"brewster-s-law",
+"lenz-s-law",
+"amperemaxwell-law",
+"maxwell-s-equations",
+"poynting-s-theorem"
+]
+},
+{
+"name": "Note 5 · 量子力学",
+"words": [
+"quantum-mechanics",
+"blackbody",
+"blackbody-radiation",
+"perfect-absorber",
+"spectral-radiance",
+"emittance",
+"solid-angle",
+"wien-s-displacement-law",
+"equipartition-theorem",
+"degree-of-freedom",
+"rayleigh-jeans-law",
+"ultraviolet-catastrophe",
+"divergence",
+"planck-s-quantum-hypothesis",
+"energy-quantum",
+"planck-s-constant",
+"reduced-planck-s-constant",
+"planck-s-law",
+"cavity",
+"paradigm-shift",
+"postulate",
+"discrete",
+"continuous",
+"photoelectric-effect",
+"photoelectron",
+"ejection",
+"threshold-frequency",
+"work-function",
+"stopping-potential",
+"photon",
+"massless",
+"compton-scattering",
+"x-ray",
+"scattering-angle",
+"intensity",
+"photocurrent",
+"time-lag",
+"instantaneous",
+"incontrovertible-evidence",
+"wave-particle-duality",
+"de-broglie-hypothesis",
+"matter-wave",
+"electron-diffraction",
+"davisson-germer-experiment",
+"principle-of-complementarity",
+"complementary",
+"mutually-exclusive",
+"wave-function",
+"probability-amplitude",
+"complex-valued",
+"born-s-statistical-interpretation",
+"probability-density",
+"modulus-squared",
+"normalization-condition",
+"superposition-principle",
+"linearity",
+"linear-combination",
+"time-dependent-schrodinger-equation",
+"time-independent-schrodinger-equation",
+"hamiltonian-operator",
+"eigenvalue-equation",
+"eigenfunction",
+"eigenvalue",
+"stationary-state",
+"phase-factor",
+"deterministic",
+"probabilistic",
+"uncertainty-principle",
+"intrinsic",
+"conjugate-variables",
+"canonical-conjugate-variables",
+"incompatible-observables",
+"commutator",
+"standard-deviation",
+"non-commutativity",
+"generalized-uncertainty-principle",
+"postulates-of-quantum-mechanics",
+"hilbert-space",
+"inner-product-space",
+"state-vector",
+"ket",
+"bra",
+"linear-functional",
+"dual-space",
+"hermitian-conjugate",
+"adjoint",
+"dirac-bra-ket-notation",
+"inner-product",
+"observable",
+"hermitian-operator",
+"orthogonal",
+"collapse-of-the-wave-function",
+"state-vector-reduction",
+"measurement-problem",
+"copenhagen-interpretation",
+"born-rule",
+"particle-in-a-box",
+"infinite-potential-well",
+"energy-quantization",
+"boundary-condition",
+"quantum-tunneling",
+"potential-barrier",
+"alpha-decay",
+"scanning-tunneling-microscope-stm",
+"evanescent-wave",
+"transmission-probability",
+"classically-forbidden",
+"quantum-harmonic-oscillator",
+"equally-spaced-energy-levels",
+"ground-state-energy",
+"zero-point-energy",
+"exactly-solvable-model",
+"approximation-method",
+"orbital-angular-momentum",
+"angular-momentum-algebra",
+"commutation-relation",
+"spin",
+"spin-quantum-number",
+"pauli-matrices",
+"clebsch-gordan-coefficients",
+"uncoupled-basis",
+"identical-particles",
+"indistinguishable",
+"boson",
+"fermion",
+"integer-spin",
+"half-integer-spin",
+"symmetric",
+"antisymmetric",
+"particle-exchange",
+"pauli-exclusion-principle",
+"periodic-table",
+"central-potential",
+"separation-of-variables",
+"radial-equation",
+"angular-equation",
+"quantum-number",
+"principal-quantum-number",
+"orbital-quantum-number",
+"magnetic-quantum-number",
+"degeneracy",
+"coulomb-potential",
+"conserved-operator",
+"discrete-energy-spectrum",
+"hidden-symmetry",
+"perturbation-theory",
+"perturbation",
+"time-independent-perturbation-theory",
+"time-dependent-perturbation-theory",
+"first-order",
+"second-order",
+"transition-probability",
+"entanglement",
+"quantum-information",
+"non-local",
+"non-separable-state",
+"epr-paradox",
+"thought-experiment",
+"bell-s-theorem",
+"bell-inequalities",
+"local-hidden-variables",
+"qubit",
+"quantum-computing",
+"shor-s-algorithm",
+"factoring",
+"superposition",
+"cryptography",
+"spooky-action-at-a-distance",
+"einstein-s-photoelectric-equation",
+"de-broglie-relation",
+"bohr-s-principle-of-complementarity",
+"compton-scattering-formula",
+"schrodinger-equation",
+"superposition-principle-quantum",
+"heisenberg-uncertainty-principle",
+"fresnel-equations",
+"abbe-s-theory-of-image-formation"
+]
+},
+{
+"name": "Note 6 · 高等量子力学",
+"words": [
+"formalism",
+"symmetry",
+"representation-theory",
+"wave-mechanics",
+"coordinate-representation",
+"representation-independent",
+"time-evolution-picture",
+"schrodinger-picture",
+"heisenberg-picture",
+"interaction-dirac-picture",
+"equation-of-motion",
+"poisson-bracket",
+"density-operator",
+"density-matrix",
+"statistical-ensemble",
+"pure-state",
+"mixed-state",
+"time-evolution-operator",
+"heisenberg-equation-of-motion",
+"expectation-value",
+"open-quantum-system",
+"symmetry-transformation",
+"invariant",
+"continuous-symmetry",
+"discrete-symmetry",
+"parity",
+"time-reversal",
+"charge-conjugation",
+"generator",
+"noether-s-theorem",
+"lie-group",
+"lie-algebra",
+"transition-amplitude",
+"dyson-series",
+"fermi-s-golden-rule",
+"transition-rate",
+"matrix-element",
+"density-of-states",
+"adiabatic-approximation",
+"instantaneous-eigenstate",
+"sudden-approximation",
+"adiabatic-theorem",
+"berry-phase",
+"geometric-phase",
+"dynamical-phase",
+"parameter-space",
+"level-crossing",
+"berry-connection",
+"berry-curvature",
+"quantum-hall-effect",
+"scattering-theory",
+"cross-section",
+"differential-cross-section",
+"scattering-amplitude",
+"asymptotic-states",
+"lippmann-schwinger-equation",
+"born-approximation",
+"partial-wave-analysis",
+"phase-shift",
+"optical-theorem",
+"unitarity",
+"s-matrix",
+"forward-scattering-amplitude",
+"quantum-many-body-physics",
+"second-quantization",
+"indistinguishability",
+"permutation-symmetry",
+"fock-space",
+"creation-operator",
+"annihilation-operator",
+"number-operator",
+"commutation-relation",
+"anticommutation-relation",
+"ad-hoc-rule",
+"many-body-hamiltonian",
+"relativistic-quantum-mechanics",
+"klein-gordon-equation",
+"dirac-equation",
+"lorentz-covariance",
+"lorentz-transformation",
+"negative-probability-density",
+"spinor",
+"gamma-matrices",
+"negative-energy-state",
+"dirac-sea",
+"hole",
+"antimatter",
+"positron",
+"majorana",
+"quantum-field-theory",
+"field-quantization",
+"harmonic-oscillator",
+"excitation",
+"canonical-quantization",
+"conjugate-momentum",
+"propagator",
+"feynman-diagram",
+"standard-model",
+"particle-creation",
+"particle-annihilation",
+"canonical-commutation-relation",
+"noether-s-theorem-quantum-version",
+"pauli-exclusion-principle",
+"postulates-of-quantum-mechanics",
+"bell-s-theorem"
+]
+},
+{
+"name": "Note 7 · 固体理论",
+"words": [
+"solid-state-theory",
+"crystal-structure",
+"diffraction",
+"crystal-lattice",
+"array",
+"basis",
+"lattice-point",
+"primitive-translation-vector",
+"unit-cell",
+"primitive-cell",
+"wigner-seitz-cell",
+"perpendicular-bisector",
+"nearest-neighbor",
+"crystal-system",
+"cubic",
+"tetragonal",
+"orthorhombic",
+"hexagonal",
+"trigonal",
+"monoclinic",
+"triclinic",
+"bravais-lattice",
+"translational-symmetry",
+"centering-type",
+"primitive-simple",
+"body-centered",
+"face-centered",
+"base-centered",
+"coordination-number",
+"packing-fraction",
+"convolution",
+"symmetry-operation",
+"point-group",
+"space-group",
+"point-symmetry-operation",
+"rotation-axis",
+"reflection-plane",
+"inversion-center",
+"compound-operation",
+"screw-axis",
+"glide-plane",
+"quasicrystal",
+"hierarchy",
+"reciprocal-lattice",
+"reciprocal-space",
+"momentum-space",
+"k-space",
+"reciprocal-lattice-vector",
+"kronecker-delta",
+"levi-civita-symbol",
+"first-brillouin-zone",
+"lattice-plane",
+"x-ray-diffraction",
+"bragg-s-law",
+"lattice-constant",
+"path-difference",
+"constructive-interference",
+"von-laue-formulation",
+"wave-vector",
+"momentum-conservation",
+"atomic-form-factor",
+"scattering-power",
+"electron-cloud",
+"structure-factor",
+"phase-factor",
+"specular-reflection",
+"lattice-vibrations",
+"phonon",
+"dispersion-relation",
+"angular-frequency",
+"wavevector",
+"traveling-wave-solution",
+"acoustic-branch",
+"optical-branch",
+"in-phase",
+"out-of-phase",
+"density-of-states-dos",
+"debye-model",
+"continuous-elastic-medium",
+"debye-frequency",
+"heat-capacity",
+"crystal-momentum",
+"normal-process-n-process",
+"umklapp-process-u-process",
+"free-electron-fermi-gas",
+"drude-model",
+"sommerfeld-model",
+"fermi-dirac-statistics",
+"fermi-dirac-distribution-function",
+"step-function",
+"non-interacting-particles",
+"periodic-boundary-condition",
+"born-von-karman-boundary-condition",
+"plane-wave",
+"energy-eigenvalue",
+"fermi-sphere",
+"fermi-wavevector",
+"fermi-surface",
+"fermi-energy",
+"chemical-potential",
+"electron-heat-capacity",
+"degenerate-fermi-gas",
+"band-theory",
+"bloch-s-theorem",
+"periodic-potential",
+"bloch-wave",
+"energy-band",
+"tight-binding-model",
+"linear-combination-of-atomic-orbitals-lcao",
+"overlap-integral",
+"hopping",
+"effective-mass",
+"group-velocity",
+"band-dispersion",
+"classification-of-solids",
+"metal",
+"conductor",
+"insulator",
+"semiconductor",
+"valence-band",
+"conduction-band",
+"band-gap",
+"fermi-level",
+"partially-filled-band",
+"thermal-excitation",
+"magnetism",
+"magnetic-moment",
+"bohr-magneton",
+"hund-s-rules",
+"orbital-angular-momentum-quenching",
+"crystal-field",
+"rotational-symmetry",
+"exchange-interaction",
+"heisenberg-hamiltonian",
+"coulomb-repulsion",
+"magnetic-dipole",
+"susceptibility",
+"diamagnetism",
+"paramagnetism",
+"ferromagnetism",
+"antiferromagnetism",
+"spontaneous-magnetization",
+"thermal-agitation",
+"spin-wave",
+"magnon",
+"spin-precession",
+"quasiparticle",
+"magnetic-resonance",
+"thermal-demagnetization",
+"laue-condition",
+"debye-t3-law",
+"fermidirac-distribution",
+"lippmannschwinger-equation",
+"heisenberg-exchange-interaction",
+"born-approximation",
+"optical-theorem",
+"kleingordon-equation",
+"dirac-equation",
+"canonical-quantization",
+"unitarity-conservation-of-probability"
+]
+}
+]
+}
 }

@@ -1,4 +1,4 @@
-import { LEVELS } from './bank.js';
+import { LEVELS, planLevelRange } from './bank.js';
 
 const VERSION = 1;
 const DAY = 86_400_000;
@@ -17,16 +17,9 @@ export function emptyData() {
   return { version: VERSION, plans: emptyMap(), progress: emptyMap() };
 }
 
-function planRange(from, to, skipStart) {
-  const start = LEVELS.findIndex(level => level.id === from);
-  const end = LEVELS.findIndex(level => level.id === to);
-  if (start < 0 || end < start + Number(skipStart)) return null;
-  return [LEVELS[start].label, LEVELS[end].label];
-}
-
 function planFields(raw) {
   const skipStart = raw.skipStart === true;
-  const range = planRange(raw.from, raw.to, skipStart);
+  const range = planLevelRange(raw.from, raw.to, skipStart);
   if (!range) return null;
   const name = typeof raw.name === 'string' ? raw.name.trim() : '';
   return {

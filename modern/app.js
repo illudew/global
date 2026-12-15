@@ -1,4 +1,4 @@
-import { LEVELS, loadBank, wordsInRange } from './bank.js';
+import { PLAN_LEVELS, STANDALONE, loadBank, wordsInRange } from './bank.js';
 import {
   emptyData, normalizeData, mergeData, createPlan, deletePlan, getPlans,
   nextCard, recordReview, getCard, stats
@@ -121,7 +121,7 @@ function planWords(plan) {
 }
 
 function levelLabel(id) {
-  return LEVELS.find(level => level.id === id)?.label || id;
+  return PLAN_LEVELS.find(level => level.id === id)?.label || id;
 }
 
 function rangeLabel(plan) {
@@ -137,7 +137,13 @@ function renderLibrary() {
     card.append(node('strong', level.label), node('span', `${numbers.format(progress.seen)} / ${numbers.format(progress.total)} 词`));
     return card;
   });
-  $('levels').replaceChildren(...levels);
+  const standalone = bank.standalone;
+  const owned = getPlans(data).find(plan => plan.from === STANDALONE.id && plan.to === STANDALONE.id);
+  const progress = owned ? stats(data, owned.id, standalone.words) : {seen:0, total:standalone.words.length};
+  const standaloneCard = button('', openStandalonePlan, 'level-card');
+  standaloneCard.append(node('strong', standalone.label),
+    node('span', `${numbers.format(progress.seen)} / ${numbers.format(progress.total)} 词 · 独立计划`));
+  $('levels').replaceChildren(...levels, standaloneCard);
   const plans = getPlans(data).map(plan => {
     const row = node('div', '', 'plan-item');
     const card = link('', `#plan/${encodeURIComponent(plan.id)}`, 'plan-open');
@@ -152,7 +158,7 @@ function renderLibrary() {
     row.append(card, remove);
     return row;
   });
-  $('plans').replaceChildren(...(plans.length ? plans : [node('p','暂无计划。可选择两个等级构建计划。','muted')]));
+  $('plans').replaceChildren(...(plans.length ? plans : [node('p','暂无计划。可选择两个等级构建计划；专业英语需单独成计划。','muted')]));
   bankMessage.hidden = !storageError;
   bankMessage.classList.toggle('error', storageError);
   bankMessage.textContent = storageError ? '本机存档读写失败。本次打开期间可以继续学习。' : '';
@@ -341,37 +347,62 @@ function renderStudy() {
 }
 
 for (const select of [$('plan-from'),$('plan-to')]) {
-  for (const level of LEVELS) {
+  for (const level of PLAN_LEVELS) {
     const option = node('option',level.label);
     option.value = level.id;
     select.append(option);
   }
-  select.addEventListener('change', previewPlan);
+  select.addEventListener('change', () => {
+    alignPlanRange(select);
+    previewPlan();
+  });
 }
 $('plan-skip').addEventListener('change', previewPlan);
+
+// 专业英语与九个等级互斥：任一端选中它时，另一端自动跟随。
+function alignPlanRange(select) {
+  const from = $('plan-from'), to = $('plan-to');
+  if (select.value !== STANDALONE.id && from.value !== STANDALONE.id && to.value !== STANDALONE.id) return;
+  (select === from ? to : from).value = select.value === STANDALONE.id ? STANDALONE.id : select.value;
+}
 
 function planDraft() {
   return {name:$('plan-name').value.trim(),from:$('plan-from').value,to:$('plan-to').value,skipStart:$('plan-skip').checked};
 }
 
 function previewPlan() {
-  const start = LEVELS.findIndex(level => level.id === $('plan-from').value);
-  const end = LEVELS.findIndex(level => level.id === $('plan-to').value);
+  const start = PLAN_LEVELS.findIndex(level => level.id === $('plan-from').value);
+  const end = PLAN_LEVELS.findIndex(level => level.id === $('plan-to').value);
   $('plan-skip').disabled = start >= end;
   if (start >= end) $('plan-skip').checked = false;
   const plan = planDraft();
-  const amount = start <= end ? planWords(plan).length : 0;
-  $('plan-preview').textContent = start > end ? '终点需与起点相同或更难。' : `${rangeLabel(plan)} · ${numbers.format(amount)} 词`;
+  const mixed = (start === PLAN_LEVELS.length - 1) !== (end === PLAN_LEVELS.length - 1);
+  const amount = start > end || mixed ? 0 : planWords(plan).length;
+  $('plan-preview').textContent = start > end ? '终点需与起点相同或更难。'
+    : mixed ? '专业英语只能单独成计划，不能与等级组合。'
+    : `${rangeLabel(plan)} · ${numbers.format(amount)} 词`;
   $('save-plan').disabled = !amount;
 }
 
-$('create-plan').addEventListener('click', () => {
+function openPlanDialog(from = 'cet4', to = 'cet6') {
   $('plan-form').reset();
-  $('plan-from').value = 'cet4';
-  $('plan-to').value = 'cet6';
+  $('plan-from').value = from;
+  $('plan-to').value = to;
+  $('plan-name').value = from === STANDALONE.id ? STANDALONE.label : '';
   previewPlan();
   planDialog.showModal();
-});
+}
+
+function openStandalonePlan() {
+  const existing = getPlans(getData()).find(plan => plan.from === STANDALONE.id && plan.to === STANDALONE.id);
+  if (existing) {
+    location.hash = `plan/${encodeURIComponent(existing.id)}`;
+    return;
+  }
+  openPlanDialog(STANDALONE.id, STANDALONE.id);
+}
+
+$('create-plan').addEventListener('click', () => openPlanDialog());
 
 $('plan-form').addEventListener('submit', event => {
   event.preventDefault();
