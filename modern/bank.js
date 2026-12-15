@@ -24,8 +24,8 @@ function buildStandalone(source) {
   if (!Array.isArray(source?.words) || !Array.isArray(source?.lists)) {
     throw new Error('专业英语词库格式错误');
   }
-  const words = source.words.map(([id, word, meaning = '', note = '', example = '']) => ({
-    id, word, meaning, us: note, example, levelId: STANDALONE.id,
+  const words = source.words.map(([id, word, meaning = '', , example = '']) => ({
+    id, word, meaning, example, levelId: STANDALONE.id,
   }));
   return {id: STANDALONE.id, label: source.name || STANDALONE.label, words};
 }
