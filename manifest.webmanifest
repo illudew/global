@@ -1,14 +1,14 @@
 {
   "name": "VOCABULARY · 万词记忆系统",
   "short_name": "VOCABULARY",
-  "description": "10,000 词主动回忆与间隔重复记忆系统，完全离线可用。",
+  "description": "九级英语词库，支持主动回忆、间隔复习和自定学习计划。",
   "lang": "zh-CN",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#090a0d",
-  "theme_color": "#090a0d",
+  "background_color": "#11151d",
+  "theme_color": "#11151d",
   "categories": ["education", "productivity"],
   "icons": [
     { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

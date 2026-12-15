@@ -26,6 +26,14 @@
         "from": "../words.json"
       },
       {
+        "from": "../legacy.html"
+      },
+      {
+        "from": "../modern",
+        "to": "modern",
+        "filter": ["*.js", "*.css"]
+      },
+      {
         "from": "../cet6",
         "to": "cet6"
       }

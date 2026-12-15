@@ -1,8 +1,14 @@
 /* WORDS Service Worker —— 离线可用（词库见 words.json，联网仅用于在线发音） */
-var CACHE = 'words-v7-81';
+var CACHE = 'global-words-v8-1';
 var ASSETS = [
   './',
   './index.html',
+  './legacy.html',
+  './modern/app.js',
+  './modern/style.css',
+  './modern/bank.js',
+  './modern/study.js',
+  './modern/cloud.js',
   './words.json',
   './cet6/index.html',
   './cet6/scheduler.js',
@@ -37,7 +43,7 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys()
       .then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return k !== CACHE; })
+        return Promise.all(keys.filter(function (k) { return k !== CACHE && /^(global-words-|words-v7-)/.test(k); })
           .map(function (k) { return caches.delete(k); }));
       })
       .then(function () { return self.clients.claim(); })
@@ -63,19 +69,21 @@ self.addEventListener('fetch', function (e) {
   }
   if (url.pathname === new URL('confusables/cet6-culture.html', scope).pathname) return;
 
-  /* 页面导航：网络优先，失败时回退到离线缓存 */
+  /* 优先获取最新页面，离线时为新版与旧版选择各自的缓存。专业英语共用旧版 HTML。 */
   if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req).then(function (res) {
+    var index = new URL('index.html', scope);
+    var legacy = new URL('legacy.html', scope);
+    var pageKey = url.pathname === legacy.pathname ? legacy.href :
+      url.pathname === scope.pathname || url.pathname === index.pathname ? index.href : req;
+    e.respondWith(caches.open(CACHE).then(function (cache) {
+      return fetch(req).then(function (res) {
+        if (!res.ok) return res;
         var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
-        return res;
+        return cache.put(pageKey, copy).catch(function () {}).then(function () { return res; });
       }).catch(function () {
-        return caches.match('./index.html').then(function (hit) {
-          return hit || caches.match('./');
-        });
-      })
-    );
+        return cache.match(pageKey).then(function (hit) { return hit || Response.error(); });
+      });
+    }));
     return;
   }
 
