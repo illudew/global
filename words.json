@@ -204757,7 +204757,7 @@
 "Newton's first law (law of inertia)",
 "牛顿第一定律（惯性定律）",
 "Note 1 · 绪论与力学",
-"An object remains at rest or in uniform motion in a straight line unless acted upon by a net external force."
+""
 ],
 [
 "net-force",
@@ -204988,7 +204988,7 @@
 "Noether's theorem",
 "诺特定理",
 "Note 1 · 绪论与力学",
-"Every continuous symmetry of the action corresponds to a conserved quantity."
+""
 ],
 [
 "continuous-symmetry",
@@ -205415,7 +205415,7 @@
 "Zeroth Law of Thermodynamics",
 "热力学第零定律",
 "Note 2 · 热学",
-"If two systems are each in thermal equilibrium with a third, they are in thermal equilibrium with each other."
+""
 ],
 [
 "thermometer",
@@ -205534,7 +205534,7 @@
 "principle of increase of entropy",
 "熵增原理",
 "Note 2 · 热学",
-"The total entropy of an isolated system never decreases; it grows for irreversible processes and stays constant for reversible ones."
+""
 ],
 [
 "arrow-of-time",
@@ -206185,7 +206185,7 @@
 "Lenz's law",
 "楞次定律",
 "Note 3 · 电磁学与电动力学",
-"The induced current flows in the direction that opposes the change of magnetic flux producing it."
+""
 ],
 [
 "induced-current",
@@ -206234,7 +206234,7 @@
 "Maxwell's equations",
 "麦克斯韦方程组",
 "Note 3 · 电磁学与电动力学",
-"Four equations (Gauss, Gauss for magnetism, Faraday, Ampère–Maxwell) unifying electricity, magnetism and optics."
+""
 ],
 [
 "international-system-of-units-si",
@@ -206570,7 +206570,7 @@
 "Fermat's principle",
 "费马原理",
 "Note 4 · 光学",
-"Light travels along the path of stationary (usually least) optical path length."
+""
 ],
 [
 "total-internal-reflection",
@@ -207235,7 +207235,7 @@
 "Fresnel equations",
 "菲涅耳方程",
 "Note 4 · 光学",
-"They give the amplitudes and intensities of reflected and transmitted light for s and p polarizations at a dielectric interface."
+""
 ],
 [
 "reflectance",
@@ -208292,7 +208292,7 @@
 "postulates of quantum mechanics",
 "量子力学基本假设",
 "Note 5 · 量子力学",
-"States are vectors in Hilbert space, observables are Hermitian operators, probabilities follow the Born rule, evolution is unitary, and measurement causes collapse."
+""
 ],
 [
 "hilbert-space",
@@ -208649,7 +208649,7 @@
 "Pauli exclusion principle",
 "泡利不相容原理",
 "Note 5 · 量子力学",
-"No two identical fermions can occupy the same quantum state."
+""
 ],
 [
 "periodic-table",
@@ -208845,7 +208845,7 @@
 "Bell's theorem",
 "贝尔定理",
 "Note 5 · 量子力学",
-"No local hidden-variable theory can reproduce all predictions of quantum mechanics."
+""
 ],
 [
 "bell-inequalities",
@@ -209174,14 +209174,14 @@
 "adiabatic theorem",
 "绝热定理",
 "Note 6 · 高等量子力学",
-"A system starting in an eigenstate stays in the instantaneous eigenstate if the Hamiltonian changes slowly enough."
+""
 ],
 [
 "berry-phase",
 "Berry phase",
 "贝里相位",
 "Note 6 · 高等量子力学",
-"Under cyclic adiabatic evolution the state acquires a geometric phase depending only on the path in parameter space."
+""
 ],
 [
 "geometric-phase",
@@ -209279,7 +209279,7 @@
 "Born approximation",
 "玻恩近似",
 "Note 6 · 高等量子力学",
-"The first-order perturbative solution of the Lippmann–Schwinger equation, valid for weak potentials or high energies."
+""
 ],
 [
 "partial-wave-analysis",
@@ -209531,7 +209531,7 @@
 "canonical quantization",
 "正则量子化",
 "Note 6 · 高等量子力学",
-"Classical fields and their conjugate momenta are promoted to operators obeying commutation (bosons) or anticommutation (fermions) relations."
+""
 ],
 [
 "conjugate-momentum",
@@ -210609,21 +210609,21 @@
 "Newton's Third Law",
 "牛顿第三定律",
 "Note 1 · 绪论与力学",
-"For every action there is an equal and opposite reaction; the forces two bodies exert on each other are equal in magnitude and opposite in direction."
+""
 ],
 [
 "conservation-of-linear-momentum",
 "Conservation of Linear Momentum",
 "动量守恒定律",
 "Note 1 · 绪论与力学",
-"If the net external force on a system is zero, its total linear momentum remains constant."
+""
 ],
 [
 "conservation-of-angular-momentum",
 "Conservation of Angular Momentum",
 "角动量守恒定律",
 "Note 1 · 绪论与力学",
-"If the net external torque on a system is zero, its total angular momentum remains constant."
+""
 ],
 [
 "conservation-of-mechanical-energy",
@@ -210658,21 +210658,21 @@
 "Second Law (Kelvin–Planck Statement)",
 "热力学第二定律（开尔文-普朗克表述）",
 "Note 2 · 热学",
-"No cyclic device can convert heat from a single reservoir entirely into work."
+""
 ],
 [
 "second-law-clausius-statement",
 "Second Law (Clausius Statement)",
 "热力学第二定律（克劳修斯表述）",
 "Note 2 · 热学",
-"Heat cannot flow spontaneously from a colder to a hotter body without external work."
+""
 ],
 [
 "conservation-of-electric-charge",
 "Conservation of Electric Charge",
 "电荷守恒定律",
 "Note 3 · 电磁学与电动力学",
-"The total electric charge of an isolated system is constant."
+""
 ],
 [
 "carnot-s-theorem",
@@ -210693,7 +210693,7 @@
 "Rayleigh–Jeans Law",
 "瑞利-金斯定律",
 "Note 3 · 电磁学与电动力学",
-"The classical prediction for blackbody spectral radiance; valid at long wavelengths but diverging at high frequency (ultraviolet catastrophe)."
+""
 ],
 [
 "clausiusclapeyron-equation",
@@ -210707,7 +210707,7 @@
 "Law of Reflection",
 "反射定律",
 "Note 4 · 光学",
-"The angle of incidence equals the angle of reflection, and the incident ray, reflected ray and normal lie in one plane."
+""
 ],
 [
 "snell-s-law-law-of-refraction",
@@ -210721,7 +210721,7 @@
 "Principle of Superposition (Fields)",
 "叠加原理",
 "Note 4 · 光学",
-"The net force or field due to several charges is the vector sum of the individual contributions."
+""
 ],
 [
 "condition-for-total-internal-reflection",
@@ -210735,14 +210735,14 @@
 "Gauss's Law for Magnetism",
 "磁高斯定理",
 "Note 4 · 光学",
-"The net magnetic flux through any closed surface is zero; magnetic monopoles do not exist."
+""
 ],
 [
 "principle-of-superposition-waves",
 "Principle of Superposition (Waves)",
 "波的叠加原理",
 "Note 4 · 光学",
-"The net displacement at any point is the algebraic sum of the displacements of the individual waves."
+""
 ],
 [
 "biotsavart-law",
@@ -210756,7 +210756,7 @@
 "Huygens–Fresnel Principle",
 "惠更斯-菲涅耳原理",
 "Note 4 · 光学",
-"Every point on a wavefront acts as a source of secondary spherical wavelets; their superposition determines the field."
+""
 ],
 [
 "ampere-s-circuital-law",
@@ -210812,7 +210812,7 @@
 "Bohr's Principle of Complementarity",
 "玻尔互补原理",
 "Note 5 · 量子力学",
-"Wave and particle aspects are complementary: both are needed for a complete description but cannot appear simultaneously."
+""
 ],
 [
 "compton-scattering-formula",
@@ -210847,7 +210847,7 @@
 "Abbe's Theory of Image Formation",
 "阿贝成像原理",
 "Note 5 · 量子力学",
-"Imaging is a two-step diffraction process: an object spectrum forms in the back focal plane and is then re-diffracted to reconstruct the image."
+""
 ],
 [
 "canonical-commutation-relation",
@@ -210861,7 +210861,7 @@
 "Noether's Theorem (Quantum Version)",
 "诺特定理（量子形式）",
 "Note 6 · 高等量子力学",
-"If Ĥ is invariant under a continuous transformation, its generator commutes with Ĥ and is conserved."
+""
 ],
 [
 "laue-condition",
@@ -210889,7 +210889,7 @@
 "Lippmann–Schwinger Equation",
 "李普曼-施温格方程",
 "Note 7 · 固体理论",
-"The integral form of the Schrödinger equation that incorporates scattering boundary conditions."
+""
 ],
 [
 "heisenberg-exchange-interaction",
