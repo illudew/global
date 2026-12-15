@@ -24,11 +24,14 @@ h2{font-size:1.12rem;margin-bottom:16px}
 .page-title,.study-heading,.dialog-heading,.row-between{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .page-title{margin-bottom:22px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.primary,.secondary,.text-button{min-height:42px;border-radius:9px;padding:8px 14px;font-weight:650}
+.site-actions{display:flex;gap:8px}
+.primary,.secondary,.danger,.text-button{min-height:42px;border-radius:9px;padding:8px 14px;font-weight:650}
 .primary{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}
 .primary:hover:enabled{background:#c1f8db}
 .secondary{border:1px solid var(--line);background:#202838;color:var(--text)}
 .secondary:hover:enabled,.level-card:hover,.plan-open:hover,.other-links a:hover{border-color:var(--accent)}
+.danger{border:1px solid #7b3b3f;background:#3a1f22;color:#ffd7cf}
+.danger:hover:enabled{border-color:#b4545a}
 .text-button{border:0;background:none;color:var(--accent);padding-inline:4px}
 .text-button:hover{text-decoration:underline}
 .notice,.muted{color:var(--muted)}

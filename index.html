@@ -15,7 +15,10 @@
   <header class="site-header">
     <div class="wrap site-bar">
       <a class="brand" href="#" aria-label="VOCABULARY 首页">VOCABULARY</a>
-      <button class="secondary account-button" type="button" id="open-account">云存档</button>
+      <div class="site-actions">
+        <button class="secondary account-button" type="button" id="open-settings">设置</button>
+        <button class="secondary account-button" type="button" id="open-account">云存档</button>
+      </div>
     </div>
   </header>
   <main class="wrap" id="main">
@@ -72,6 +75,14 @@
       <button class="primary" id="account-sync" type="button">立即同步</button>
       <button class="secondary" id="account-exit" type="button">退出登录</button>
     </div>
+  </dialog>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading"><h2 id="settings-title">设置</h2><button class="text-button" type="button" data-close="settings-dialog">关闭</button></div>
+    <h3>数据管理</h3>
+    <p class="muted">重置会清空所有已练记录与复习进度，学习计划会保留；登录状态下云存档也会同步清空。</p>
+    <button class="danger" type="button" id="reset-progress">重置所有进度</button>
+    <p id="settings-status" class="muted" role="status"></p>
   </dialog>
 </body>
 </html>

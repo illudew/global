@@ -469,6 +469,31 @@ $('account-exit').addEventListener('click', async () => {
   try { await cloud.signOut(); }
   catch (error) { $('account-status').textContent = error.message; }
 });
+$('open-settings').addEventListener('click', () => {
+  $('settings-status').textContent = '';
+  $('settings-dialog').showModal();
+});
+$('reset-progress').addEventListener('click', async () => {
+  if (!confirm('重置所有学习进度？计划会保留，已练记录和复习安排会清空；登录状态下云存档也会同步清空。')) return;
+  const resetButton = $('reset-progress'), status = $('settings-status');
+  resetButton.disabled = true;
+  status.textContent = '正在重置…';
+  try {
+    const cleared = {...emptyData(), plans:getData().plans};
+    if (owner !== 'guest') await cloud.reset(cleared);
+    if (!saveData(owner, cleared)) throw new Error('本机存档写入失败');
+    stopAudio();
+    active = undefined;
+    clearTimeout(studyTimer);
+    location.hash = '';
+    showRoute();
+    status.textContent = '已重置。';
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    resetButton.disabled = false;
+  }
+});
 for (const close of document.querySelectorAll('[data-close]')) {
   close.addEventListener('click', () => $(close.dataset.close).close());
 }

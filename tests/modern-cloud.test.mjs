@@ -111,8 +111,7 @@ test('guest and stale cached sessions never touch the progress table', async () 
   }
 });
 
-test('a tab changing accounts during a compare-and-swap leaves new account status alone', async () => {
-  let resume;
+test('a tab changing accounts during a compare-and-swap leaves new account status alone', async () => {  let resume;
   const waiting = new Promise(resolve => { resume = resolve; });
   let started;
   const entered = new Promise(resolve => { started = resolve; });
@@ -131,4 +130,24 @@ test('a tab changing accounts during a compare-and-swap leaves new account statu
   assert.equal(statuses.at(-1).lastSync, null);
   assert.equal(statuses.at(-1).error, '');
   assert.equal(fake.rows.has('second'), false);
+});
+
+test('reset replaces the account copy instead of merging old progress', async () => {
+  const fake = fakeCloud({
+    initial:{first:{updated_at:stamp, data:{archive:true, [CLOUD_FIELD]:bundle({remote:{id:'remote'}})}}},
+  });
+  const {cloud, local} = adapter(fake, new Map([['first', bundle({home:{id:'home'}})]]));
+  await cloud.restore();
+  assert.deepEqual(Object.keys(local.get('first').plans).sort(), ['home', 'remote']);
+  const cleared = bundle({home:{id:'home'}});
+  assert.equal(await cloud.reset(cleared), true);
+  assert.deepEqual(fake.rows.get('first').data, {archive:true, [CLOUD_FIELD]:cleared});
+});
+
+test('guest reset never touches the progress table', async () => {
+  const fake = fakeCloud({cached:null});
+  const {cloud} = adapter(fake);
+  await cloud.restore();
+  assert.equal(await cloud.reset(bundle({})), false);
+  assert.deepEqual(fake.stats, {reads:0, updates:0, inserts:0});
 });

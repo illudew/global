@@ -185,8 +185,57 @@ export function createCloud({
     if (!timer) timer = setTimeout(sync, SYNC_DELAY);
   }
 
-  async function restore() {
-    const start = generation;
+  /** Replace the account's study namespace instead of merging, for an explicit reset. */
+  async function reset(cleared) {
+    const id = owner();
+    if (!id) return false;
+    stopTimer();
+    const job = {owner:id, generation};
+    try {
+      const client = await connect();
+      guard(job);
+      const account = resultData(await client.auth.getUser())?.user;
+      guard(job);
+      if (account?.id !== job.owner) throw new Error('当前登录已失效，请重新登录');
+      for (let attempt = 0; attempt < RETRIES; attempt++) {
+        guard(job);
+        const current = resultData(await client.from(SUPABASE.table)
+          .select('data,updated_at').eq('user_id', job.owner).maybeSingle());
+        guard(job);
+        const payload = current?.data ?? {};
+        if (typeof payload !== 'object' || Array.isArray(payload)) {
+          throw new Error('云端存档格式无效');
+        }
+        const previous = current ? Date.parse(current.updated_at) : 0;
+        const updated_at = new Date(Math.max(Date.now(), (previous || 0) + 1)).toISOString();
+        const row = {data:{...payload, [CLOUD_FIELD]:cleared}, updated_at};
+        guard(job);
+        if (current) {
+          const changed = resultData(await client.from(SUPABASE.table).update(row)
+            .eq('user_id', job.owner).eq('updated_at', current.updated_at).select('user_id'));
+          guard(job);
+          if (changed?.length) break;
+        } else {
+          const result = await client.from(SUPABASE.table).insert({...row, user_id:job.owner});
+          guard(job);
+          if (result.error?.code === '23505') continue;
+          resultData(result);
+          break;
+        }
+        if (attempt === RETRIES - 1) throw new Error('另一台设备正在更新进度，请稍后重置');
+      }
+      error = '';
+      lastSync = Date.now();
+      return true;
+    } catch (failure) {
+      if (job.generation === generation) fail(failure);
+      throw failure;
+    } finally {
+      notify();
+    }
+  }
+
+  async function restore() {    const start = generation;
     try {
       const client = await connect();
       const session = resultData(await client.auth.getSession())?.session;
@@ -232,7 +281,7 @@ export function createCloud({
   }
 
   return {
-    restore, owner, sync, scheduleSync, signOut,
+    restore, owner, sync, scheduleSync, signOut, reset,
     signIn:(email, password) => authorize('signInWithPassword', email, password),
     signUp:(email, password) => authorize('signUp', email, password),
   };
