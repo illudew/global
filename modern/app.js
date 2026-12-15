@@ -306,6 +306,7 @@ function feedback(action) {
     return;
   } else if (action === 'second' && entry.phase !== 'checked') {
     changeData(data => recordReview(data, session.id, entry.word, 'forgotten'));
+    entry.phase = 'checked';
     moveTo(session.cursor + 1);
     return;
   }
