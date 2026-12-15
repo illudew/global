@@ -3,8 +3,8 @@ import { LEVELS, planLevelRange } from './bank.js';
 const VERSION = 1;
 const DAY = 86_400_000;
 const LEVEL_IDS = new Set(LEVELS.map(level => level.id));
-const CARD_STATES = new Set(['known', 'forgotten', 'permanent']);
-const ACTIONS = new Set([...CARD_STATES, 'slow', 'restore']);
+const CARD_STATES = new Set(['known', 'forgotten', 'permanent', 'removed']);
+const ACTIONS = new Set([...CARD_STATES, 'slow', 'restore', 'remove']);
 
 const emptyMap = () => Object.create(null);
 const isObject = value => !!value && typeof value === 'object' && !Array.isArray(value);
@@ -60,7 +60,7 @@ export function normalizeData(raw) {
       saved[wordId] = {
         status: card.status,
         stability: stability(card.stability),
-        dueAt: card.status === 'permanent' ? null : timestamp(card.dueAt),
+        dueAt: card.status === 'permanent' || card.status === 'removed' ? null : timestamp(card.dueAt),
         updatedAt: timestamp(card.updatedAt),
       };
     }
@@ -134,7 +134,7 @@ export function nextCard(data, scopeId, words, now = Date.now()) {
   for (const word of words) {
     const card = own(saved, word.id);
     if (!card) firstNew ??= word;
-    else if (card.status !== 'permanent' && card.dueAt <= now && card.dueAt < dueAt) {
+    else if (card.status !== 'permanent' && card.status !== 'removed' && card.dueAt <= now && card.dueAt < dueAt) {
       firstDue = word;
       dueAt = card.dueAt;
     }
@@ -145,10 +145,15 @@ export function nextCard(data, scopeId, words, now = Date.now()) {
 
 export function stats(data, scopeId, words, now = Date.now()) {
   const saved = own(data.progress, scopeId);
-  const summary = { total: words.length, seen: 0, permanent: 0, due: 0, nextDue: null };
+  const summary = { total: words.length, seen: 0, permanent: 0, removed: 0, due: 0, nextDue: null };
   for (const word of words) {
     const card = own(saved, word.id);
     if (!card) continue;
+    if (card.status === 'removed') {
+      summary.total--;
+      summary.removed++;
+      continue;
+    }
     summary.seen++;
     if (card.status === 'permanent') summary.permanent++;
     else if (card.dueAt <= now) summary.due++;
@@ -163,14 +168,24 @@ export function recordReview(data, scopeId, word, action, now = Date.now()) {
   if (typeof id !== 'string' || !id || !activeScope(data.plans, scopeId)) return data;
   const cards = own(data.progress, scopeId);
   const previous = own(cards, id);
-  const isPermanent = previous?.status === 'permanent';
-  if (action === 'restore' ? !isPermanent : isPermanent) return data;
+  const previousStatus = previous?.status;
+  if (action === 'restore') {
+    if (previousStatus !== 'permanent' && previousStatus !== 'removed') return data;
+  } else if (action === 'remove') {
+    if (previousStatus === 'removed') return data;
+  } else if (previousStatus === 'permanent' || previousStatus === 'removed') {
+    // 牢记与删除只能通过 restore 退出。
+    return data;
+  }
   const previousStability = previous?.stability ?? 1;
   let status = 'known';
   let strength = previousStability;
   let dueAt = now;
   if (action === 'permanent') {
     status = 'permanent';
+    dueAt = null;
+  } else if (action === 'remove') {
+    status = 'removed';
     dueAt = null;
   } else if (action === 'forgotten') {
     status = 'forgotten';

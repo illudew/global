@@ -24,6 +24,16 @@ test('prioritizes scheduled reviews and lets permanent words rejoin them', () =>
   const restored = recordReview(permanent, level, words[0], 'restore', dueAt);
   assert.equal(stats(restored, level, words, dueAt).permanent, 0);
   assert.deepEqual(nextCard(restored, level, words, dueAt), {word: words[0], kind: 'due'});
+  const removed = recordReview(permanent, level, words[0], 'remove', dueAt);
+  assert.equal(getCard(removed, level, words[0].id).status, 'removed');
+  assert.equal(stats(removed, level, words, dueAt).total, 2);
+  assert.equal(stats(removed, level, words, dueAt).seen, 0);
+  assert.equal(stats(removed, level, words, dueAt).removed, 1);
+  assert.deepEqual(nextCard(removed, level, words, dueAt), {word: words[1], kind: 'new'});
+  assert.equal(recordReview(removed, level, words[0], 'known', dueAt), removed);
+  const revived = recordReview(removed, level, words[0], 'restore', dueAt);
+  assert.equal(getCard(revived, level, words[0].id).status, 'known');
+  assert.equal(stats(revived, level, words, dueAt).removed, 0);
 });
 
 test('preserves exact word IDs when storing and merging JSON progress', () => {
@@ -31,7 +41,7 @@ test('preserves exact word IDs when storing and merging JSON progress', () => {
   for (const word of words) data = recordReview(data, level, word, 'known', start);
   const merged = mergeData(null, JSON.parse(JSON.stringify(data)));
   assert.deepEqual(stats(merged, level, words, start), {
-    total: 3, seen: 3, permanent: 0, due: 0,
+    total: 3, seen: 3, permanent: 0, removed: 0, due: 0,
     nextDue: getCard(merged, level, words[0].id).dueAt,
   });
   assert.equal(getCard(merged, level, 'constructor').status, 'known');

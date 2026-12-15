@@ -241,6 +241,9 @@ function feedback(action) {
   if (action === 'permanent') {
     changeData(data => recordReview(data, session.id, entry.word, card?.status === 'permanent' ? 'restore' : 'permanent'));
     entry.phase = 'checked';
+  } else if (action === 'remove') {
+    changeData(data => recordReview(data, session.id, entry.word, card?.status === 'removed' ? 'restore' : 'remove'));
+    entry.phase = 'checked';
   } else if (action === 'first' && entry.phase === 'checked') {
     moveTo(session.cursor + 1);
     return;
@@ -309,6 +312,7 @@ function renderStudy() {
     const previous = button('3 上一词', () => moveTo(session.cursor - 1));
     previous.disabled = session.cursor <= 0;
     actions.append(previous,button(card?.status === 'permanent' ? '4 取消牢记' : '4 永久记住', () => feedback('permanent')));
+    actions.append(button(card?.status === 'removed' ? '5 恢复' : '5 永久删除', () => feedback('remove')));
     panel.append(actions);
     study.append(panel);
   } else {
@@ -333,6 +337,27 @@ function renderStudy() {
           if (session.entry) renderStudy();
           else moveTo(session.cursor);
           const manager = study.querySelector('details');
+          if (manager) manager.open = true;
+        },'text-button'));
+        details.append(row);
+      }
+    });
+    study.append(details);
+  }
+  if (progress.removed) {
+    const details = node('details');
+    details.append(node('summary',`管理永久删除的单词（${numbers.format(progress.removed)}）`));
+    details.addEventListener('toggle', () => {
+      if (!details.open || details.children.length > 1) return;
+      const removed = session.words.filter(word => getCard(data,session.id,word.id)?.status === 'removed');
+      removed.sort((a,b) => a.word.localeCompare(b.word,'en',{sensitivity:'base'}));
+      for (const word of removed) {
+        const row = node('div','','remembered-row');
+        row.append(node('span',word.word),button('恢复', () => {
+          changeData(current => recordReview(current,session.id,word,'restore'));
+          if (session.entry) renderStudy();
+          else moveTo(session.cursor);
+          const manager = [...study.querySelectorAll('details')].at(-1);
           if (manager) manager.open = true;
         },'text-button'));
         details.append(row);
@@ -459,14 +484,15 @@ document.addEventListener('keydown', event => {
   if (event.key === '3' && active.cursor > 0) {
     event.preventDefault();
     moveTo(active.cursor - 1);
+  } else if (active.entry && event.key === ' ') {
+    // 空格始终重新播放发音，即使焦点停在按钮上。
+    event.preventDefault();
+    playWord(active.entry.word);
   } else if (active.entry) {
-    const actions = {'1':'first','2':'second','4':'permanent'};
+    const actions = {'1':'first','2':'second','4':'permanent','5':'remove'};
     if (actions[event.key]) {
       event.preventDefault();
       feedback(actions[event.key]);
-    } else if (event.key === ' ' && !event.target.closest('button,a,summary')) {
-      event.preventDefault();
-      playWord(active.entry.word);
     }
   }
 });
