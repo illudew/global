@@ -23,6 +23,53 @@ let studyTimer;
 let authMessage = '';
 let audio;
 let audioToken = 0;
+const preferencesKey = 'global-settings-v1';
+const themeMedia = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: light)') : null;
+let preferences = loadPreferences();
+
+function loadPreferences() {
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(preferencesKey)) || {};
+  } catch {
+    saved = {};
+  }
+  const rate = Number(saved.rate);
+  return {
+    accent: saved.accent === 'uk' ? 'uk' : 'us',
+    rate: Number.isFinite(rate) ? Math.min(1.15, Math.max(0.65, rate)) : 0.92,
+    mute: saved.mute === true,
+    theme: ['dark', 'light', 'auto'].includes(saved.theme) ? saved.theme : 'auto',
+  };
+}
+
+function savePreferences() {
+  try {
+    localStorage.setItem(preferencesKey, JSON.stringify(preferences));
+  } catch {}
+}
+
+function applyTheme() {
+  const theme = preferences.theme === 'auto' ? (themeMedia?.matches ? 'light' : 'dark') : preferences.theme;
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f3f5fa' : '#11151d');
+}
+
+function renderSettings() {
+  const dialog = $('settings-dialog');
+  for (const option of dialog.querySelectorAll('[data-theme]')) {
+    option.classList.toggle('on', option.dataset.theme === preferences.theme);
+  }
+  for (const option of dialog.querySelectorAll('[data-accent]')) {
+    option.classList.toggle('on', option.dataset.accent === preferences.accent);
+  }
+  $('speech-rate').value = preferences.rate;
+  $('speech-rate-value').textContent = preferences.rate.toFixed(2);
+  $('mute-audio').checked = preferences.mute;
+}
+
+themeMedia?.addEventListener?.('change', () => { if (preferences.theme === 'auto') applyTheme(); });
+applyTheme();
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -186,14 +233,16 @@ function stopAudio() {
 }
 
 function playWord(word) {
-  if (!word) return;
+  if (!word || preferences.mute) return;
   stopAudio();
   const token = audioToken;
-  audio = new Audio(`https://dict.youdao.com/dictvoice?type=2&audio=${encodeURIComponent(word.word)}`);
+  audio = new Audio(`https://dict.youdao.com/dictvoice?type=${preferences.accent === 'uk' ? 1 : 2}&audio=${encodeURIComponent(word.word)}`);
+  audio.playbackRate = preferences.rate;
   audio.play().catch(() => {
     if (token !== audioToken || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
     const utterance = new SpeechSynthesisUtterance(word.word);
-    utterance.lang = 'en-US';
+    utterance.lang = preferences.accent === 'uk' ? 'en-GB' : 'en-US';
+    utterance.rate = preferences.rate;
     window.speechSynthesis.speak(utterance);
   });
 }
@@ -470,8 +519,33 @@ $('account-exit').addEventListener('click', async () => {
   catch (error) { $('account-status').textContent = error.message; }
 });
 $('open-settings').addEventListener('click', () => {
+  renderSettings();
   $('settings-status').textContent = '';
   $('settings-dialog').showModal();
+});
+for (const option of document.querySelectorAll('#settings-dialog [data-theme]')) {
+  option.addEventListener('click', () => {
+    preferences.theme = option.dataset.theme;
+    savePreferences();
+    applyTheme();
+    renderSettings();
+  });
+}
+for (const option of document.querySelectorAll('#settings-dialog [data-accent]')) {
+  option.addEventListener('click', () => {
+    preferences.accent = option.dataset.accent;
+    savePreferences();
+    renderSettings();
+  });
+}
+$('speech-rate').addEventListener('input', event => {
+  preferences.rate = Number(event.target.value);
+  $('speech-rate-value').textContent = preferences.rate.toFixed(2);
+  savePreferences();
+});
+$('mute-audio').addEventListener('change', event => {
+  preferences.mute = event.target.checked;
+  savePreferences();
 });
 $('reset-progress').addEventListener('click', async () => {
   if (!confirm('重置所有学习进度？计划会保留，已练记录和复习安排会清空；登录状态下云存档也会同步清空。')) return;

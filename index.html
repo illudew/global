@@ -79,9 +79,29 @@
 
   <dialog id="settings-dialog" aria-labelledby="settings-title">
     <div class="dialog-heading"><h2 id="settings-title">设置</h2><button class="text-button" type="button" data-close="settings-dialog">关闭</button></div>
-    <h3>数据管理</h3>
-    <p class="muted">重置会清空所有已练记录与复习进度，学习计划会保留；登录状态下云存档也会同步清空。</p>
-    <button class="danger" type="button" id="reset-progress">重置所有进度</button>
+    <section class="settings-panel">
+      <h3>外观</h3>
+      <div class="segmented" id="theme-options">
+        <button type="button" data-theme="dark">深色</button>
+        <button type="button" data-theme="light">浅色</button>
+        <button type="button" data-theme="auto">跟随系统</button>
+      </div>
+      <p class="muted">「跟随系统」会随手机的深色/浅色设置自动切换。</p>
+    </section>
+    <section class="settings-panel">
+      <h3>音频</h3>
+      <div class="segmented two" id="accent-options">
+        <button type="button" data-accent="us">美音 US</button>
+        <button type="button" data-accent="uk">英音 UK</button>
+      </div>
+      <label class="range-row"><span>语速</span><input id="speech-rate" type="range" min="0.65" max="1.15" step="0.05"><output id="speech-rate-value"></output></label>
+      <label class="checkbox"><input id="mute-audio" type="checkbox">静音模式（自动与手动发音都不响）</label>
+    </section>
+    <section class="settings-panel">
+      <h3>数据管理</h3>
+      <p class="muted">重置会清空所有已练记录与复习进度，学习计划会保留；登录状态下云存档也会同步清空。</p>
+      <button class="danger" type="button" id="reset-progress">重置所有进度</button>
+    </section>
     <p id="settings-status" class="muted" role="status"></p>
   </dialog>
 </body>
